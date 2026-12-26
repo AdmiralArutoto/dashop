@@ -12,4 +12,5 @@ api/data/
 
 # Local settings and personal notes
 .env
+appsettings.Secrets.json
 CLAUDE.local.md
