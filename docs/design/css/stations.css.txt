@@ -1,0 +1,9461 @@
+/* Stations / Blocked */
+
+position: relative;
+width: 1920px;
+height: 1080px;
+
+background: #FFFFFF;
+
+
+/* Body BG */
+
+position: absolute;
+width: 1920px;
+height: 1080px;
+left: 0px;
+top: 0px;
+
+background: #F8F8F8;
+
+
+/* Layout */
+
+position: absolute;
+width: 1784px;
+height: 62px;
+right: 28px;
+top: 28px;
+
+
+
+/* Navbar */
+
+position: absolute;
+width: 1784px;
+height: 62px;
+left: 108px;
+top: 28px;
+
+
+
+/* Navbar */
+
+position: absolute;
+height: 62px;
+left: 0%;
+right: 0%;
+top: 0px;
+
+
+
+/* Background */
+
+position: absolute;
+width: 1784px;
+height: 62px;
+left: 0px;
+top: 0px;
+
+
+
+/* Shadow */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color / White */
+background: #FFFFFF;
+box-shadow: 0px 4px 24px rgba(24, 41, 47, 0.1);
+border-radius: 6px;
+
+
+/* Background */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color / White */
+background: #FFFFFF;
+border-radius: 6px;
+
+
+/* Message board */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: flex-end;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+position: absolute;
+width: 190px;
+height: 20px;
+right: 20px;
+top: 21px;
+
+
+
+/* Icon & text */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 69px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* ⭐️ Icon */
+
+width: 20px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 59.17%;
+right: 12.92%;
+top: 13.75%;
+bottom: 54.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 37.92%;
+right: 37.5%;
+top: 54.17%;
+bottom: 15%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 37.92%;
+right: 37.92%;
+top: 15%;
+bottom: 54.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.92%;
+right: 59.58%;
+top: 13.75%;
+bottom: 54.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.92%;
+right: 59.17%;
+top: 54.17%;
+bottom: 13.75%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 59.58%;
+right: 12.5%;
+top: 54.17%;
+bottom: 13.75%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 59.17%;
+right: 12.92%;
+top: 13.75%;
+bottom: 54.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 37.92%;
+right: 37.5%;
+top: 54.17%;
+bottom: 15%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 37.92%;
+right: 37.92%;
+top: 15%;
+bottom: 54.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.92%;
+right: 59.58%;
+top: 13.75%;
+bottom: 54.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.92%;
+right: 59.17%;
+top: 54.17%;
+bottom: 13.75%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 59.58%;
+right: 12.5%;
+top: 54.17%;
+bottom: 13.75%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Admin */
+
+width: 41px;
+height: 18px;
+
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 18px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Line 3 */
+
+width: 16px;
+height: 0px;
+
+opacity: 0.24;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+transform: rotate(-90deg);
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Icon & text */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 89px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* ⭐️ Icon */
+
+width: 20px;
+height: 20px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+visibility: hidden;
+left: 8.34%;
+right: 8.15%;
+top: 8.34%;
+bottom: 8.31%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 8.33%;
+bottom: 8.33%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Admin */
+
+width: 61px;
+height: 18px;
+
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 18px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Group 92 */
+
+position: absolute;
+width: 128px;
+height: 38px;
+left: 20px;
+top: 12px;
+
+
+
+/* 27) Avatar/4) Status/Active */
+
+position: absolute;
+width: 38px;
+height: 38px;
+left: 20px;
+top: calc(50% - 38px/2);
+
+
+
+/* Status */
+
+position: absolute;
+width: 38px;
+height: 38px;
+left: 0px;
+top: 0px;
+
+
+
+/* Image */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* photo-1568602471122-7832951cc4c5 */
+
+position: absolute;
+width: 38px;
+height: 38px;
+left: 0px;
+top: 0px;
+
+
+
+/* 🎨 Background */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #68E0F0;
+border-radius: 100px;
+
+
+/* Object */
+
+position: absolute;
+width: 38px;
+height: 38px;
+left: 0px;
+top: 0px;
+
+
+
+/* 🎨 Background */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #7367F0;
+border-radius: 100px;
+
+
+/* Overlay */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+border-radius: 100px;
+
+
+/* Overlay */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: rgba(255, 255, 255, 0.5);
+border-radius: 100px;
+
+
+/* 27) Free Style Avatar/Avatar/Avatar 5 */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0.5%;
+bottom: 0%;
+
+
+
+/* Image */
+
+position: absolute;
+left: -0.61%;
+right: -0.56%;
+top: 6%;
+bottom: -0.14%;
+
+background: url(Image.png);
+
+
+/* State */
+
+position: absolute;
+left: 71.05%;
+right: 0%;
+top: 71.05%;
+bottom: 0%;
+
+
+
+/* Online */
+
+position: absolute;
+width: nanpx;
+height: nanpx;
+left: 0px;
+top: 0px;
+
+
+
+/* Dot */
+
+position: absolute;
+visibility: hidden;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #FFFFFF;
+
+
+/* Dot */
+
+position: absolute;
+visibility: hidden;
+left: 14.29%;
+right: 14.29%;
+top: 14.29%;
+bottom: 14.29%;
+
+background: #28C76F;
+
+
+/* Admin */
+
+position: absolute;
+width: 36px;
+height: 18px;
+left: 70px;
+top: calc(50% - 18px/2 + 10px);
+
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 18px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* John Doe */
+
+position: absolute;
+width: 78px;
+left: 70px;
+top: 20.97%;
+bottom: 45.16%;
+
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Breadcrumbs */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px 69px 0px 0px;
+gap: 12px;
+
+position: absolute;
+width: 600px;
+height: 38px;
+left: 108px;
+top: 122px;
+
+
+
+/* Details */
+
+width: 131px;
+height: 38px;
+
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 32px;
+line-height: 38px;
+/* identical to box height */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Line */
+
+width: 1px;
+height: 26px;
+
+border: 1px solid #EBE9F1;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* 03) Breadcrumbs/Breadcrumbs 1 */
+
+width: 262px;
+height: 24px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Breadcrumbs 1 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 12px;
+
+position: absolute;
+width: 272px;
+height: 21px;
+left: 2px;
+top: calc(50% - 21px/2 - 0.5px);
+
+
+
+/* ⭐️ Icon */
+
+width: 14px;
+height: 14px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Mask */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 54.21%;
+bottom: 12.49%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 16.67%;
+right: 16.67%;
+top: 13.84%;
+bottom: 12.49%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 54.21%;
+bottom: 12.49%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 16.67%;
+right: 16.67%;
+top: 13.84%;
+bottom: 12.49%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Primary */
+background: #2237BD;
+
+
+/* / */
+
+width: 4px;
+height: 17px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 55px;
+height: 21px;
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* / */
+
+width: 4px;
+height: 17px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+opacity: 0;
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 31px;
+height: 21px;
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Primary */
+color: #2237BD;
+
+opacity: 0;
+
+/* Inside auto layout */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* / */
+
+width: 4px;
+height: 17px;
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+opacity: 0;
+
+/* Inside auto layout */
+flex: none;
+order: 5;
+flex-grow: 0;
+
+
+/* Text */
+
+width: 88px;
+height: 21px;
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+opacity: 0;
+
+/* Inside auto layout */
+flex: none;
+order: 6;
+flex-grow: 0;
+
+
+/* Card */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 23.8%;
+bottom: 2.59%;
+
+
+
+/* Shadow */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: rgba(0, 0, 0, 0.0001);
+box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.06);
+border-radius: 6px;
+
+
+/* Background */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #FFFFFF;
+border-radius: 6px;
+
+
+/* 04) Buttons / 2) Outline / 1) Rounded / 1) Default Icon on right side */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 10px 23px;
+gap: 10px;
+
+position: absolute;
+width: 205px;
+height: 37px;
+left: 1549px;
+top: 118px;
+
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+border-radius: 99px;
+
+
+/* Text */
+
+width: 135px;
+height: 17px;
+
+/* Button/Button md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+text-align: center;
+letter-spacing: 0.4px;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* 34) icon/chevron-down */
+
+width: 14px;
+height: 14px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Table search */
+
+position: absolute;
+width: 1294px;
+height: 38px;
+left: 128px;
+top: 281px;
+
+
+
+/* 18) Input & Inputgroups/2) Input/4) Only Input/1) Default Without Icon */
+
+position: absolute;
+left: 9.69%;
+right: 69.64%;
+top: 26.02%;
+bottom: 70.46%;
+
+/* 1) Theme Color / White */
+background: #FFFFFF;
+border-radius: 4px;
+
+
+/* Input */
+
+box-sizing: border-box;
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 7) Border/Input */
+border: 1px solid rgba(18, 19, 20, 0.24);
+border-radius: 4px;
+
+
+/* Placeholder */
+
+position: absolute;
+left: 12px;
+right: 13px;
+top: 8px;
+bottom: 8px;
+
+/* Placeholder/Placeholder md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 24px;
+/* or 200% */
+
+color: #B9B9C3;
+
+
+
+/* 04) Buttons / 2) Outline / 1) Rounded / 1) Default */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 10px 23px;
+gap: 8px;
+
+position: absolute;
+width: 209px;
+height: 37px;
+left: 1213px;
+top: 282px;
+
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+border-radius: 99px;
+
+
+/* 34) icon/list */
+
+width: 14px;
+height: 14px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Mask */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 20.83%;
+bottom: 20.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 29.17%;
+right: 8.33%;
+top: 20.85%;
+bottom: 70.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 29.17%;
+right: 8.33%;
+top: 45.85%;
+bottom: 45.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 29.17%;
+right: 8.33%;
+top: 70.85%;
+bottom: 20.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 83.33%;
+top: 20.83%;
+bottom: 70.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 83.33%;
+top: 45.83%;
+bottom: 45.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 83.33%;
+top: 70.85%;
+bottom: 20.82%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 20.83%;
+bottom: 20.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 29.17%;
+right: 8.33%;
+top: 20.85%;
+bottom: 70.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 29.17%;
+right: 8.33%;
+top: 45.85%;
+bottom: 45.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 29.17%;
+right: 8.33%;
+top: 70.85%;
+bottom: 20.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 83.33%;
+top: 20.83%;
+bottom: 70.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 83.33%;
+top: 45.83%;
+bottom: 45.82%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 83.33%;
+top: 70.85%;
+bottom: 20.82%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Text */
+
+width: 141px;
+height: 17px;
+
+/* Button/Button md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+text-align: center;
+letter-spacing: 0.4px;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Show */
+
+position: absolute;
+height: 21px;
+left: 6.67%;
+right: 90.83%;
+top: calc(50% - 21px/2 - 240.5px);
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Pills */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0px;
+gap: 12px;
+
+position: absolute;
+width: 424px;
+height: 37px;
+right: 1388px;
+top: 195px;
+
+
+
+/* Pill / Active */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 10px 16px;
+gap: 10px;
+
+width: 164px;
+height: 37px;
+
+/* Seconday - CyberIL */
+background: #2961E0;
+border-radius: 99px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Profile */
+
+width: 132px;
+height: 17px;
+
+/* Button/Button md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+text-align: right;
+letter-spacing: 0.4px;
+
+/* 1) Theme Color / White */
+color: #FFFFFF;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Pill / Default */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 10px 16px;
+gap: 10px;
+
+width: 248px;
+height: 37px;
+
+border-radius: 99px;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Home */
+
+width: 216px;
+height: 17px;
+
+/* Button/Button md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+text-align: right;
+letter-spacing: 0.4px;
+
+/* 1) Theme Color/Heading & Display - Text */
+color: #414045;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Message board */
+
+position: absolute;
+width: 434px;
+height: 795px;
+left: 1458px;
+top: 257px;
+
+
+
+/* 🎨 Background */
+
+position: absolute;
+left: 75.94%;
+right: 1.46%;
+top: 23.8%;
+bottom: 2.59%;
+
+
+
+/* Shadow */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: rgba(0, 0, 0, 0.0001);
+box-shadow: 0px 4px 24px rgba(0, 0, 0, 0.06);
+border-radius: 6px;
+
+
+/* Background */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #FFFFFF;
+border-radius: 6px;
+
+
+/* Content */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 24px;
+
+position: absolute;
+width: 394px;
+height: 607px;
+left: 1478px;
+top: 281px;
+
+
+
+/* Title */
+
+width: 394px;
+height: 21px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* ✏️ Card Title */
+
+position: absolute;
+width: 246px;
+height: 21px;
+left: 0px;
+top: 0px;
+
+/* Heading/Heading H4 */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 18px;
+line-height: 21px;
+
+/* 1) Theme Color/Heading & Display - Text */
+color: #414045;
+
+
+
+/* ⭐️ Icon */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 0px;
+top: 0px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 20.83%;
+bottom: 20.83%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 20.83%;
+bottom: 20.83%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Pills */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0px;
+gap: 12px;
+
+width: 227px;
+height: 37px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Pill / Active */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 10px 21px;
+gap: 10px;
+
+width: 112px;
+height: 37px;
+
+/* Seconday - CyberIL */
+background: #2961E0;
+border-radius: 99px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Profile */
+
+width: 70px;
+height: 17px;
+
+/* Button/Button md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+text-align: right;
+letter-spacing: 0.4px;
+
+/* 1) Theme Color / White */
+color: #FFFFFF;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Pill / Default */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 10px 16px;
+gap: 10px;
+
+width: 103px;
+height: 37px;
+
+border-radius: 99px;
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Home */
+
+width: 71px;
+height: 17px;
+
+/* Button/Button md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+text-align: right;
+letter-spacing: 0.4px;
+
+/* 1) Theme Color/Heading & Display - Text */
+color: #414045;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Line */
+
+width: 394px;
+height: 1px;
+
+opacity: 0.12;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Messages */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 20px;
+
+width: 394px;
+height: 476px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Item */
+
+width: 394px;
+height: 42px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Starbucks */
+
+position: absolute;
+width: 208px;
+height: 21px;
+left: 52px;
+top: calc(50% - 21px/2 - 217.5px);
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* - $74 */
+
+position: absolute;
+width: 40px;
+height: 21px;
+right: 0px;
+top: calc(50% - 21px/2 - 216.5px);
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Icon */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 0px;
+top: calc(50% - 42px/2 - 217px);
+
+
+
+/* Background */
+
+position: absolute;
+width: 42px;
+left: 0px;
+top: 0%;
+bottom: 0%;
+
+/* 2) Opacity Color/Primary */
+background: rgba(34, 55, 189, 0.12);
+border-radius: 5px;
+
+
+/* ⭐️ Icon */
+
+position: absolute;
+left: 26.19%;
+right: 26.19%;
+top: 26.19%;
+bottom: 26.19%;
+
+
+
+/* Vector */
+
+position: absolute;
+visibility: hidden;
+left: 8.34%;
+right: 8.15%;
+top: 8.34%;
+bottom: 8.31%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Union */
+
+position: absolute;
+width: 16.67px;
+height: 16.67px;
+left: 1.67px;
+top: 1.67px;
+
+/* 1) Theme Color/Primary */
+background: #2237BD;
+
+
+/* Subtract */
+
+position: absolute;
+width: 6.67px;
+height: 6.67px;
+left: 1.67px;
+top: 1.67px;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Rectangle 108 */
+
+position: absolute;
+left: 8.33%;
+right: 58.33%;
+top: 8.33%;
+bottom: 58.33%;
+
+background: #D9D9D9;
+border-radius: 3px;
+
+
+/* Rectangle 109 */
+
+position: absolute;
+left: 16.67%;
+right: 66.67%;
+top: 16.67%;
+bottom: 66.67%;
+
+background: #D9D9D9;
+border-radius: 1px;
+
+
+/* Subtract */
+
+position: absolute;
+width: 6.67px;
+height: 6.67px;
+left: 11.67px;
+top: 11.67px;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Rectangle 108 */
+
+position: absolute;
+left: 58.33%;
+right: 8.33%;
+top: 58.33%;
+bottom: 8.33%;
+
+background: #D9D9D9;
+border-radius: 3px;
+
+
+/* Rectangle 109 */
+
+position: absolute;
+left: 66.67%;
+right: 16.67%;
+top: 66.67%;
+bottom: 16.67%;
+
+background: #D9D9D9;
+border-radius: 1px;
+
+
+/* Rectangle 110 */
+
+position: absolute;
+left: 20.83%;
+right: 70.83%;
+top: 41.67%;
+bottom: 29.17%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Rectangle 111 */
+
+position: absolute;
+left: 20.83%;
+right: 70.83%;
+top: 70.83%;
+bottom: -8.33%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+border-radius: 2px 0px 0px 0px;
+transform: rotate(-90deg);
+
+
+/* Item */
+
+width: 394px;
+height: 42px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Starbucks */
+
+position: absolute;
+width: 208px;
+height: 21px;
+left: 52px;
+top: calc(50% - 21px/2 - 154.5px);
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* - $74 */
+
+position: absolute;
+width: 40px;
+height: 21px;
+right: 0px;
+top: calc(50% - 21px/2 - 154.5px);
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Icon */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 0px;
+top: calc(50% - 42px/2 - 155px);
+
+
+
+/* Background */
+
+position: absolute;
+width: 42px;
+left: 0px;
+top: 0%;
+bottom: 0%;
+
+/* 2) Opacity Color/Danger */
+background: rgba(255, 63, 47, 0.12);
+border-radius: 5px;
+
+
+/* ⭐️ Icon */
+
+position: absolute;
+left: 26.19%;
+right: 26.19%;
+top: 26.19%;
+bottom: 26.19%;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 12.5%;
+bottom: 12.5%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 45.83%;
+right: 45.83%;
+top: 29.17%;
+bottom: 45.83%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 45.42%;
+right: 45.83%;
+top: 62.48%;
+bottom: 29.17%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 12.5%;
+bottom: 12.5%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 45.83%;
+right: 45.83%;
+top: 29.17%;
+bottom: 45.83%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 45.42%;
+right: 45.83%;
+top: 62.48%;
+bottom: 29.17%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Danger */
+background: #FF3F2F;
+
+
+/* Item */
+
+width: 394px;
+height: 42px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+
+
+/* Starbucks */
+
+position: absolute;
+width: 208px;
+height: 21px;
+left: 52px;
+top: calc(50% - 21px/2 - 93.5px);
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* - $74 */
+
+position: absolute;
+width: 40px;
+height: 21px;
+right: 0px;
+top: calc(50% - 21px/2 - 92.5px);
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Icon */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 0px;
+top: calc(50% - 42px/2 - 93px);
+
+
+
+/* Background */
+
+position: absolute;
+width: 42px;
+left: 0px;
+top: 0%;
+bottom: 0%;
+
+/* 2) Opacity Color/Primary */
+background: rgba(34, 55, 189, 0.12);
+border-radius: 5px;
+
+
+/* ⭐️ Icon */
+
+position: absolute;
+left: 26.19%;
+right: 26.19%;
+top: 26.19%;
+bottom: 26.19%;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 58.33%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 29.17%;
+right: 29.17%;
+top: 8.33%;
+bottom: 50%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 37.5%;
+right: 37.5%;
+top: 16.67%;
+bottom: 58.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 58.33%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 29.17%;
+right: 29.17%;
+top: 8.33%;
+bottom: 50%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 37.5%;
+right: 37.5%;
+top: 16.67%;
+bottom: 58.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Primary */
+background: #2237BD;
+
+
+/* Item */
+
+width: 394px;
+height: 42px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+flex-grow: 0;
+
+
+/* Starbucks */
+
+position: absolute;
+width: 208px;
+height: 21px;
+left: 52px;
+top: calc(50% - 21px/2 - 30.5px);
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* - $74 */
+
+position: absolute;
+width: 40px;
+height: 21px;
+right: 0px;
+top: calc(50% - 21px/2 - 30.5px);
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Icon */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 0px;
+top: calc(50% - 42px/2 - 31px);
+
+
+
+/* Background */
+
+position: absolute;
+width: 42px;
+left: 0px;
+top: 0%;
+bottom: 0%;
+
+/* 2) Opacity Color/Success */
+background: rgba(38, 188, 126, 0.12);
+border-radius: 5px;
+
+
+/* ⭐️ Icon */
+
+position: absolute;
+left: 26.19%;
+right: 26.19%;
+top: 26.19%;
+bottom: 26.19%;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 0%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 33.33%;
+right: 0%;
+top: 8.33%;
+bottom: 37.5%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 0%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 33.33%;
+right: 0%;
+top: 8.33%;
+bottom: 37.5%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Success */
+background: #26BC7E;
+
+
+/* Item */
+
+width: 394px;
+height: 42px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 4;
+flex-grow: 0;
+
+
+/* Starbucks */
+
+position: absolute;
+width: 208px;
+height: 21px;
+left: 52px;
+top: calc(50% - 21px/2 + 30.5px);
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* - $74 */
+
+position: absolute;
+width: 40px;
+height: 21px;
+right: 0px;
+top: calc(50% - 21px/2 + 31.5px);
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Icon */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 0px;
+top: calc(50% - 42px/2 + 31px);
+
+
+
+/* Background */
+
+position: absolute;
+width: 42px;
+left: 0px;
+top: 0%;
+bottom: 0%;
+
+/* 2) Opacity Color/Primary */
+background: rgba(34, 55, 189, 0.12);
+border-radius: 5px;
+
+
+/* 34) icon/Segment */
+
+position: absolute;
+left: 26.19%;
+right: 26.19%;
+top: 26.19%;
+bottom: 26.19%;
+
+
+
+/* Vector */
+
+position: absolute;
+visibility: hidden;
+left: 8.34%;
+right: 8.15%;
+top: 8.34%;
+bottom: 8.31%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Union */
+
+position: absolute;
+width: 16.67px;
+height: 16.67px;
+left: 1.67px;
+top: 1.67px;
+
+/* 1) Theme Color/Primary */
+background: #2237BD;
+
+
+/* Subtract */
+
+position: absolute;
+width: 6.67px;
+height: 6.67px;
+left: 1.67px;
+top: 1.67px;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Rectangle 108 */
+
+position: absolute;
+left: 8.33%;
+right: 58.33%;
+top: 8.33%;
+bottom: 58.33%;
+
+background: #D9D9D9;
+border-radius: 3px;
+
+
+/* Rectangle 109 */
+
+position: absolute;
+left: 16.67%;
+right: 66.67%;
+top: 16.67%;
+bottom: 66.67%;
+
+background: #D9D9D9;
+border-radius: 1px;
+
+
+/* Subtract */
+
+position: absolute;
+width: 6.67px;
+height: 6.67px;
+left: 11.67px;
+top: 11.67px;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Rectangle 108 */
+
+position: absolute;
+left: 58.33%;
+right: 8.33%;
+top: 58.33%;
+bottom: 8.33%;
+
+background: #D9D9D9;
+border-radius: 3px;
+
+
+/* Rectangle 109 */
+
+position: absolute;
+left: 66.67%;
+right: 16.67%;
+top: 66.67%;
+bottom: 16.67%;
+
+background: #D9D9D9;
+border-radius: 1px;
+
+
+/* Rectangle 110 */
+
+position: absolute;
+left: 20.83%;
+right: 70.83%;
+top: 41.67%;
+bottom: 29.17%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Rectangle 111 */
+
+position: absolute;
+left: 20.83%;
+right: 70.83%;
+top: 70.83%;
+bottom: -8.33%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+border-radius: 2px 0px 0px 0px;
+transform: rotate(-90deg);
+
+
+/* Item */
+
+width: 394px;
+height: 42px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 5;
+flex-grow: 0;
+
+
+/* Starbucks */
+
+position: absolute;
+width: 208px;
+height: 21px;
+left: 52px;
+top: calc(50% - 21px/2 + 92.5px);
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* - $74 */
+
+position: absolute;
+width: 40px;
+height: 21px;
+right: 0px;
+top: calc(50% - 21px/2 + 93.5px);
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Icon */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 0px;
+top: calc(50% - 42px/2 + 93px);
+
+
+
+/* Background */
+
+position: absolute;
+width: 42px;
+left: 0px;
+top: 0%;
+bottom: 0%;
+
+/* 2) Opacity Color/Success */
+background: rgba(38, 188, 126, 0.12);
+border-radius: 5px;
+
+
+/* ⭐️ Icon */
+
+position: absolute;
+left: 26.19%;
+right: 26.19%;
+top: 26.19%;
+bottom: 26.19%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 16.67%;
+bottom: 16.67%;
+
+/* 1) Theme Color/Success */
+background: #26BC7E;
+
+
+/* Item */
+
+width: 394px;
+height: 42px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 6;
+flex-grow: 0;
+
+
+/* Starbucks */
+
+position: absolute;
+width: 208px;
+height: 21px;
+left: 52px;
+top: calc(50% - 21px/2 + 154.5px);
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* - $74 */
+
+position: absolute;
+width: 40px;
+height: 21px;
+right: 0px;
+top: calc(50% - 21px/2 + 155.5px);
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Icon */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 0px;
+top: calc(50% - 42px/2 + 155px);
+
+
+
+/* Background */
+
+position: absolute;
+width: 42px;
+left: 0px;
+top: 0%;
+bottom: 0%;
+
+/* 2) Opacity Color/Primary */
+background: rgba(34, 55, 189, 0.12);
+border-radius: 5px;
+
+
+/* 34) icon/Segment */
+
+position: absolute;
+left: 26.19%;
+right: 26.19%;
+top: 26.19%;
+bottom: 26.19%;
+
+
+
+/* Vector */
+
+position: absolute;
+visibility: hidden;
+left: 8.34%;
+right: 8.15%;
+top: 8.34%;
+bottom: 8.31%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Union */
+
+position: absolute;
+width: 16.67px;
+height: 16.67px;
+left: 1.67px;
+top: 1.67px;
+
+/* 1) Theme Color/Primary */
+background: #2237BD;
+
+
+/* Subtract */
+
+position: absolute;
+width: 6.67px;
+height: 6.67px;
+left: 1.67px;
+top: 1.67px;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Rectangle 108 */
+
+position: absolute;
+left: 8.33%;
+right: 58.33%;
+top: 8.33%;
+bottom: 58.33%;
+
+background: #D9D9D9;
+border-radius: 3px;
+
+
+/* Rectangle 109 */
+
+position: absolute;
+left: 16.67%;
+right: 66.67%;
+top: 16.67%;
+bottom: 66.67%;
+
+background: #D9D9D9;
+border-radius: 1px;
+
+
+/* Subtract */
+
+position: absolute;
+width: 6.67px;
+height: 6.67px;
+left: 11.67px;
+top: 11.67px;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Rectangle 108 */
+
+position: absolute;
+left: 58.33%;
+right: 8.33%;
+top: 58.33%;
+bottom: 8.33%;
+
+background: #D9D9D9;
+border-radius: 3px;
+
+
+/* Rectangle 109 */
+
+position: absolute;
+left: 66.67%;
+right: 16.67%;
+top: 66.67%;
+bottom: 16.67%;
+
+background: #D9D9D9;
+border-radius: 1px;
+
+
+/* Rectangle 110 */
+
+position: absolute;
+left: 20.83%;
+right: 70.83%;
+top: 41.67%;
+bottom: 29.17%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Rectangle 111 */
+
+position: absolute;
+left: 20.83%;
+right: 70.83%;
+top: 70.83%;
+bottom: -8.33%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+border-radius: 2px 0px 0px 0px;
+transform: rotate(-90deg);
+
+
+/* Item */
+
+width: 394px;
+height: 42px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 7;
+flex-grow: 0;
+
+
+/* Starbucks */
+
+position: absolute;
+width: 208px;
+height: 21px;
+left: 52px;
+top: calc(50% - 21px/2 + 217.5px);
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* - $74 */
+
+position: absolute;
+width: 40px;
+height: 21px;
+right: 0px;
+top: calc(50% - 21px/2 + 217.5px);
+
+font-family: 'Montserrat';
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Icon */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 0px;
+top: calc(50% - 42px/2 + 217px);
+
+
+
+/* Background */
+
+position: absolute;
+width: 42px;
+left: 0px;
+top: 0%;
+bottom: 0%;
+
+/* 2) Opacity Color/Warning */
+background: rgba(255, 171, 51, 0.12);
+border-radius: 5px;
+
+
+/* ⭐️ Icon */
+
+position: absolute;
+left: 26.19%;
+right: 26.19%;
+top: 26.19%;
+bottom: 26.19%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 16.67%;
+bottom: 16.67%;
+
+/* 1) Theme Color/Warning */
+background: #FF9F43;
+
+
+/* Table / Labels */
+
+position: absolute;
+width: 1334px;
+height: 40px;
+left: 108px;
+top: 343px;
+
+
+
+/* Table Header */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 31.76%;
+bottom: 64.54%;
+
+/* 1) Theme Color/Table Header */
+background: #F3F2F7;
+opacity: 0;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 32.69%;
+bottom: 65.46%;
+
+
+
+/* Unchecked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Unchecked */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+border: 1.5px solid #D8D6DE;
+border-radius: 3px;
+
+
+/* Name */
+
+position: absolute;
+width: 27px;
+height: 14px;
+left: 212px;
+top: calc(50% - 14px/2 - 177px);
+
+/* Table/Table Header */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 600;
+font-size: 12px;
+line-height: 14px;
+letter-spacing: 1px;
+
+/* 1) Theme Color/Primary */
+color: #2237BD;
+
+
+
+/* 34) icon/chevron-up */
+
+position: absolute;
+width: 16px;
+height: 16px;
+left: 241px;
+top: 355px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+/* 1) Theme Color/Primary */
+background: #2237BD;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Primary */
+background: #2237BD;
+
+
+/* Name */
+
+position: absolute;
+width: 80.59px;
+height: 14px;
+left: 352px;
+top: calc(50% - 14px/2 - 177px);
+
+/* Table/Table Header */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 600;
+font-size: 12px;
+line-height: 14px;
+letter-spacing: 1px;
+
+/* 1) Theme Color/Heading & Display - Text */
+color: #414045;
+
+
+
+/* Name */
+
+position: absolute;
+width: 98px;
+height: 14px;
+left: 483px;
+top: calc(50% - 14px/2 - 177px);
+
+/* Table/Table Header */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 600;
+font-size: 12px;
+line-height: 14px;
+letter-spacing: 1px;
+
+/* 1) Theme Color/Heading & Display - Text */
+color: #414045;
+
+
+
+/* Name */
+
+position: absolute;
+width: 122px;
+height: 14px;
+left: 654px;
+top: calc(50% - 14px/2 - 177px);
+
+/* Table/Table Header */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 600;
+font-size: 12px;
+line-height: 14px;
+letter-spacing: 1px;
+
+/* 1) Theme Color/Heading & Display - Text */
+color: #414045;
+
+
+
+/* Name */
+
+position: absolute;
+width: 122px;
+height: 14px;
+left: 821px;
+top: calc(50% - 14px/2 - 177px);
+
+/* Table/Table Header */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 600;
+font-size: 12px;
+line-height: 14px;
+letter-spacing: 1px;
+
+/* 1) Theme Color/Heading & Display - Text */
+color: #414045;
+
+
+
+/* Name */
+
+position: absolute;
+width: 72px;
+height: 14px;
+left: 982px;
+top: calc(50% - 14px/2 - 177px);
+
+/* Table/Table Header */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 600;
+font-size: 12px;
+line-height: 14px;
+letter-spacing: 1px;
+
+/* 1) Theme Color/Heading & Display - Text */
+color: #414045;
+
+
+
+/* Border */
+
+position: absolute;
+width: 1334px;
+height: 1px;
+left: 108px;
+top: 382px;
+
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 35.37%;
+bottom: 64.54%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 383px;
+
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 383px;
+
+
+
+/* Table Row */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 35.46%;
+bottom: 59.17%;
+
+background: #FFFFFF;
+
+
+/* 34) icon/chevron-down */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 168px;
+top: 400px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 40.74%;
+bottom: 59.17%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 37.22%;
+bottom: 60.93%;
+
+/* 3) Radios Shadow / Primary */
+filter: drop-shadow(0px 2px 4px rgba(115, 103, 240, 0.4));
+
+
+/* Checked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Checked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+/* 1) Theme Color/Primary */
+background: #2237BD;
+border-radius: 3px;
+
+
+/* Path */
+
+position: absolute;
+width: 8px;
+height: 6px;
+left: calc(50% - 8px/2);
+top: calc(50% - 6px/2);
+
+border: 1.5px solid #FFFFFF;
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 100px;
+height: 21px;
+left: 212px;
+top: 401px;
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 91px;
+height: 21px;
+left: 352px;
+top: 401px;
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 131px;
+height: 21px;
+left: 483px;
+top: 401px;
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 127px;
+height: 21px;
+left: 654px;
+top: 401px;
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 121px;
+height: 21px;
+left: 821px;
+top: 401px;
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 70px;
+height: 21px;
+left: 982px;
+top: 401px;
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 34) icon/more-horizontal */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 498px;
+top: 402px;
+
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 441px;
+
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 441px;
+
+
+
+/* Table Row */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 40.83%;
+bottom: 53.8%;
+
+background: #FFFFFF;
+
+
+/* 34) icon/chevron-down */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 168px;
+top: 458px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 46.11%;
+bottom: 53.8%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 42.59%;
+bottom: 55.56%;
+
+
+
+/* Unchecked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Unchecked */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+border: 1.5px solid #D8D6DE;
+border-radius: 3px;
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 100px;
+height: 21px;
+left: 212px;
+top: calc(50% - 21px/2 - 70.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 91px;
+height: 21px;
+left: 352px;
+top: calc(50% - 21px/2 - 70.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 131px;
+height: 21px;
+left: 483px;
+top: calc(50% - 21px/2 - 70.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 127px;
+height: 21px;
+left: 654px;
+top: calc(50% - 21px/2 - 70.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 121px;
+height: 21px;
+left: 821px;
+top: calc(50% - 21px/2 - 70.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 70px;
+height: 21px;
+left: 982px;
+top: calc(50% - 21px/2 - 70.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 34) icon/more-horizontal */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 498px;
+top: 460px;
+
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 499px;
+
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 499px;
+
+
+
+/* Table Row */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 46.2%;
+bottom: 48.43%;
+
+background: #FFFFFF;
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 51.48%;
+bottom: 48.43%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* 34) icon/chevron-down */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 168px;
+top: 516px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 47.96%;
+bottom: 50.19%;
+
+/* 3) Radios Shadow / Primary */
+filter: drop-shadow(0px 2px 4px rgba(115, 103, 240, 0.4));
+
+
+/* Checked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Checked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+/* 1) Theme Color/Primary */
+background: #2237BD;
+border-radius: 3px;
+
+
+/* Path */
+
+position: absolute;
+width: 8px;
+height: 6px;
+left: calc(50% - 8px/2);
+top: calc(50% - 6px/2);
+
+border: 1.5px solid #FFFFFF;
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 100px;
+height: 21px;
+left: 212px;
+top: calc(50% - 21px/2 - 12.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 91px;
+height: 21px;
+left: 352px;
+top: calc(50% - 21px/2 - 12.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 131px;
+height: 21px;
+left: 483px;
+top: calc(50% - 21px/2 - 12.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 127px;
+height: 21px;
+left: 654px;
+top: calc(50% - 21px/2 - 12.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 121px;
+height: 21px;
+left: 821px;
+top: calc(50% - 21px/2 - 12.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 70px;
+height: 21px;
+left: 982px;
+top: calc(50% - 21px/2 - 12.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 34) icon/more-horizontal */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 498px;
+top: 518px;
+
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 557px;
+
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 557px;
+
+
+
+/* Table Row */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 51.57%;
+bottom: 43.06%;
+
+background: #FFFFFF;
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 56.85%;
+bottom: 43.06%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* 34) icon/chevron-down */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 168px;
+top: 574px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 53.33%;
+bottom: 44.81%;
+
+
+
+/* Unchecked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Unchecked */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+border: 1.5px solid #D8D6DE;
+border-radius: 3px;
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 100px;
+height: 21px;
+left: 212px;
+top: calc(50% - 21px/2 + 45.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 91px;
+height: 21px;
+left: 352px;
+top: calc(50% - 21px/2 + 45.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 131px;
+height: 21px;
+left: 483px;
+top: calc(50% - 21px/2 + 45.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 127px;
+height: 21px;
+left: 654px;
+top: calc(50% - 21px/2 + 45.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 121px;
+height: 21px;
+left: 821px;
+top: calc(50% - 21px/2 + 45.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 70px;
+height: 21px;
+left: 982px;
+top: calc(50% - 21px/2 + 45.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 34) icon/more-horizontal */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 498px;
+top: 576px;
+
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 673px;
+
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 673px;
+
+
+
+/* Table Row */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 62.31%;
+bottom: 32.31%;
+
+background: #FFFFFF;
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 67.59%;
+bottom: 32.31%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* 34) icon/chevron-down */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 168px;
+top: 690px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 64.07%;
+bottom: 34.07%;
+
+
+
+/* Unchecked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Unchecked */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+border: 1.5px solid #D8D6DE;
+border-radius: 3px;
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 100px;
+height: 21px;
+left: 212px;
+top: calc(50% - 21px/2 + 161.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 91px;
+height: 21px;
+left: 352px;
+top: calc(50% - 21px/2 + 161.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 131px;
+height: 21px;
+left: 483px;
+top: calc(50% - 21px/2 + 161.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 127px;
+height: 21px;
+left: 654px;
+top: calc(50% - 21px/2 + 161.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 121px;
+height: 21px;
+left: 821px;
+top: calc(50% - 21px/2 + 161.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 70px;
+height: 21px;
+left: 982px;
+top: calc(50% - 21px/2 + 161.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 34) icon/more-horizontal */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 498px;
+top: 692px;
+
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 789px;
+
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 789px;
+
+
+
+/* Table Row */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 73.06%;
+bottom: 21.57%;
+
+background: #FFFFFF;
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 78.33%;
+bottom: 21.57%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* 34) icon/chevron-down */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 168px;
+top: 806px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 74.81%;
+bottom: 23.33%;
+
+
+
+/* Unchecked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Unchecked */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+border: 1.5px solid #D8D6DE;
+border-radius: 3px;
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 100px;
+height: 21px;
+left: 212px;
+top: calc(50% - 21px/2 + 277.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 91px;
+height: 21px;
+left: 352px;
+top: calc(50% - 21px/2 + 277.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 131px;
+height: 21px;
+left: 483px;
+top: calc(50% - 21px/2 + 277.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 127px;
+height: 21px;
+left: 654px;
+top: calc(50% - 21px/2 + 277.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 121px;
+height: 21px;
+left: 821px;
+top: calc(50% - 21px/2 + 277.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 70px;
+height: 21px;
+left: 982px;
+top: calc(50% - 21px/2 + 277.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 34) icon/more-horizontal */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 498px;
+top: 808px;
+
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 905px;
+
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 905px;
+
+
+
+/* Table Row */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 83.8%;
+bottom: 10.83%;
+
+background: #FFFFFF;
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 89.07%;
+bottom: 10.83%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* 34) icon/chevron-down */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 168px;
+top: 922px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 85.56%;
+bottom: 12.59%;
+
+
+
+/* Unchecked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Unchecked */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+border: 1.5px solid #D8D6DE;
+border-radius: 3px;
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 100px;
+height: 21px;
+left: 212px;
+top: calc(50% - 21px/2 + 393.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 91px;
+height: 21px;
+left: 352px;
+top: calc(50% - 21px/2 + 393.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 131px;
+height: 21px;
+left: 483px;
+top: calc(50% - 21px/2 + 393.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 127px;
+height: 21px;
+left: 654px;
+top: calc(50% - 21px/2 + 393.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 121px;
+height: 21px;
+left: 821px;
+top: calc(50% - 21px/2 + 393.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 70px;
+height: 21px;
+left: 982px;
+top: calc(50% - 21px/2 + 393.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 34) icon/more-horizontal */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 498px;
+top: 924px;
+
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 615px;
+
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 615px;
+
+
+
+/* Table Row */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 56.94%;
+bottom: 37.69%;
+
+background: #FFFFFF;
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 62.22%;
+bottom: 37.69%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* 34) icon/chevron-down */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 168px;
+top: 632px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 58.7%;
+bottom: 39.44%;
+
+
+
+/* Unchecked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Unchecked */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+border: 1.5px solid #D8D6DE;
+border-radius: 3px;
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 100px;
+height: 21px;
+left: 212px;
+top: calc(50% - 21px/2 + 104.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 91px;
+height: 21px;
+left: 352px;
+top: calc(50% - 21px/2 + 104.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 131px;
+height: 21px;
+left: 483px;
+top: calc(50% - 21px/2 + 104.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 127px;
+height: 21px;
+left: 654px;
+top: calc(50% - 21px/2 + 104.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 121px;
+height: 21px;
+left: 821px;
+top: calc(50% - 21px/2 + 104.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 70px;
+height: 21px;
+left: 982px;
+top: calc(50% - 21px/2 + 104.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 34) icon/more-horizontal */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 498px;
+top: 634px;
+
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 731px;
+
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 731px;
+
+
+
+/* Table Row */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 67.69%;
+bottom: 26.94%;
+
+background: #FFFFFF;
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 72.96%;
+bottom: 26.94%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* 34) icon/chevron-down */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 168px;
+top: 748px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 69.44%;
+bottom: 28.7%;
+
+
+
+/* Unchecked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Unchecked */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+border: 1.5px solid #D8D6DE;
+border-radius: 3px;
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 100px;
+height: 21px;
+left: 212px;
+top: calc(50% - 21px/2 + 220.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 91px;
+height: 21px;
+left: 352px;
+top: calc(50% - 21px/2 + 220.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 131px;
+height: 21px;
+left: 483px;
+top: calc(50% - 21px/2 + 220.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 127px;
+height: 21px;
+left: 654px;
+top: calc(50% - 21px/2 + 220.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 121px;
+height: 21px;
+left: 821px;
+top: calc(50% - 21px/2 + 220.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 70px;
+height: 21px;
+left: 982px;
+top: calc(50% - 21px/2 + 220.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 34) icon/more-horizontal */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 498px;
+top: 750px;
+
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 847px;
+
+
+
+/* Table row */
+
+position: absolute;
+width: 1334px;
+height: 58px;
+left: 108px;
+top: 847px;
+
+
+
+/* Table Row */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 78.43%;
+bottom: 16.2%;
+
+background: #FFFFFF;
+
+
+/* line */
+
+position: absolute;
+left: 5.62%;
+right: 24.9%;
+top: 83.7%;
+bottom: 16.2%;
+
+opacity: 0.08;
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+
+
+/* 34) icon/chevron-down */
+
+position: absolute;
+width: 24px;
+height: 24px;
+left: 168px;
+top: 864px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 20.83%;
+right: 20.83%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Unchecked */
+
+position: absolute;
+left: 6.67%;
+right: 92.29%;
+top: 80.19%;
+bottom: 17.96%;
+
+
+
+/* Unchecked */
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: 1px;
+top: 1px;
+
+
+
+/* Unchecked */
+
+box-sizing: border-box;
+
+position: absolute;
+width: 18px;
+height: 18px;
+left: calc(50% - 18px/2);
+top: calc(50% - 18px/2);
+
+border: 1.5px solid #D8D6DE;
+border-radius: 3px;
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 100px;
+height: 21px;
+left: 212px;
+top: calc(50% - 21px/2 + 336.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 91px;
+height: 21px;
+left: 352px;
+top: calc(50% - 21px/2 + 336.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 131px;
+height: 21px;
+left: 483px;
+top: calc(50% - 21px/2 + 336.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 127px;
+height: 21px;
+left: 654px;
+top: calc(50% - 21px/2 + 336.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 121px;
+height: 21px;
+left: 821px;
+top: calc(50% - 21px/2 + 336.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Myra Foster */
+
+position: absolute;
+width: 70px;
+height: 21px;
+left: 982px;
+top: calc(50% - 21px/2 + 336.5px);
+
+/* Body/Paragraph Semi Bold */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 34) icon/more-horizontal */
+
+position: absolute;
+width: 20px;
+height: 20px;
+right: 498px;
+top: 866px;
+
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Shape */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 70.83%;
+right: 12.5%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 70.83%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* 04) Buttons / 1) Default / 1) Rounded / 1) Default Icon Right */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 10px 22px;
+gap: 8px;
+
+position: absolute;
+width: 122px;
+height: 37px;
+left: 1770px;
+top: 118px;
+
+/* 4) Gradient Color/Primary */
+background: linear-gradient(69.45deg, #2A62E1 27.27%, #1C2BB3 100%);
+border-radius: 99px;
+
+
+/* 34) icon/refresh-ccw */
+
+width: 14px;
+height: 14px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Mask */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 0%;
+right: 10.94%;
+top: 8.33%;
+bottom: 54.24%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 10.53%;
+right: 0%;
+top: 54.1%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 0%;
+right: 10.94%;
+top: 8.33%;
+bottom: 54.24%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 10.53%;
+right: 0%;
+top: 54.1%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color / White */
+background: #FFFFFF;
+
+
+/* Text */
+
+width: 56px;
+height: 17px;
+
+/* Button/Button md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+text-align: center;
+letter-spacing: 0.4px;
+
+/* 1) Theme Color / White */
+color: #FFFFFF;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Rectangle 112 */
+
+position: absolute;
+width: 4px;
+height: 400px;
+left: 1438px;
+top: 464.5px;
+
+/* 1) Theme Color/Primary */
+background: #2237BD;
+
+
+/* Menu Collapse */
+
+position: absolute;
+left: 0px;
+right: 1840px;
+top: 0px;
+bottom: 0px;
+
+
+
+/* Background */
+
+position: absolute;
+width: 80px;
+height: 1080px;
+left: 0px;
+top: 0px;
+
+
+
+/* Shadow */
+
+position: absolute;
+left: 0px;
+right: 0px;
+top: 0px;
+bottom: 0px;
+
+background: rgba(0, 0, 0, 0.0001);
+box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.05);
+
+
+/* Backdround */
+
+position: absolute;
+left: 0px;
+right: 0px;
+top: 0px;
+bottom: 0px;
+
+background: #FFFFFF;
+
+
+/* Rectangle 1 */
+
+position: absolute;
+width: 80px;
+height: 80px;
+left: 0px;
+top: 0px;
+
+background: #D9D9D9;
+opacity: 0;
+
+
+/* Frame 174 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 6px;
+
+position: absolute;
+width: 45px;
+height: 42.32px;
+left: 17.5px;
+top: 18.84px;
+
+
+
+/* Group */
+
+width: 45px;
+height: 27.82px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 76.92%;
+right: 0%;
+top: 20.59%;
+bottom: 54.87%;
+
+background: linear-gradient(124.07deg, #739FDC -221.03%, #6F9CDE -183.57%, #6595E5 -154.44%, #5389F1 -125.3%, #3F7CFF -104.49%, #2C58DF -46.23%, #1D3AC4 12.04%, #1636C7 178.51%);
+
+
+/* Group */
+
+position: absolute;
+left: 0%;
+right: 13.63%;
+top: 20.61%;
+bottom: 54.85%;
+
+
+
+/* Group */
+
+position: absolute;
+left: 0%;
+right: 38.49%;
+top: 20.61%;
+bottom: 54.85%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 15.61%;
+right: 83.7%;
+top: 21.42%;
+bottom: 78.28%;
+
+background: linear-gradient(105.74deg, #739FDC -2794.05%, #6F9CDE -1157.35%, #6595E5 115.65%, #5389F1 1388.64%, #3F7CFF 2297.93%, #2C58DF 4843.92%, #1D3AC4 7389.91%, #1636C7 14664.17%);
+
+
+/* Vector */
+
+position: absolute;
+left: 17.59%;
+right: 81.94%;
+top: 22.45%;
+bottom: 77.25%;
+
+background: linear-gradient(111.61deg, #739FDC -4154.74%, #6F9CDE -1955.54%, #6595E5 -245.05%, #5389F1 1465.44%, #3F7CFF 2687.22%, #2C58DF 6108.2%, #1D3AC4 9529.18%, #1636C7 19303.41%);
+
+
+/* Vector */
+
+position: absolute;
+left: 13.63%;
+right: 85.71%;
+top: 20.82%;
+bottom: 79.03%;
+
+background: linear-gradient(98.77deg, #739FDC -2954.29%, #6F9CDE -1040.99%, #6595E5 447.14%, #5389F1 1935.27%, #3F7CFF 2998.21%, #2C58DF 5974.47%, #1D3AC4 8950.72%, #1636C7 17454.3%);
+
+
+/* Vector */
+
+position: absolute;
+left: 13.63%;
+right: 85.71%;
+top: 44.75%;
+bottom: 55.09%;
+
+background: linear-gradient(98.77deg, #739FDC -4964.35%, #6F9CDE -3051.15%, #6595E5 -1563.1%, #5389F1 -75.05%, #3F7CFF 987.84%, #2C58DF 3963.94%, #1D3AC4 6940.03%, #1636C7 15443.16%);
+
+
+/* Vector */
+
+position: absolute;
+left: 17.59%;
+right: 81.94%;
+top: 42.97%;
+bottom: 56.73%;
+
+background: linear-gradient(111.61deg, #739FDC -6135.75%, #6F9CDE -3936.54%, #6595E5 -2226.05%, #5389F1 -515.56%, #3F7CFF 706.22%, #2C58DF 4127.2%, #1D3AC4 7548.18%, #1636C7 17322.41%);
+
+
+/* Vector */
+
+position: absolute;
+left: 18.08%;
+right: 80.11%;
+top: 41.3%;
+bottom: 57.04%;
+
+background: linear-gradient(120.22deg, #739FDC -1384.41%, #6F9CDE -880.9%, #6595E5 -489.27%, #5389F1 -97.65%, #3F7CFF 182.08%, #2C58DF 965.32%, #1D3AC4 1748.57%, #1636C7 3986.41%);
+
+
+/* Vector */
+
+position: absolute;
+left: 15.61%;
+right: 83.7%;
+top: 44.01%;
+bottom: 55.69%;
+
+background: linear-gradient(105.14deg, #739FDC -4456.77%, #6F9CDE -2805.64%, #6595E5 -1521.43%, #5389F1 -237.22%, #3F7CFF 680.07%, #2C58DF 3248.49%, #1D3AC4 5816.92%, #1636C7 13155.26%);
+
+
+/* Vector */
+
+position: absolute;
+left: 18.08%;
+right: 79.3%;
+top: 22.76%;
+bottom: 74.52%;
+
+background: linear-gradient(123.38deg, #739FDC -644.39%, #6F9CDE -311.56%, #6595E5 -52.69%, #5389F1 206.17%, #3F7CFF 391.08%, #2C58DF 908.81%, #1D3AC4 1426.54%, #1636C7 2905.78%);
+
+
+/* Vector */
+
+position: absolute;
+left: 20.53%;
+right: 78.95%;
+top: 39.82%;
+bottom: 59.51%;
+
+background: linear-gradient(129.59deg, #739FDC -4370.23%, #6F9CDE -2838.99%, #6595E5 -1648.03%, #5389F1 -457.07%, #3F7CFF 393.61%, #2C58DF 2775.53%, #1D3AC4 5157.45%, #1636C7 11962.93%);
+
+
+/* Vector */
+
+position: absolute;
+left: 47.21%;
+right: 52.13%;
+top: 44.75%;
+bottom: 55.09%;
+
+background: linear-gradient(98.77deg, #739FDC -9398.03%, #6F9CDE -7484.83%, #6595E5 -5996.78%, #5389F1 -4508.73%, #3F7CFF -3445.84%, #2C58DF -469.74%, #1D3AC4 2506.36%, #1636C7 11009.49%);
+
+
+/* Vector */
+
+position: absolute;
+left: 41.62%;
+right: 56.57%;
+top: 22.76%;
+bottom: 75.57%;
+
+background: linear-gradient(120.38deg, #739FDC -1799.87%, #6F9CDE -1294.37%, #6595E5 -901.21%, #5389F1 -508.04%, #3F7CFF -227.21%, #2C58DF 559.12%, #1D3AC4 1345.45%, #1636C7 3592.1%);
+
+
+/* Vector */
+
+position: absolute;
+left: 40.46%;
+right: 59.03%;
+top: 25.25%;
+bottom: 74.08%;
+
+background: linear-gradient(129.59deg, #739FDC -5496.49%, #6F9CDE -3965.26%, #6595E5 -2774.3%, #5389F1 -1583.34%, #3F7CFF -732.65%, #2C58DF 1649.27%, #1D3AC4 4031.18%, #1636C7 10836.67%);
+
+
+/* Vector */
+
+position: absolute;
+left: 45.2%;
+right: 54.11%;
+top: 44.01%;
+bottom: 55.69%;
+
+background: linear-gradient(105.14deg, #739FDC -7827.97%, #6F9CDE -6176.84%, #6595E5 -4892.63%, #5389F1 -3608.42%, #3F7CFF -2691.12%, #2C58DF -122.7%, #1D3AC4 2445.72%, #1636C7 9784.07%);
+
+
+/* Vector */
+
+position: absolute;
+left: 45.2%;
+right: 54.11%;
+top: 21.41%;
+bottom: 78.29%;
+
+background: linear-gradient(105.74deg, #739FDC -6134.77%, #6F9CDE -4498.06%, #6595E5 -3225.06%, #5389F1 -1952.07%, #3F7CFF -1042.78%, #2C58DF 1503.21%, #1D3AC4 4049.2%, #1636C7 11323.46%);
+
+
+/* Vector */
+
+position: absolute;
+left: 47.23%;
+right: 52.12%;
+top: 20.82%;
+bottom: 79.03%;
+
+background: linear-gradient(98.77deg, #739FDC -7389.41%, #6F9CDE -5476.1%, #6595E5 -3987.97%, #5389F1 -2499.85%, #3F7CFF -1436.9%, #2C58DF 1539.35%, #1D3AC4 4515.61%, #1636C7 13019.19%);
+
+
+/* Vector */
+
+position: absolute;
+left: 40.8%;
+right: 56.57%;
+top: 40.24%;
+bottom: 57.04%;
+
+background: linear-gradient(123.38deg, #739FDC -1421.7%, #6F9CDE -1088.88%, #6595E5 -830.01%, #5389F1 -571.14%, #3F7CFF -386.24%, #2C58DF 131.49%, #1D3AC4 649.22%, #1636C7 2128.46%);
+
+
+/* Vector */
+
+position: absolute;
+left: 43.44%;
+right: 56.09%;
+top: 22.45%;
+bottom: 77.25%;
+
+background: linear-gradient(111.61deg, #739FDC -8076.88%, #6F9CDE -5877.53%, #6595E5 -4166.92%, #5389F1 -2456.31%, #3F7CFF -1234.45%, #2C58DF 2186.76%, #1D3AC4 5607.98%, #1636C7 15382.88%);
+
+
+/* Vector */
+
+position: absolute;
+left: 43.45%;
+right: 56.08%;
+top: 42.97%;
+bottom: 56.73%;
+
+background: linear-gradient(111.61deg, #739FDC -10059.73%, #6F9CDE -7860.53%, #6595E5 -6150.04%, #5389F1 -4439.54%, #3F7CFF -3217.77%, #2C58DF 203.21%, #1D3AC4 3624.2%, #1636C7 13398.43%);
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 38.49%;
+top: 20.61%;
+bottom: 54.85%;
+
+background: linear-gradient(104.25deg, #739FDC -11.17%, #6F9CDE 7.62%, #6595E5 22.23%, #5389F1 36.85%, #3F7CFF 47.29%, #2C58DF 76.52%, #1D3AC4 105.75%, #1636C7 189.26%);
+
+
+/* Group */
+
+position: absolute;
+left: 52.12%;
+right: 13.63%;
+top: 20.82%;
+bottom: 55.09%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 54.1%;
+right: 45.21%;
+top: 21.42%;
+bottom: 78.28%;
+
+background: linear-gradient(105.74deg, #739FDC -7139.57%, #6F9CDE -5502.97%, #6595E5 -4230.05%, #5389F1 -2957.14%, #3F7CFF -2047.91%, #2C58DF 497.92%, #1D3AC4 3043.75%, #1636C7 10317.55%);
+
+
+/* Vector */
+
+position: absolute;
+left: 56.08%;
+right: 43.45%;
+top: 22.45%;
+bottom: 77.25%;
+
+background: linear-gradient(111.61deg, #739FDC -9995.39%, #6F9CDE -7796.19%, #6595E5 -6085.7%, #5389F1 -4375.21%, #3F7CFF -3153.43%, #2C58DF 267.55%, #1D3AC4 3688.53%, #1636C7 13462.76%);
+
+
+/* Vector */
+
+position: absolute;
+left: 52.13%;
+right: 47.21%;
+top: 20.82%;
+bottom: 79.03%;
+
+background: linear-gradient(98.77deg, #739FDC -8036%, #6F9CDE -6122.79%, #6595E5 -4634.75%, #5389F1 -3146.7%, #3F7CFF -2083.81%, #2C58DF 892.29%, #1D3AC4 3868.39%, #1636C7 12371.52%);
+
+
+/* Vector */
+
+position: absolute;
+left: 52.12%;
+right: 47.23%;
+top: 44.75%;
+bottom: 55.09%;
+
+background: linear-gradient(98.77deg, #739FDC -10045.69%, #6F9CDE -8132.38%, #6595E5 -6644.26%, #5389F1 -5156.13%, #3F7CFF -4093.18%, #2C58DF -1116.93%, #1D3AC4 1859.32%, #1636C7 10362.9%);
+
+
+/* Vector */
+
+position: absolute;
+left: 56.09%;
+right: 43.44%;
+top: 42.97%;
+bottom: 56.73%;
+
+background: linear-gradient(111.61deg, #739FDC -11978.14%, #6F9CDE -9778.94%, #6595E5 -8068.45%, #5389F1 -6357.96%, #3F7CFF -5136.18%, #2C58DF -1715.2%, #1D3AC4 1705.78%, #1636C7 11480.01%);
+
+
+/* Vector */
+
+position: absolute;
+left: 56.56%;
+right: 41.62%;
+top: 41.3%;
+bottom: 57.04%;
+
+background: linear-gradient(120.22deg, #739FDC -2721.55%, #6F9CDE -2218.07%, #6595E5 -1826.48%, #5389F1 -1434.89%, #3F7CFF -1155.18%, #2C58DF -372%, #1D3AC4 411.18%, #1636C7 2648.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 54.1%;
+right: 45.21%;
+top: 44.01%;
+bottom: 55.69%;
+
+background: linear-gradient(105.14deg, #739FDC -8841.85%, #6F9CDE -7190.61%, #6595E5 -5906.32%, #5389F1 -4622.03%, #3F7CFF -3704.68%, #2C58DF -1136.09%, #1D3AC4 1432.5%, #1636C7 8771.31%);
+
+
+/* Vector */
+
+position: absolute;
+left: 56.57%;
+right: 40.8%;
+top: 22.76%;
+bottom: 74.52%;
+
+background: linear-gradient(123.37deg, #739FDC -1528.69%, #6F9CDE -1195.85%, #6595E5 -936.97%, #5389F1 -678.1%, #3F7CFF -493.18%, #2C58DF 24.57%, #1D3AC4 542.33%, #1636C7 2021.63%);
+
+
+/* Vector */
+
+position: absolute;
+left: 59.01%;
+right: 40.47%;
+top: 39.82%;
+bottom: 59.51%;
+
+background: linear-gradient(129.59deg, #739FDC -8436.59%, #6F9CDE -6905.36%, #6595E5 -5714.4%, #5389F1 -4523.44%, #3F7CFF -3672.75%, #2C58DF -1290.83%, #1D3AC4 1091.09%, #1636C7 7896.57%);
+
+
+/* Vector */
+
+position: absolute;
+left: 85.71%;
+right: 13.63%;
+top: 44.75%;
+bottom: 55.09%;
+
+background: linear-gradient(98.77deg, #739FDC -14480.8%, #6F9CDE -12567.5%, #6595E5 -11079.37%, #5389F1 -9591.24%, #3F7CFF -8528.3%, #2C58DF -5552.04%, #1D3AC4 -2575.79%, #1636C7 5927.79%);
+
+
+/* Vector */
+
+position: absolute;
+left: 80.11%;
+right: 18.07%;
+top: 22.76%;
+bottom: 75.57%;
+
+background: linear-gradient(120.21deg, #739FDC -3129.97%, #6F9CDE -2626.48%, #6595E5 -2234.87%, #5389F1 -1843.26%, #3F7CFF -1563.55%, #2C58DF -780.33%, #1D3AC4 2.88%, #1636C7 2240.63%);
+
+
+/* Vector */
+
+position: absolute;
+left: 78.95%;
+right: 20.53%;
+top: 25.25%;
+bottom: 74.08%;
+
+background: linear-gradient(129.58deg, #739FDC -9563.49%, #6F9CDE -8032.3%, #6595E5 -6841.37%, #5389F1 -5650.44%, #3F7CFF -4799.78%, #2C58DF -2417.93%, #1D3AC4 -36.07%, #1636C7 6769.23%);
+
+
+/* Vector */
+
+position: absolute;
+left: 83.69%;
+right: 15.62%;
+top: 44.01%;
+bottom: 55.69%;
+
+background: linear-gradient(105.14deg, #739FDC -12213.1%, #6F9CDE -10561.86%, #6595E5 -9277.57%, #5389F1 -7993.27%, #3F7CFF -7075.92%, #2C58DF -4507.34%, #1D3AC4 -1938.75%, #1636C7 5400.07%);
+
+
+/* Vector */
+
+position: absolute;
+left: 83.7%;
+right: 15.61%;
+top: 21.4%;
+bottom: 78.29%;
+
+background: linear-gradient(105.74deg, #739FDC -10481.65%, #6F9CDE -8844.94%, #6595E5 -7571.95%, #5389F1 -6298.95%, #3F7CFF -5389.67%, #2C58DF -2843.68%, #1D3AC4 -297.69%, #1636C7 6976.57%);
+
+
+/* Vector */
+
+position: absolute;
+left: 85.71%;
+right: 13.63%;
+top: 20.82%;
+bottom: 79.03%;
+
+background: linear-gradient(98.77deg, #739FDC -12469.38%, #6F9CDE -10556.07%, #6595E5 -9067.95%, #5389F1 -7579.82%, #3F7CFF -6516.87%, #2C58DF -3540.62%, #1D3AC4 -564.37%, #1636C7 7939.21%);
+
+
+/* Vector */
+
+position: absolute;
+left: 79.28%;
+right: 18.09%;
+top: 40.24%;
+bottom: 57.04%;
+
+background: linear-gradient(123.26deg, #739FDC -2299.56%, #6F9CDE -1967.58%, #6595E5 -1709.38%, #5389F1 -1451.17%, #3F7CFF -1266.74%, #2C58DF -750.33%, #1D3AC4 -233.93%, #1636C7 1241.53%);
+
+
+/* Vector */
+
+position: absolute;
+left: 81.94%;
+right: 17.59%;
+top: 22.45%;
+bottom: 77.25%;
+
+background: linear-gradient(111.61deg, #739FDC -13919.37%, #6F9CDE -11720.17%, #6595E5 -10009.68%, #5389F1 -8299.19%, #3F7CFF -7077.41%, #2C58DF -3656.43%, #1D3AC4 -235.45%, #1636C7 9538.78%);
+
+
+/* Vector */
+
+position: absolute;
+left: 81.94%;
+right: 17.59%;
+top: 42.97%;
+bottom: 56.73%;
+
+background: linear-gradient(111.61deg, #739FDC -15900.38%, #6F9CDE -13701.17%, #6595E5 -11990.68%, #5389F1 -10280.19%, #3F7CFF -9058.41%, #2C58DF -5637.43%, #1D3AC4 -2216.45%, #1636C7 7557.78%);
+
+
+/* Group */
+
+position: absolute;
+left: 19.76%;
+right: 18.74%;
+top: 0%;
+bottom: 34.26%;
+
+
+
+/* Group */
+
+position: absolute;
+left: 19.76%;
+right: 18.74%;
+top: 41.2%;
+bottom: 34.26%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 35.37%;
+right: 63.94%;
+top: 42%;
+bottom: 57.69%;
+
+background: linear-gradient(105.74deg, #739FDC -6504.35%, #6F9CDE -4867.74%, #6595E5 -3594.83%, #5389F1 -2321.91%, #3F7CFF -1412.69%, #2C58DF 1133.14%, #1D3AC4 3678.97%, #1636C7 10952.78%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.35%;
+right: 62.18%;
+top: 43.04%;
+bottom: 56.66%;
+
+background: linear-gradient(111.61deg, #739FDC -9140.61%, #6F9CDE -6941.52%, #6595E5 -5231.12%, #5389F1 -3520.72%, #3F7CFF -2299.01%, #2C58DF 1121.79%, #1D3AC4 4542.59%, #1636C7 14316.3%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.39%;
+right: 65.96%;
+top: 41.42%;
+bottom: 58.42%;
+
+background: linear-gradient(98.77deg, #739FDC -7292.71%, #6F9CDE -5379.4%, #6595E5 -3891.28%, #5389F1 -2403.15%, #3F7CFF -1340.2%, #2C58DF 1636.05%, #1D3AC4 4612.3%, #1636C7 13115.88%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.39%;
+right: 65.96%;
+top: 65.35%;
+bottom: 34.49%;
+
+background: linear-gradient(98.77deg, #739FDC -9304.14%, #6F9CDE -7390.83%, #6595E5 -5902.7%, #5389F1 -4414.58%, #3F7CFF -3351.63%, #2C58DF -375.38%, #1D3AC4 2600.88%, #1636C7 11104.46%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.35%;
+right: 62.18%;
+top: 63.56%;
+bottom: 36.14%;
+
+background: linear-gradient(111.61deg, #739FDC -11121.6%, #6F9CDE -8922.52%, #6595E5 -7212.12%, #5389F1 -5501.72%, #3F7CFF -4280%, #2C58DF -859.2%, #1D3AC4 2561.59%, #1636C7 12335.31%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.83%;
+right: 60.35%;
+top: 61.89%;
+bottom: 36.45%;
+
+background: linear-gradient(120.22deg, #739FDC -2526.13%, #6F9CDE -2022.61%, #6595E5 -1630.99%, #5389F1 -1239.37%, #3F7CFF -959.64%, #2C58DF -176.4%, #1D3AC4 606.85%, #1636C7 2844.69%);
+
+
+/* Vector */
+
+position: absolute;
+left: 35.38%;
+right: 63.93%;
+top: 64.6%;
+bottom: 35.09%;
+
+background: linear-gradient(105.74deg, #739FDC -8130.14%, #6F9CDE -6493.43%, #6595E5 -5220.43%, #5389F1 -3947.44%, #3F7CFF -3038.16%, #2C58DF -492.16%, #1D3AC4 2053.83%, #1636C7 9328.09%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.83%;
+right: 59.53%;
+top: 43.35%;
+bottom: 53.93%;
+
+background: linear-gradient(123.26deg, #739FDC -1395.26%, #6F9CDE -1063.31%, #6595E5 -805.13%, #5389F1 -546.94%, #3F7CFF -362.53%, #2C58DF 153.84%, #1D3AC4 670.21%, #1636C7 2145.54%);
+
+
+/* Vector */
+
+position: absolute;
+left: 40.28%;
+right: 59.2%;
+top: 60.41%;
+bottom: 38.92%;
+
+background: linear-gradient(129.59deg, #739FDC -7842.3%, #6F9CDE -6311.06%, #6595E5 -5120.1%, #5389F1 -3929.14%, #3F7CFF -3078.46%, #2C58DF -696.54%, #1D3AC4 1685.38%, #1636C7 8490.86%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.97%;
+right: 32.37%;
+top: 65.34%;
+bottom: 34.5%;
+
+background: linear-gradient(98.77deg, #739FDC -13735.5%, #6F9CDE -11822.3%, #6595E5 -10334.25%, #5389F1 -8846.2%, #3F7CFF -7783.31%, #2C58DF -4807.21%, #1D3AC4 -1831.12%, #1636C7 6672.02%);
+
+
+/* Vector */
+
+position: absolute;
+left: 61.37%;
+right: 36.82%;
+top: 43.35%;
+bottom: 54.98%;
+
+background: linear-gradient(120.38deg, #739FDC -2945.89%, #6F9CDE -2440.4%, #6595E5 -2047.23%, #5389F1 -1654.07%, #3F7CFF -1373.24%, #2C58DF -586.91%, #1D3AC4 199.42%, #1636C7 2446.07%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.22%;
+right: 39.26%;
+top: 45.84%;
+bottom: 53.49%;
+
+background: linear-gradient(129.58deg, #739FDC -8969.18%, #6F9CDE -7437.99%, #6595E5 -6247.06%, #5389F1 -5056.13%, #3F7CFF -4205.47%, #2C58DF -1823.62%, #1D3AC4 558.24%, #1636C7 7363.54%);
+
+
+/* Vector */
+
+position: absolute;
+left: 64.97%;
+right: 34.34%;
+top: 64.6%;
+bottom: 35.09%;
+
+background: linear-gradient(105.74deg, #739FDC -11471.73%, #6F9CDE -9835.02%, #6595E5 -8562.02%, #5389F1 -7289.03%, #3F7CFF -6379.75%, #2C58DF -3833.76%, #1D3AC4 -1287.76%, #1636C7 5986.5%);
+
+
+/* Vector */
+
+position: absolute;
+left: 64.95%;
+right: 34.35%;
+top: 42%;
+bottom: 57.69%;
+
+background: linear-gradient(105.74deg, #739FDC -9846%, #6F9CDE -8209.29%, #6595E5 -6936.3%, #5389F1 -5663.3%, #3F7CFF -4754.02%, #2C58DF -2208.03%, #1D3AC4 337.96%, #1636C7 7612.22%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.97%;
+right: 32.37%;
+top: 41.4%;
+bottom: 58.44%;
+
+background: linear-gradient(98.77deg, #739FDC -11725.28%, #6F9CDE -9811.97%, #6595E5 -8323.84%, #5389F1 -6835.72%, #3F7CFF -5772.77%, #2C58DF -2796.52%, #1D3AC4 179.74%, #1636C7 8683.32%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.56%;
+right: 36.82%;
+top: 60.83%;
+bottom: 36.45%;
+
+background: linear-gradient(123.38deg, #739FDC -2176.45%, #6F9CDE -1843.62%, #6595E5 -1584.75%, #5389F1 -1325.89%, #3F7CFF -1140.98%, #2C58DF -623.25%, #1D3AC4 -105.52%, #1636C7 1373.72%);
+
+
+/* Vector */
+
+position: absolute;
+left: 63.19%;
+right: 36.33%;
+top: 43.04%;
+bottom: 56.66%;
+
+background: linear-gradient(111.61deg, #739FDC -13063.91%, #6F9CDE -10864.56%, #6595E5 -9153.95%, #5389F1 -7443.34%, #3F7CFF -6221.48%, #2C58DF -2800.27%, #1D3AC4 620.95%, #1636C7 10395.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 63.19%;
+right: 36.33%;
+top: 63.56%;
+bottom: 36.14%;
+
+background: linear-gradient(111.61deg, #739FDC -15044.91%, #6F9CDE -12845.56%, #6595E5 -11134.95%, #5389F1 -9424.34%, #3F7CFF -8202.48%, #2C58DF -4781.26%, #1D3AC4 -1360.05%, #1636C7 8414.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 19.76%;
+right: 18.74%;
+top: 41.2%;
+bottom: 34.26%;
+
+background: linear-gradient(104.25deg, #739FDC -53.77%, #6F9CDE -34.98%, #6595E5 -20.37%, #5389F1 -5.75%, #3F7CFF 4.69%, #2C58DF 33.92%, #1D3AC4 63.15%, #1636C7 146.67%);
+
+
+/* Group */
+
+position: absolute;
+left: 19.76%;
+right: 18.74%;
+top: 0%;
+bottom: 75.47%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 35.37%;
+right: 63.94%;
+top: 0.82%;
+bottom: 98.87%;
+
+background: linear-gradient(105.74deg, #739FDC -3544.64%, #6F9CDE -1908.04%, #6595E5 -635.12%, #5389F1 637.79%, #3F7CFF 1547.02%, #2C58DF 4092.85%, #1D3AC4 6638.68%, #1636C7 13912.48%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.35%;
+right: 62.18%;
+top: 1.85%;
+bottom: 97.86%;
+
+background: linear-gradient(111.61deg, #739FDC -5163.86%, #6F9CDE -2964.51%, #6595E5 -1253.9%, #5389F1 456.7%, #3F7CFF 1678.57%, #2C58DF 5099.78%, #1D3AC4 8521%, #1636C7 18295.89%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.39%;
+right: 65.96%;
+top: 0.22%;
+bottom: 99.62%;
+
+background: linear-gradient(98.77deg, #739FDC -3833.27%, #6F9CDE -1919.96%, #6595E5 -431.84%, #5389F1 1056.29%, #3F7CFF 2119.24%, #2C58DF 5095.49%, #1D3AC4 8071.74%, #1636C7 16575.32%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.39%;
+right: 65.96%;
+top: 24.16%;
+bottom: 75.68%;
+
+background: linear-gradient(98.77deg, #739FDC -5843.17%, #6F9CDE -3929.87%, #6595E5 -2441.74%, #5389F1 -953.62%, #3F7CFF 109.33%, #2C58DF 3085.59%, #1D3AC4 6061.84%, #1636C7 14565.42%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.35%;
+right: 62.18%;
+top: 22.38%;
+bottom: 77.33%;
+
+background: linear-gradient(111.6deg, #739FDC -7146.06%, #6F9CDE -4946.82%, #6595E5 -3236.3%, #5389F1 -1525.79%, #3F7CFF -303.99%, #2C58DF 3117.04%, #1D3AC4 6538.08%, #1636C7 16312.46%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.83%;
+right: 60.35%;
+top: 20.7%;
+bottom: 77.63%;
+
+background: linear-gradient(120.22deg, #739FDC -1616%, #6F9CDE -1112.48%, #6595E5 -720.86%, #5389F1 -329.24%, #3F7CFF -49.51%, #2C58DF 733.74%, #1D3AC4 1516.98%, #1636C7 3754.82%);
+
+
+/* Vector */
+
+position: absolute;
+left: 35.38%;
+right: 63.93%;
+top: 23.42%;
+bottom: 76.28%;
+
+background: linear-gradient(105.14deg, #739FDC -5216.27%, #6F9CDE -3565.04%, #6595E5 -2280.75%, #5389F1 -996.45%, #3F7CFF -79.1%, #2C58DF 2489.48%, #1D3AC4 5058.07%, #1636C7 12396.89%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.83%;
+right: 59.53%;
+top: 2.16%;
+bottom: 95.12%;
+
+background: linear-gradient(123.26deg, #739FDC -795.19%, #6F9CDE -463.22%, #6595E5 -205.01%, #5389F1 53.19%, #3F7CFF 237.62%, #2C58DF 754.03%, #1D3AC4 1270.44%, #1636C7 2745.89%);
+
+
+/* Vector */
+
+position: absolute;
+left: 40.28%;
+right: 59.2%;
+top: 19.21%;
+bottom: 80.12%;
+
+background: linear-gradient(129.59deg, #739FDC -5072.46%, #6F9CDE -3541.23%, #6595E5 -2350.27%, #5389F1 -1159.31%, #3F7CFF -308.62%, #2C58DF 2073.3%, #1D3AC4 4455.22%, #1636C7 11260.7%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.97%;
+right: 32.37%;
+top: 24.16%;
+bottom: 75.68%;
+
+background: linear-gradient(98.77deg, #739FDC -10276.77%, #6F9CDE -8363.46%, #6595E5 -6875.33%, #5389F1 -5387.21%, #3F7CFF -4324.26%, #2C58DF -1348.01%, #1D3AC4 1628.25%, #1636C7 10131.83%);
+
+
+/* Vector */
+
+position: absolute;
+left: 61.37%;
+right: 36.82%;
+top: 2.16%;
+bottom: 96.17%;
+
+background: linear-gradient(120.37deg, #739FDC -2032.11%, #6F9CDE -1526.57%, #6595E5 -1133.38%, #5389F1 -740.18%, #3F7CFF -459.33%, #2C58DF 327.06%, #1D3AC4 1113.45%, #1636C7 3360.28%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.22%;
+right: 39.26%;
+top: 4.65%;
+bottom: 94.67%;
+
+background: linear-gradient(129.59deg, #739FDC -6199.9%, #6F9CDE -4668.8%, #6595E5 -3477.94%, #5389F1 -2287.09%, #3F7CFF -1436.47%, #2C58DF 945.24%, #1D3AC4 3326.96%, #1636C7 10131.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 64.97%;
+right: 34.34%;
+top: 23.42%;
+bottom: 76.28%;
+
+background: linear-gradient(105.14deg, #739FDC -8587.52%, #6F9CDE -6936.29%, #6595E5 -5652%, #5389F1 -4367.7%, #3F7CFF -3450.35%, #2C58DF -881.76%, #1D3AC4 1686.82%, #1636C7 9025.64%);
+
+
+/* Vector */
+
+position: absolute;
+left: 64.95%;
+right: 34.35%;
+top: 0.81%;
+bottom: 98.89%;
+
+background: linear-gradient(105.74deg, #739FDC -6885.37%, #6F9CDE -5248.66%, #6595E5 -3975.67%, #5389F1 -2702.67%, #3F7CFF -1793.39%, #2C58DF 752.6%, #1D3AC4 3298.59%, #1636C7 10572.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.97%;
+right: 32.37%;
+top: 0.22%;
+bottom: 99.62%;
+
+background: linear-gradient(98.77deg, #739FDC -8266.86%, #6F9CDE -6353.56%, #6595E5 -4865.43%, #5389F1 -3377.3%, #3F7CFF -2314.36%, #2C58DF 661.9%, #1D3AC4 3638.15%, #1636C7 12141.73%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.56%;
+right: 36.82%;
+top: 19.65%;
+bottom: 77.63%;
+
+background: linear-gradient(123.38deg, #739FDC -1574.8%, #6F9CDE -1241.95%, #6595E5 -983.06%, #5389F1 -724.17%, #3F7CFF -539.25%, #2C58DF -21.48%, #1D3AC4 496.3%, #1636C7 1975.65%);
+
+
+/* Vector */
+
+position: absolute;
+left: 63.19%;
+right: 36.33%;
+top: 1.86%;
+bottom: 97.85%;
+
+background: linear-gradient(111.61deg, #739FDC -9088.45%, #6F9CDE -6889.1%, #6595E5 -5178.49%, #5389F1 -3467.88%, #3F7CFF -2246.02%, #2C58DF 1175.19%, #1D3AC4 4596.41%, #1636C7 14371.31%);
+
+
+/* Vector */
+
+position: absolute;
+left: 63.19%;
+right: 36.33%;
+top: 22.38%;
+bottom: 77.33%;
+
+background: linear-gradient(111.61deg, #739FDC -11069.45%, #6F9CDE -8870.09%, #6595E5 -7159.49%, #5389F1 -5448.88%, #3F7CFF -4227.02%, #2C58DF -805.8%, #1D3AC4 2615.41%, #1636C7 12390.31%);
+
+
+/* Vector */
+
+position: absolute;
+left: 19.76%;
+right: 18.74%;
+top: 0%;
+bottom: 75.47%;
+
+background: linear-gradient(104.24deg, #739FDC -19.78%, #6F9CDE -0.99%, #6595E5 13.63%, #5389F1 28.24%, #3F7CFF 38.68%, #2C58DF 67.92%, #1D3AC4 97.15%, #1636C7 180.67%);
+
+
+/* Group */
+
+width: 45px;
+height: 8.5px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 85.58%;
+top: 80.2%;
+bottom: 0.28%;
+
+background: linear-gradient(98.84deg, #739FDC 9.13%, #6D9CDC 15.54%, #1F73E5 137.31%, #0064E9 188.59%, #0758DF 233.45%, #1D3AC4 368.05%, #142BB9 553.92%, #182DBA 624.42%);
+
+
+/* Vector */
+
+position: absolute;
+left: 14.99%;
+right: 67.34%;
+top: 80.2%;
+bottom: 0.29%;
+
+background: linear-gradient(97.23deg, #739FDC -67.67%, #6D9CDC -62.3%, #1F73E5 39.62%, #0064E9 82.54%, #0758DF 120.09%, #1D3AC4 232.74%, #142BB9 388.31%, #182DBA 447.32%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.41%;
+right: 52.11%;
+top: 79.94%;
+bottom: 0%;
+
+background: linear-gradient(99.04deg, #739FDC -189.83%, #6D9CDC -183.47%, #1F73E5 -62.55%, #0064E9 -11.63%, #0758DF 32.92%, #1D3AC4 166.57%, #142BB9 351.13%, #182DBA 421.14%);
+
+
+/* Vector */
+
+position: absolute;
+left: 50.17%;
+right: 34.49%;
+top: 80.2%;
+bottom: 0.29%;
+
+background: linear-gradient(98.31deg, #739FDC -276.59%, #6D9CDC -270.52%, #1F73E5 -155.12%, #0064E9 -106.53%, #0758DF -64.01%, #1D3AC4 63.53%, #142BB9 239.67%, #182DBA 306.48%);
+
+
+/* Vector */
+
+position: absolute;
+left: 68.41%;
+right: 16.83%;
+top: 79.92%;
+bottom: 0.02%;
+
+background: linear-gradient(98.88deg, #739FDC -391.75%, #6D9CDC -385.49%, #1F73E5 -266.57%, #0064E9 -216.49%, #0758DF -172.68%, #1D3AC4 -41.24%, #142BB9 140.27%, #182DBA 209.11%);
+
+
+/* Vector */
+
+position: absolute;
+left: 86.8%;
+right: 0%;
+top: 80.2%;
+bottom: 0.29%;
+
+background: linear-gradient(99.64deg, #739FDC -552.33%, #6D9CDC -545.42%, #1F73E5 -413.98%, #0064E9 -358.63%, #0758DF -310.21%, #1D3AC4 -164.93%, #142BB9 35.69%, #182DBA 111.79%);
+
+
+/* Nav item */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 19px;
+top: 88px;
+
+
+
+/* Item 1 */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 19px;
+top: 88px;
+
+
+
+/* Background */
+
+position: absolute;
+height: 42px;
+left: 23.75%;
+right: 23.75%;
+top: 88px;
+
+background: #4833A0;
+opacity: 0;
+border-radius: 5px;
+
+
+/* Icon */
+
+position: absolute;
+height: 18px;
+left: 38.75%;
+right: 38.75%;
+top: 100px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 54.21%;
+bottom: 12.49%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 16.67%;
+right: 16.67%;
+top: 13.84%;
+bottom: 12.49%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 54.21%;
+bottom: 12.49%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 16.67%;
+right: 16.67%;
+top: 13.84%;
+bottom: 12.49%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Nav item */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 19px;
+top: 138px;
+
+
+
+/* Item 1 */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 19px;
+top: 138px;
+
+
+
+/* Background */
+
+position: absolute;
+height: 42px;
+left: 23.75%;
+right: 23.75%;
+top: 138px;
+
+/* 4) Gradient Color/Primary */
+background: linear-gradient(69.45deg, #2A62E1 27.27%, #1C2BB3 100%);
+border-radius: 5px;
+
+
+/* Icon */
+
+position: absolute;
+height: 18px;
+left: 38.75%;
+right: 38.75%;
+top: 150px;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 16.67%;
+bottom: 16.67%;
+
+/* 1) Theme Color / White */
+background: #FFFFFF;
+
+
+/* Nav item */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 19px;
+top: 238px;
+
+
+
+/* Item 1 */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 19px;
+top: 238px;
+
+
+
+/* Background */
+
+position: absolute;
+height: 42px;
+left: 23.75%;
+right: 23.75%;
+top: 238px;
+
+background: #4833A0;
+opacity: 0;
+border-radius: 5px;
+
+
+/* Icon */
+
+position: absolute;
+height: 18px;
+left: 38.75%;
+right: 38.75%;
+top: 250px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 33.33%;
+right: 33.33%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 33.33%;
+right: 33.33%;
+top: 33.33%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 41.67%;
+right: 41.67%;
+top: 41.67%;
+bottom: 41.67%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 8.33%;
+right: 8.33%;
+top: 8.33%;
+bottom: 8.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Nav item */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 19px;
+top: 188px;
+
+
+
+/* Item 1 */
+
+position: absolute;
+width: 42px;
+height: 42px;
+left: 19px;
+top: 188px;
+
+
+
+/* Background */
+
+position: absolute;
+height: 42px;
+left: 23.75%;
+right: 23.75%;
+top: 188px;
+
+background: #4833A0;
+opacity: 0;
+border-radius: 5px;
+
+
+/* Icon */
+
+position: absolute;
+height: 18px;
+left: 38.75%;
+right: 38.75%;
+top: 200px;
+
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 0%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 33.33%;
+right: 0%;
+top: 8.33%;
+bottom: 37.5%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 0%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 33.33%;
+right: 0%;
+top: 8.33%;
+bottom: 37.5%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Bottom action menu */
+
+position: absolute;
+width: 1334px;
+height: 77px;
+left: 108px;
+top: 975px;
+
+
+
+/* Background */
+
+position: absolute;
+height: 77px;
+left: 5.62%;
+right: 24.9%;
+bottom: 28px;
+
+/* 1) Theme Color / White */
+background: #FFFFFF;
+opacity: 0.12;
+border-radius: 0px 0px 6px 6px;
+
+
+/* 04) Buttons / 2) Outline / 1) Rounded / 1) Default */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 10px 23px;
+gap: 8px;
+
+position: absolute;
+width: 131px;
+height: 37px;
+left: 269px;
+top: 995px;
+
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+border-radius: 99px;
+
+
+/* 34) icon/clock */
+
+width: 14px;
+height: 14px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 12.5%;
+bottom: 12.5%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 45.83%;
+right: 33.33%;
+top: 20.83%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 12.5%;
+bottom: 12.5%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 45.83%;
+right: 33.33%;
+top: 20.83%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Text */
+
+width: 63px;
+height: 17px;
+
+/* Button/Button md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+text-align: center;
+letter-spacing: 0.4px;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Show */
+
+position: absolute;
+height: 21px;
+left: 6.67%;
+right: 86.61%;
+top: calc(50% - 21px/2 + 473.5px);
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+text-align: right;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* 04) Buttons / 2) Outline / 1) Rounded / 1) Default */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 10px 23px;
+gap: 8px;
+
+position: absolute;
+width: 112px;
+height: 37px;
+left: 416px;
+top: 995px;
+
+/* 1) Theme Color/Body - Text */
+border: 1px solid #121314;
+border-radius: 99px;
+
+
+/* 34) icon/clock */
+
+width: 14px;
+height: 14px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 12.5%;
+bottom: 12.5%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 45.83%;
+right: 33.33%;
+top: 20.83%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Mask */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 4.17%;
+right: 4.17%;
+top: 4.17%;
+bottom: 4.17%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 12.5%;
+right: 12.5%;
+top: 12.5%;
+bottom: 12.5%;
+
+background: #000000;
+
+
+/* Path */
+
+position: absolute;
+left: 45.83%;
+right: 33.33%;
+top: 20.83%;
+bottom: 33.33%;
+
+background: #000000;
+
+
+/* Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+
+
+/* 🎨 Icon Color */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+
+
+/* Text */
+
+width: 44px;
+height: 17px;
+
+/* Button/Button md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+text-align: center;
+letter-spacing: 0.4px;
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Background */
+
+position: absolute;
+height: 1px;
+left: 5.62%;
+right: 24.9%;
+bottom: 104px;
+
+/* 1) Theme Color/Body - Text */
+background: #121314;
+opacity: 0.16;
+border-radius: 0px 0px 6px 6px;

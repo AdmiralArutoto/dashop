@@ -1,0 +1,15 @@
+# .NET
+bin/
+obj/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Data files that the API writes in development
+api/data/
+
+# Local settings and personal notes
+.env
+CLAUDE.local.md

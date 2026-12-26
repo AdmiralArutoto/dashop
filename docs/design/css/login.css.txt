@@ -1,0 +1,1465 @@
+/* Login Form */
+
+position: absolute;
+width: 484px;
+height: 1080px;
+left: 0px;
+top: 0px;
+
+
+
+/* Background */
+
+position: absolute;
+width: 484px;
+height: 1080px;
+left: 0px;
+top: 0px;
+
+
+
+/* Background */
+
+position: absolute;
+width: 484px;
+height: 1080px;
+left: 0px;
+top: 0px;
+
+background: #FFFFFF;
+
+
+/* Frame 174 */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 11.34px;
+
+position: absolute;
+width: 85.07px;
+left: 199px;
+top: 6.48%;
+bottom: 86.11%;
+
+
+
+/* Group */
+
+width: 85.07px;
+height: 52.59px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 76.92%;
+right: 0%;
+top: 20.59%;
+bottom: 54.87%;
+
+background: linear-gradient(124.07deg, #739FDC -221.03%, #6F9CDE -183.57%, #6595E5 -154.44%, #5389F1 -125.3%, #3F7CFF -104.49%, #2C58DF -46.23%, #1D3AC4 12.04%, #1636C7 178.51%);
+
+
+/* Group */
+
+position: absolute;
+left: 0%;
+right: 13.63%;
+top: 20.61%;
+bottom: 54.85%;
+
+
+
+/* Group */
+
+position: absolute;
+left: 0%;
+right: 38.49%;
+top: 20.61%;
+bottom: 54.85%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 15.61%;
+right: 83.7%;
+top: 21.42%;
+bottom: 78.28%;
+
+background: linear-gradient(105.74deg, #739FDC -2794.05%, #6F9CDE -1157.35%, #6595E5 115.65%, #5389F1 1388.64%, #3F7CFF 2297.93%, #2C58DF 4843.92%, #1D3AC4 7389.91%, #1636C7 14664.17%);
+
+
+/* Vector */
+
+position: absolute;
+left: 17.59%;
+right: 81.94%;
+top: 22.45%;
+bottom: 77.25%;
+
+background: linear-gradient(111.61deg, #739FDC -4154.74%, #6F9CDE -1955.54%, #6595E5 -245.05%, #5389F1 1465.44%, #3F7CFF 2687.22%, #2C58DF 6108.2%, #1D3AC4 9529.18%, #1636C7 19303.41%);
+
+
+/* Vector */
+
+position: absolute;
+left: 13.63%;
+right: 85.71%;
+top: 20.82%;
+bottom: 79.03%;
+
+background: linear-gradient(98.77deg, #739FDC -2954.29%, #6F9CDE -1040.99%, #6595E5 447.14%, #5389F1 1935.27%, #3F7CFF 2998.21%, #2C58DF 5974.47%, #1D3AC4 8950.72%, #1636C7 17454.3%);
+
+
+/* Vector */
+
+position: absolute;
+left: 13.63%;
+right: 85.71%;
+top: 44.75%;
+bottom: 55.09%;
+
+background: linear-gradient(98.77deg, #739FDC -4964.35%, #6F9CDE -3051.15%, #6595E5 -1563.1%, #5389F1 -75.05%, #3F7CFF 987.84%, #2C58DF 3963.94%, #1D3AC4 6940.03%, #1636C7 15443.16%);
+
+
+/* Vector */
+
+position: absolute;
+left: 17.59%;
+right: 81.94%;
+top: 42.97%;
+bottom: 56.73%;
+
+background: linear-gradient(111.61deg, #739FDC -6135.75%, #6F9CDE -3936.54%, #6595E5 -2226.05%, #5389F1 -515.56%, #3F7CFF 706.22%, #2C58DF 4127.2%, #1D3AC4 7548.18%, #1636C7 17322.41%);
+
+
+/* Vector */
+
+position: absolute;
+left: 18.08%;
+right: 80.11%;
+top: 41.3%;
+bottom: 57.04%;
+
+background: linear-gradient(120.22deg, #739FDC -1384.41%, #6F9CDE -880.9%, #6595E5 -489.27%, #5389F1 -97.65%, #3F7CFF 182.08%, #2C58DF 965.32%, #1D3AC4 1748.57%, #1636C7 3986.41%);
+
+
+/* Vector */
+
+position: absolute;
+left: 15.61%;
+right: 83.7%;
+top: 44.01%;
+bottom: 55.69%;
+
+background: linear-gradient(105.14deg, #739FDC -4456.77%, #6F9CDE -2805.64%, #6595E5 -1521.43%, #5389F1 -237.22%, #3F7CFF 680.07%, #2C58DF 3248.49%, #1D3AC4 5816.92%, #1636C7 13155.26%);
+
+
+/* Vector */
+
+position: absolute;
+left: 18.08%;
+right: 79.3%;
+top: 22.76%;
+bottom: 74.52%;
+
+background: linear-gradient(123.38deg, #739FDC -644.39%, #6F9CDE -311.56%, #6595E5 -52.69%, #5389F1 206.17%, #3F7CFF 391.08%, #2C58DF 908.81%, #1D3AC4 1426.54%, #1636C7 2905.78%);
+
+
+/* Vector */
+
+position: absolute;
+left: 20.53%;
+right: 78.95%;
+top: 39.82%;
+bottom: 59.51%;
+
+background: linear-gradient(129.59deg, #739FDC -4370.23%, #6F9CDE -2838.99%, #6595E5 -1648.03%, #5389F1 -457.07%, #3F7CFF 393.61%, #2C58DF 2775.53%, #1D3AC4 5157.45%, #1636C7 11962.93%);
+
+
+/* Vector */
+
+position: absolute;
+left: 47.21%;
+right: 52.13%;
+top: 44.75%;
+bottom: 55.09%;
+
+background: linear-gradient(98.77deg, #739FDC -9398.03%, #6F9CDE -7484.83%, #6595E5 -5996.78%, #5389F1 -4508.73%, #3F7CFF -3445.84%, #2C58DF -469.74%, #1D3AC4 2506.36%, #1636C7 11009.49%);
+
+
+/* Vector */
+
+position: absolute;
+left: 41.62%;
+right: 56.57%;
+top: 22.76%;
+bottom: 75.57%;
+
+background: linear-gradient(120.38deg, #739FDC -1799.87%, #6F9CDE -1294.37%, #6595E5 -901.21%, #5389F1 -508.04%, #3F7CFF -227.21%, #2C58DF 559.12%, #1D3AC4 1345.45%, #1636C7 3592.1%);
+
+
+/* Vector */
+
+position: absolute;
+left: 40.46%;
+right: 59.03%;
+top: 25.25%;
+bottom: 74.08%;
+
+background: linear-gradient(129.59deg, #739FDC -5496.49%, #6F9CDE -3965.26%, #6595E5 -2774.3%, #5389F1 -1583.34%, #3F7CFF -732.65%, #2C58DF 1649.27%, #1D3AC4 4031.18%, #1636C7 10836.67%);
+
+
+/* Vector */
+
+position: absolute;
+left: 45.2%;
+right: 54.11%;
+top: 44.01%;
+bottom: 55.69%;
+
+background: linear-gradient(105.14deg, #739FDC -7827.97%, #6F9CDE -6176.84%, #6595E5 -4892.63%, #5389F1 -3608.42%, #3F7CFF -2691.12%, #2C58DF -122.7%, #1D3AC4 2445.72%, #1636C7 9784.07%);
+
+
+/* Vector */
+
+position: absolute;
+left: 45.2%;
+right: 54.11%;
+top: 21.41%;
+bottom: 78.29%;
+
+background: linear-gradient(105.74deg, #739FDC -6134.77%, #6F9CDE -4498.06%, #6595E5 -3225.06%, #5389F1 -1952.07%, #3F7CFF -1042.78%, #2C58DF 1503.21%, #1D3AC4 4049.2%, #1636C7 11323.46%);
+
+
+/* Vector */
+
+position: absolute;
+left: 47.23%;
+right: 52.12%;
+top: 20.82%;
+bottom: 79.03%;
+
+background: linear-gradient(98.77deg, #739FDC -7389.41%, #6F9CDE -5476.1%, #6595E5 -3987.97%, #5389F1 -2499.85%, #3F7CFF -1436.9%, #2C58DF 1539.35%, #1D3AC4 4515.61%, #1636C7 13019.19%);
+
+
+/* Vector */
+
+position: absolute;
+left: 40.8%;
+right: 56.57%;
+top: 40.24%;
+bottom: 57.04%;
+
+background: linear-gradient(123.38deg, #739FDC -1421.7%, #6F9CDE -1088.88%, #6595E5 -830.01%, #5389F1 -571.14%, #3F7CFF -386.24%, #2C58DF 131.49%, #1D3AC4 649.22%, #1636C7 2128.46%);
+
+
+/* Vector */
+
+position: absolute;
+left: 43.44%;
+right: 56.09%;
+top: 22.45%;
+bottom: 77.25%;
+
+background: linear-gradient(111.61deg, #739FDC -8076.88%, #6F9CDE -5877.53%, #6595E5 -4166.92%, #5389F1 -2456.31%, #3F7CFF -1234.45%, #2C58DF 2186.76%, #1D3AC4 5607.98%, #1636C7 15382.88%);
+
+
+/* Vector */
+
+position: absolute;
+left: 43.45%;
+right: 56.08%;
+top: 42.97%;
+bottom: 56.73%;
+
+background: linear-gradient(111.61deg, #739FDC -10059.73%, #6F9CDE -7860.53%, #6595E5 -6150.04%, #5389F1 -4439.54%, #3F7CFF -3217.77%, #2C58DF 203.21%, #1D3AC4 3624.2%, #1636C7 13398.43%);
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 38.49%;
+top: 20.61%;
+bottom: 54.85%;
+
+background: linear-gradient(104.25deg, #739FDC -11.17%, #6F9CDE 7.62%, #6595E5 22.23%, #5389F1 36.85%, #3F7CFF 47.29%, #2C58DF 76.52%, #1D3AC4 105.75%, #1636C7 189.26%);
+
+
+/* Group */
+
+position: absolute;
+left: 52.12%;
+right: 13.63%;
+top: 20.82%;
+bottom: 55.09%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 54.1%;
+right: 45.21%;
+top: 21.42%;
+bottom: 78.28%;
+
+background: linear-gradient(105.74deg, #739FDC -7139.57%, #6F9CDE -5502.97%, #6595E5 -4230.05%, #5389F1 -2957.14%, #3F7CFF -2047.91%, #2C58DF 497.92%, #1D3AC4 3043.75%, #1636C7 10317.55%);
+
+
+/* Vector */
+
+position: absolute;
+left: 56.08%;
+right: 43.45%;
+top: 22.45%;
+bottom: 77.25%;
+
+background: linear-gradient(111.61deg, #739FDC -9995.39%, #6F9CDE -7796.19%, #6595E5 -6085.7%, #5389F1 -4375.21%, #3F7CFF -3153.43%, #2C58DF 267.55%, #1D3AC4 3688.53%, #1636C7 13462.76%);
+
+
+/* Vector */
+
+position: absolute;
+left: 52.13%;
+right: 47.21%;
+top: 20.82%;
+bottom: 79.03%;
+
+background: linear-gradient(98.77deg, #739FDC -8036%, #6F9CDE -6122.79%, #6595E5 -4634.75%, #5389F1 -3146.7%, #3F7CFF -2083.81%, #2C58DF 892.29%, #1D3AC4 3868.39%, #1636C7 12371.52%);
+
+
+/* Vector */
+
+position: absolute;
+left: 52.12%;
+right: 47.23%;
+top: 44.75%;
+bottom: 55.09%;
+
+background: linear-gradient(98.77deg, #739FDC -10045.69%, #6F9CDE -8132.38%, #6595E5 -6644.26%, #5389F1 -5156.13%, #3F7CFF -4093.18%, #2C58DF -1116.93%, #1D3AC4 1859.32%, #1636C7 10362.9%);
+
+
+/* Vector */
+
+position: absolute;
+left: 56.09%;
+right: 43.44%;
+top: 42.97%;
+bottom: 56.73%;
+
+background: linear-gradient(111.61deg, #739FDC -11978.14%, #6F9CDE -9778.94%, #6595E5 -8068.45%, #5389F1 -6357.96%, #3F7CFF -5136.18%, #2C58DF -1715.2%, #1D3AC4 1705.78%, #1636C7 11480.01%);
+
+
+/* Vector */
+
+position: absolute;
+left: 56.56%;
+right: 41.62%;
+top: 41.3%;
+bottom: 57.04%;
+
+background: linear-gradient(120.22deg, #739FDC -2721.55%, #6F9CDE -2218.07%, #6595E5 -1826.48%, #5389F1 -1434.89%, #3F7CFF -1155.18%, #2C58DF -372%, #1D3AC4 411.18%, #1636C7 2648.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 54.1%;
+right: 45.21%;
+top: 44.01%;
+bottom: 55.69%;
+
+background: linear-gradient(105.14deg, #739FDC -8841.85%, #6F9CDE -7190.61%, #6595E5 -5906.32%, #5389F1 -4622.03%, #3F7CFF -3704.68%, #2C58DF -1136.09%, #1D3AC4 1432.5%, #1636C7 8771.31%);
+
+
+/* Vector */
+
+position: absolute;
+left: 56.57%;
+right: 40.8%;
+top: 22.76%;
+bottom: 74.52%;
+
+background: linear-gradient(123.37deg, #739FDC -1528.69%, #6F9CDE -1195.85%, #6595E5 -936.97%, #5389F1 -678.1%, #3F7CFF -493.18%, #2C58DF 24.57%, #1D3AC4 542.33%, #1636C7 2021.63%);
+
+
+/* Vector */
+
+position: absolute;
+left: 59.01%;
+right: 40.47%;
+top: 39.82%;
+bottom: 59.51%;
+
+background: linear-gradient(129.59deg, #739FDC -8436.59%, #6F9CDE -6905.36%, #6595E5 -5714.4%, #5389F1 -4523.44%, #3F7CFF -3672.75%, #2C58DF -1290.83%, #1D3AC4 1091.09%, #1636C7 7896.57%);
+
+
+/* Vector */
+
+position: absolute;
+left: 85.71%;
+right: 13.63%;
+top: 44.75%;
+bottom: 55.09%;
+
+background: linear-gradient(98.77deg, #739FDC -14480.8%, #6F9CDE -12567.5%, #6595E5 -11079.37%, #5389F1 -9591.24%, #3F7CFF -8528.3%, #2C58DF -5552.04%, #1D3AC4 -2575.79%, #1636C7 5927.79%);
+
+
+/* Vector */
+
+position: absolute;
+left: 80.11%;
+right: 18.07%;
+top: 22.76%;
+bottom: 75.57%;
+
+background: linear-gradient(120.21deg, #739FDC -3129.97%, #6F9CDE -2626.48%, #6595E5 -2234.87%, #5389F1 -1843.26%, #3F7CFF -1563.55%, #2C58DF -780.33%, #1D3AC4 2.88%, #1636C7 2240.63%);
+
+
+/* Vector */
+
+position: absolute;
+left: 78.95%;
+right: 20.53%;
+top: 25.25%;
+bottom: 74.08%;
+
+background: linear-gradient(129.58deg, #739FDC -9563.49%, #6F9CDE -8032.3%, #6595E5 -6841.37%, #5389F1 -5650.44%, #3F7CFF -4799.78%, #2C58DF -2417.93%, #1D3AC4 -36.07%, #1636C7 6769.23%);
+
+
+/* Vector */
+
+position: absolute;
+left: 83.69%;
+right: 15.62%;
+top: 44.01%;
+bottom: 55.69%;
+
+background: linear-gradient(105.14deg, #739FDC -12213.1%, #6F9CDE -10561.86%, #6595E5 -9277.57%, #5389F1 -7993.27%, #3F7CFF -7075.92%, #2C58DF -4507.34%, #1D3AC4 -1938.75%, #1636C7 5400.07%);
+
+
+/* Vector */
+
+position: absolute;
+left: 83.7%;
+right: 15.61%;
+top: 21.4%;
+bottom: 78.29%;
+
+background: linear-gradient(105.74deg, #739FDC -10481.65%, #6F9CDE -8844.94%, #6595E5 -7571.95%, #5389F1 -6298.95%, #3F7CFF -5389.67%, #2C58DF -2843.68%, #1D3AC4 -297.69%, #1636C7 6976.57%);
+
+
+/* Vector */
+
+position: absolute;
+left: 85.71%;
+right: 13.63%;
+top: 20.82%;
+bottom: 79.03%;
+
+background: linear-gradient(98.77deg, #739FDC -12469.38%, #6F9CDE -10556.07%, #6595E5 -9067.95%, #5389F1 -7579.82%, #3F7CFF -6516.87%, #2C58DF -3540.62%, #1D3AC4 -564.37%, #1636C7 7939.21%);
+
+
+/* Vector */
+
+position: absolute;
+left: 79.28%;
+right: 18.09%;
+top: 40.24%;
+bottom: 57.04%;
+
+background: linear-gradient(123.26deg, #739FDC -2299.56%, #6F9CDE -1967.58%, #6595E5 -1709.38%, #5389F1 -1451.17%, #3F7CFF -1266.74%, #2C58DF -750.33%, #1D3AC4 -233.93%, #1636C7 1241.53%);
+
+
+/* Vector */
+
+position: absolute;
+left: 81.94%;
+right: 17.59%;
+top: 22.45%;
+bottom: 77.25%;
+
+background: linear-gradient(111.61deg, #739FDC -13919.37%, #6F9CDE -11720.17%, #6595E5 -10009.68%, #5389F1 -8299.19%, #3F7CFF -7077.41%, #2C58DF -3656.43%, #1D3AC4 -235.45%, #1636C7 9538.78%);
+
+
+/* Vector */
+
+position: absolute;
+left: 81.94%;
+right: 17.59%;
+top: 42.97%;
+bottom: 56.73%;
+
+background: linear-gradient(111.61deg, #739FDC -15900.38%, #6F9CDE -13701.17%, #6595E5 -11990.68%, #5389F1 -10280.19%, #3F7CFF -9058.41%, #2C58DF -5637.43%, #1D3AC4 -2216.45%, #1636C7 7557.78%);
+
+
+/* Group */
+
+position: absolute;
+left: 19.76%;
+right: 18.74%;
+top: 0%;
+bottom: 34.26%;
+
+
+
+/* Group */
+
+position: absolute;
+left: 19.76%;
+right: 18.74%;
+top: 41.2%;
+bottom: 34.26%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 35.37%;
+right: 63.94%;
+top: 42%;
+bottom: 57.69%;
+
+background: linear-gradient(105.74deg, #739FDC -6504.35%, #6F9CDE -4867.74%, #6595E5 -3594.83%, #5389F1 -2321.91%, #3F7CFF -1412.69%, #2C58DF 1133.14%, #1D3AC4 3678.97%, #1636C7 10952.78%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.35%;
+right: 62.18%;
+top: 43.04%;
+bottom: 56.66%;
+
+background: linear-gradient(111.61deg, #739FDC -9140.61%, #6F9CDE -6941.52%, #6595E5 -5231.12%, #5389F1 -3520.72%, #3F7CFF -2299.01%, #2C58DF 1121.79%, #1D3AC4 4542.59%, #1636C7 14316.3%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.39%;
+right: 65.96%;
+top: 41.42%;
+bottom: 58.42%;
+
+background: linear-gradient(98.77deg, #739FDC -7292.71%, #6F9CDE -5379.4%, #6595E5 -3891.28%, #5389F1 -2403.15%, #3F7CFF -1340.2%, #2C58DF 1636.05%, #1D3AC4 4612.3%, #1636C7 13115.88%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.39%;
+right: 65.96%;
+top: 65.35%;
+bottom: 34.49%;
+
+background: linear-gradient(98.77deg, #739FDC -9304.14%, #6F9CDE -7390.83%, #6595E5 -5902.7%, #5389F1 -4414.58%, #3F7CFF -3351.63%, #2C58DF -375.38%, #1D3AC4 2600.88%, #1636C7 11104.46%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.35%;
+right: 62.18%;
+top: 63.56%;
+bottom: 36.14%;
+
+background: linear-gradient(111.61deg, #739FDC -11121.6%, #6F9CDE -8922.52%, #6595E5 -7212.12%, #5389F1 -5501.72%, #3F7CFF -4280%, #2C58DF -859.2%, #1D3AC4 2561.59%, #1636C7 12335.31%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.83%;
+right: 60.35%;
+top: 61.89%;
+bottom: 36.45%;
+
+background: linear-gradient(120.22deg, #739FDC -2526.13%, #6F9CDE -2022.61%, #6595E5 -1630.99%, #5389F1 -1239.37%, #3F7CFF -959.64%, #2C58DF -176.4%, #1D3AC4 606.85%, #1636C7 2844.69%);
+
+
+/* Vector */
+
+position: absolute;
+left: 35.38%;
+right: 63.93%;
+top: 64.6%;
+bottom: 35.09%;
+
+background: linear-gradient(105.74deg, #739FDC -8130.14%, #6F9CDE -6493.43%, #6595E5 -5220.43%, #5389F1 -3947.44%, #3F7CFF -3038.16%, #2C58DF -492.16%, #1D3AC4 2053.83%, #1636C7 9328.09%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.83%;
+right: 59.53%;
+top: 43.35%;
+bottom: 53.93%;
+
+background: linear-gradient(123.26deg, #739FDC -1395.26%, #6F9CDE -1063.31%, #6595E5 -805.13%, #5389F1 -546.94%, #3F7CFF -362.53%, #2C58DF 153.84%, #1D3AC4 670.21%, #1636C7 2145.54%);
+
+
+/* Vector */
+
+position: absolute;
+left: 40.28%;
+right: 59.2%;
+top: 60.41%;
+bottom: 38.92%;
+
+background: linear-gradient(129.59deg, #739FDC -7842.3%, #6F9CDE -6311.06%, #6595E5 -5120.1%, #5389F1 -3929.14%, #3F7CFF -3078.46%, #2C58DF -696.54%, #1D3AC4 1685.38%, #1636C7 8490.86%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.97%;
+right: 32.37%;
+top: 65.34%;
+bottom: 34.5%;
+
+background: linear-gradient(98.77deg, #739FDC -13735.5%, #6F9CDE -11822.3%, #6595E5 -10334.25%, #5389F1 -8846.2%, #3F7CFF -7783.31%, #2C58DF -4807.21%, #1D3AC4 -1831.12%, #1636C7 6672.02%);
+
+
+/* Vector */
+
+position: absolute;
+left: 61.37%;
+right: 36.82%;
+top: 43.35%;
+bottom: 54.98%;
+
+background: linear-gradient(120.38deg, #739FDC -2945.89%, #6F9CDE -2440.4%, #6595E5 -2047.23%, #5389F1 -1654.07%, #3F7CFF -1373.24%, #2C58DF -586.91%, #1D3AC4 199.42%, #1636C7 2446.07%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.22%;
+right: 39.26%;
+top: 45.83%;
+bottom: 53.49%;
+
+background: linear-gradient(129.58deg, #739FDC -8969.18%, #6F9CDE -7437.99%, #6595E5 -6247.06%, #5389F1 -5056.13%, #3F7CFF -4205.47%, #2C58DF -1823.62%, #1D3AC4 558.24%, #1636C7 7363.54%);
+
+
+/* Vector */
+
+position: absolute;
+left: 64.97%;
+right: 34.34%;
+top: 64.6%;
+bottom: 35.09%;
+
+background: linear-gradient(105.74deg, #739FDC -11471.73%, #6F9CDE -9835.02%, #6595E5 -8562.02%, #5389F1 -7289.03%, #3F7CFF -6379.75%, #2C58DF -3833.76%, #1D3AC4 -1287.76%, #1636C7 5986.5%);
+
+
+/* Vector */
+
+position: absolute;
+left: 64.96%;
+right: 34.35%;
+top: 42%;
+bottom: 57.69%;
+
+background: linear-gradient(105.74deg, #739FDC -9846%, #6F9CDE -8209.29%, #6595E5 -6936.3%, #5389F1 -5663.3%, #3F7CFF -4754.02%, #2C58DF -2208.03%, #1D3AC4 337.96%, #1636C7 7612.22%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.97%;
+right: 32.37%;
+top: 41.4%;
+bottom: 58.44%;
+
+background: linear-gradient(98.77deg, #739FDC -11725.28%, #6F9CDE -9811.97%, #6595E5 -8323.84%, #5389F1 -6835.72%, #3F7CFF -5772.77%, #2C58DF -2796.52%, #1D3AC4 179.74%, #1636C7 8683.32%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.56%;
+right: 36.82%;
+top: 60.83%;
+bottom: 36.45%;
+
+background: linear-gradient(123.38deg, #739FDC -2176.45%, #6F9CDE -1843.62%, #6595E5 -1584.75%, #5389F1 -1325.89%, #3F7CFF -1140.98%, #2C58DF -623.25%, #1D3AC4 -105.52%, #1636C7 1373.72%);
+
+
+/* Vector */
+
+position: absolute;
+left: 63.19%;
+right: 36.33%;
+top: 43.04%;
+bottom: 56.66%;
+
+background: linear-gradient(111.61deg, #739FDC -13063.91%, #6F9CDE -10864.56%, #6595E5 -9153.95%, #5389F1 -7443.34%, #3F7CFF -6221.48%, #2C58DF -2800.27%, #1D3AC4 620.95%, #1636C7 10395.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 63.19%;
+right: 36.33%;
+top: 63.56%;
+bottom: 36.14%;
+
+background: linear-gradient(111.61deg, #739FDC -15044.91%, #6F9CDE -12845.56%, #6595E5 -11134.95%, #5389F1 -9424.34%, #3F7CFF -8202.48%, #2C58DF -4781.26%, #1D3AC4 -1360.05%, #1636C7 8414.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 19.76%;
+right: 18.74%;
+top: 41.2%;
+bottom: 34.26%;
+
+background: linear-gradient(104.25deg, #739FDC -53.77%, #6F9CDE -34.98%, #6595E5 -20.37%, #5389F1 -5.75%, #3F7CFF 4.69%, #2C58DF 33.92%, #1D3AC4 63.15%, #1636C7 146.67%);
+
+
+/* Group */
+
+position: absolute;
+left: 19.76%;
+right: 18.74%;
+top: 0%;
+bottom: 75.47%;
+
+
+
+/* Vector */
+
+position: absolute;
+left: 35.37%;
+right: 63.94%;
+top: 0.82%;
+bottom: 98.87%;
+
+background: linear-gradient(105.74deg, #739FDC -3544.64%, #6F9CDE -1908.04%, #6595E5 -635.12%, #5389F1 637.79%, #3F7CFF 1547.02%, #2C58DF 4092.85%, #1D3AC4 6638.68%, #1636C7 13912.48%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.35%;
+right: 62.18%;
+top: 1.85%;
+bottom: 97.86%;
+
+background: linear-gradient(111.61deg, #739FDC -5163.86%, #6F9CDE -2964.51%, #6595E5 -1253.9%, #5389F1 456.7%, #3F7CFF 1678.57%, #2C58DF 5099.78%, #1D3AC4 8521%, #1636C7 18295.89%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.39%;
+right: 65.96%;
+top: 0.22%;
+bottom: 99.62%;
+
+background: linear-gradient(98.77deg, #739FDC -3833.27%, #6F9CDE -1919.96%, #6595E5 -431.84%, #5389F1 1056.29%, #3F7CFF 2119.24%, #2C58DF 5095.49%, #1D3AC4 8071.74%, #1636C7 16575.32%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.39%;
+right: 65.96%;
+top: 24.16%;
+bottom: 75.68%;
+
+background: linear-gradient(98.77deg, #739FDC -5843.17%, #6F9CDE -3929.87%, #6595E5 -2441.74%, #5389F1 -953.62%, #3F7CFF 109.33%, #2C58DF 3085.59%, #1D3AC4 6061.84%, #1636C7 14565.42%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.35%;
+right: 62.18%;
+top: 22.38%;
+bottom: 77.33%;
+
+background: linear-gradient(111.6deg, #739FDC -7146.06%, #6F9CDE -4946.82%, #6595E5 -3236.3%, #5389F1 -1525.79%, #3F7CFF -303.99%, #2C58DF 3117.04%, #1D3AC4 6538.08%, #1636C7 16312.46%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.83%;
+right: 60.35%;
+top: 20.7%;
+bottom: 77.64%;
+
+background: linear-gradient(120.22deg, #739FDC -1616%, #6F9CDE -1112.48%, #6595E5 -720.86%, #5389F1 -329.24%, #3F7CFF -49.51%, #2C58DF 733.74%, #1D3AC4 1516.98%, #1636C7 3754.82%);
+
+
+/* Vector */
+
+position: absolute;
+left: 35.38%;
+right: 63.93%;
+top: 23.42%;
+bottom: 76.28%;
+
+background: linear-gradient(105.14deg, #739FDC -5216.27%, #6F9CDE -3565.04%, #6595E5 -2280.75%, #5389F1 -996.45%, #3F7CFF -79.1%, #2C58DF 2489.48%, #1D3AC4 5058.07%, #1636C7 12396.89%);
+
+
+/* Vector */
+
+position: absolute;
+left: 37.83%;
+right: 59.53%;
+top: 2.16%;
+bottom: 95.12%;
+
+background: linear-gradient(123.26deg, #739FDC -795.19%, #6F9CDE -463.22%, #6595E5 -205.01%, #5389F1 53.19%, #3F7CFF 237.62%, #2C58DF 754.03%, #1D3AC4 1270.44%, #1636C7 2745.89%);
+
+
+/* Vector */
+
+position: absolute;
+left: 40.28%;
+right: 59.2%;
+top: 19.21%;
+bottom: 80.12%;
+
+background: linear-gradient(129.59deg, #739FDC -5072.46%, #6F9CDE -3541.23%, #6595E5 -2350.27%, #5389F1 -1159.31%, #3F7CFF -308.62%, #2C58DF 2073.3%, #1D3AC4 4455.22%, #1636C7 11260.7%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.97%;
+right: 32.37%;
+top: 24.16%;
+bottom: 75.68%;
+
+background: linear-gradient(98.77deg, #739FDC -10276.77%, #6F9CDE -8363.46%, #6595E5 -6875.33%, #5389F1 -5387.21%, #3F7CFF -4324.26%, #2C58DF -1348.01%, #1D3AC4 1628.25%, #1636C7 10131.83%);
+
+
+/* Vector */
+
+position: absolute;
+left: 61.37%;
+right: 36.82%;
+top: 2.16%;
+bottom: 96.17%;
+
+background: linear-gradient(120.37deg, #739FDC -2032.11%, #6F9CDE -1526.57%, #6595E5 -1133.38%, #5389F1 -740.18%, #3F7CFF -459.33%, #2C58DF 327.06%, #1D3AC4 1113.45%, #1636C7 3360.28%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.22%;
+right: 39.26%;
+top: 4.65%;
+bottom: 94.67%;
+
+background: linear-gradient(129.59deg, #739FDC -6199.9%, #6F9CDE -4668.8%, #6595E5 -3477.94%, #5389F1 -2287.09%, #3F7CFF -1436.47%, #2C58DF 945.24%, #1D3AC4 3326.96%, #1636C7 10131.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 64.97%;
+right: 34.34%;
+top: 23.42%;
+bottom: 76.28%;
+
+background: linear-gradient(105.14deg, #739FDC -8587.52%, #6F9CDE -6936.29%, #6595E5 -5652%, #5389F1 -4367.7%, #3F7CFF -3450.35%, #2C58DF -881.76%, #1D3AC4 1686.82%, #1636C7 9025.64%);
+
+
+/* Vector */
+
+position: absolute;
+left: 64.96%;
+right: 34.35%;
+top: 0.81%;
+bottom: 98.89%;
+
+background: linear-gradient(105.74deg, #739FDC -6885.37%, #6F9CDE -5248.66%, #6595E5 -3975.67%, #5389F1 -2702.67%, #3F7CFF -1793.39%, #2C58DF 752.6%, #1D3AC4 3298.59%, #1636C7 10572.85%);
+
+
+/* Vector */
+
+position: absolute;
+left: 66.97%;
+right: 32.37%;
+top: 0.22%;
+bottom: 99.62%;
+
+background: linear-gradient(98.77deg, #739FDC -8266.86%, #6F9CDE -6353.56%, #6595E5 -4865.43%, #5389F1 -3377.3%, #3F7CFF -2314.36%, #2C58DF 661.9%, #1D3AC4 3638.15%, #1636C7 12141.73%);
+
+
+/* Vector */
+
+position: absolute;
+left: 60.56%;
+right: 36.82%;
+top: 19.65%;
+bottom: 77.63%;
+
+background: linear-gradient(123.38deg, #739FDC -1574.8%, #6F9CDE -1241.95%, #6595E5 -983.06%, #5389F1 -724.17%, #3F7CFF -539.25%, #2C58DF -21.48%, #1D3AC4 496.3%, #1636C7 1975.65%);
+
+
+/* Vector */
+
+position: absolute;
+left: 63.19%;
+right: 36.33%;
+top: 1.86%;
+bottom: 97.85%;
+
+background: linear-gradient(111.61deg, #739FDC -9088.45%, #6F9CDE -6889.1%, #6595E5 -5178.49%, #5389F1 -3467.88%, #3F7CFF -2246.02%, #2C58DF 1175.19%, #1D3AC4 4596.41%, #1636C7 14371.31%);
+
+
+/* Vector */
+
+position: absolute;
+left: 63.19%;
+right: 36.33%;
+top: 22.38%;
+bottom: 77.33%;
+
+background: linear-gradient(111.61deg, #739FDC -11069.45%, #6F9CDE -8870.09%, #6595E5 -7159.49%, #5389F1 -5448.88%, #3F7CFF -4227.02%, #2C58DF -805.8%, #1D3AC4 2615.41%, #1636C7 12390.31%);
+
+
+/* Vector */
+
+position: absolute;
+left: 19.76%;
+right: 18.74%;
+top: 0%;
+bottom: 75.47%;
+
+background: linear-gradient(104.24deg, #739FDC -19.78%, #6F9CDE -0.99%, #6595E5 13.63%, #5389F1 28.24%, #3F7CFF 38.68%, #2C58DF 67.92%, #1D3AC4 97.15%, #1636C7 180.67%);
+
+
+/* Group */
+
+width: 85.07px;
+height: 16.06px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
+
+
+/* Vector */
+
+position: absolute;
+left: 0%;
+right: 85.58%;
+top: 80.2%;
+bottom: 0.28%;
+
+background: linear-gradient(98.84deg, #739FDC 9.13%, #6D9CDC 15.54%, #1F73E5 137.31%, #0064E9 188.59%, #0758DF 233.45%, #1D3AC4 368.05%, #142BB9 553.92%, #182DBA 624.42%);
+
+
+/* Vector */
+
+position: absolute;
+left: 14.99%;
+right: 67.34%;
+top: 80.2%;
+bottom: 0.29%;
+
+background: linear-gradient(97.23deg, #739FDC -67.67%, #6D9CDC -62.3%, #1F73E5 39.62%, #0064E9 82.54%, #0758DF 120.09%, #1D3AC4 232.74%, #142BB9 388.31%, #182DBA 447.32%);
+
+
+/* Vector */
+
+position: absolute;
+left: 33.41%;
+right: 52.11%;
+top: 79.94%;
+bottom: 0%;
+
+background: linear-gradient(99.04deg, #739FDC -189.83%, #6D9CDC -183.47%, #1F73E5 -62.55%, #0064E9 -11.63%, #0758DF 32.92%, #1D3AC4 166.57%, #142BB9 351.13%, #182DBA 421.14%);
+
+
+/* Vector */
+
+position: absolute;
+left: 50.17%;
+right: 34.49%;
+top: 80.2%;
+bottom: 0.29%;
+
+background: linear-gradient(98.31deg, #739FDC -276.59%, #6D9CDC -270.52%, #1F73E5 -155.12%, #0064E9 -106.53%, #0758DF -64.01%, #1D3AC4 63.53%, #142BB9 239.67%, #182DBA 306.48%);
+
+
+/* Vector */
+
+position: absolute;
+left: 68.41%;
+right: 16.83%;
+top: 79.92%;
+bottom: 0.02%;
+
+background: linear-gradient(98.88deg, #739FDC -391.75%, #6D9CDC -385.49%, #1F73E5 -266.57%, #0064E9 -216.49%, #0758DF -172.68%, #1D3AC4 -41.24%, #142BB9 140.27%, #182DBA 209.11%);
+
+
+/* Vector */
+
+position: absolute;
+left: 86.8%;
+right: 0%;
+top: 80.2%;
+bottom: 0.29%;
+
+background: linear-gradient(99.64deg, #739FDC -552.33%, #6D9CDC -545.42%, #1F73E5 -413.98%, #0064E9 -358.63%, #0758DF -310.21%, #1D3AC4 -164.93%, #142BB9 35.69%, #182DBA 111.79%);
+
+
+/* Social Buttons */
+
+position: absolute;
+width: nanpx;
+height: nanpx;
+left: 144px;
+top: 743px;
+
+
+
+/* Git */
+
+position: absolute;
+visibility: hidden;
+width: 38px;
+height: 38px;
+left: 300px;
+top: 743px;
+
+
+
+/* Twitter */
+
+position: absolute;
+visibility: hidden;
+width: 38px;
+height: 38px;
+left: 248px;
+top: 743px;
+
+
+
+/* Google */
+
+position: absolute;
+visibility: hidden;
+width: 38px;
+height: 38px;
+left: 196px;
+top: 743px;
+
+
+
+/* Facebook */
+
+position: absolute;
+visibility: hidden;
+width: 38px;
+height: 38px;
+left: 144px;
+top: 743px;
+
+
+
+/* Form */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 24px;
+
+position: absolute;
+width: 344px;
+height: 340px;
+left: 70px;
+top: 370px;
+
+
+
+/* Text */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 8px;
+
+width: 344px;
+height: 78px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Welcome to Vuexy! 👋🏻 */
+
+width: 344px;
+height: 28px;
+
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 600;
+font-size: 24px;
+line-height: 28px;
+
+/* 1) Theme Color/Heading & Display - Text */
+color: #414045;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Please sign-in to yo */
+
+width: 344px;
+height: 42px;
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Email */
+
+width: 344px;
+height: 58px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Input */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 34.48%;
+bottom: 0%;
+
+/* 1) Theme Color / White */
+background: #FFFFFF;
+border-radius: 4px;
+
+
+/* Input */
+
+box-sizing: border-box;
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 7) Border/Input */
+border: 1px solid rgba(18, 19, 20, 0.24);
+border-radius: 4px;
+
+
+/* Placeholder */
+
+position: absolute;
+left: 12px;
+right: 13px;
+top: 8px;
+bottom: 8px;
+
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 24px;
+/* or 200% */
+
+color: #B9B9C3;
+
+
+
+/* Email */
+
+position: absolute;
+height: 18px;
+left: 0%;
+right: 77.33%;
+top: calc(50% - 18px/2 - 20px);
+
+/* Body/Paragraph Small */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 18px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Email */
+
+width: 344px;
+height: 58px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Input */
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 34.48%;
+bottom: 0%;
+
+/* 1) Theme Color / White */
+background: #FFFFFF;
+border-radius: 4px;
+
+
+/* Input */
+
+box-sizing: border-box;
+
+position: absolute;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* 7) Border/Input */
+border: 1px solid rgba(18, 19, 20, 0.24);
+border-radius: 4px;
+
+
+/* Placeholder */
+
+position: absolute;
+left: 12px;
+right: 13px;
+top: 8px;
+bottom: 8px;
+
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 24px;
+/* or 200% */
+
+color: #B9B9C3;
+
+
+
+/* Email */
+
+position: absolute;
+height: 18px;
+left: 0%;
+right: 84.01%;
+top: calc(50% - 18px/2 - 20px);
+
+/* Body/Paragraph Small */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 12px;
+line-height: 18px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+
+/* Footer */
+
+/* Auto layout */
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+gap: 16px;
+
+width: 344px;
+height: 74px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 3;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Pill / Active */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 10px 16px;
+gap: 10px;
+
+width: 344px;
+height: 37px;
+
+/* Seconday - CyberIL */
+background: #2961E0;
+border-radius: 99px;
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Profile */
+
+width: 43px;
+height: 17px;
+
+/* Button/Button md */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 17px;
+/* identical to box height */
+text-align: right;
+letter-spacing: 0.4px;
+
+/* 1) Theme Color / White */
+color: #FFFFFF;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Frame 156 */
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 0px;
+gap: 8px;
+
+width: 344px;
+height: 21px;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+
+
+/* Didn’t get the code? */
+
+width: 73px;
+height: 21px;
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+/* 1) Theme Color/Body - Text */
+color: #121314;
+
+
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+
+
+/* Resend */
+
+width: 73px;
+height: 21px;
+
+/* Body/Paragraph */
+font-family: 'Rubik';
+font-style: normal;
+font-weight: 400;
+font-size: 14px;
+line-height: 21px;
+/* identical to box height, or 150% */
+
+color: #2961E0;
+
+
+/* Inside auto layout */
+flex: none;
+order: 1;
+flex-grow: 0;
