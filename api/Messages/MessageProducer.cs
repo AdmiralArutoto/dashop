@@ -3,14 +3,16 @@ using Confluent.Kafka;
 
 namespace Dashop.Api.Messages;
 
+public record KafkaSettings(string Address);
+
 // Writes messages to Kafka. One instance serves the whole app.
-public class MessageProducer(string kafkaAddress) : IDisposable
+public class MessageProducer(KafkaSettings kafka) : IDisposable
 {
-    private const string NotificationsTopic = "admin-notifications";
+    public const string NotificationsTopic = "admin-notifications";
 
     private readonly IProducer<Null, string> producer = new ProducerBuilder<Null, string>(new ProducerConfig
     {
-        BootstrapServers = kafkaAddress,
+        BootstrapServers = kafka.Address,
         // The default is 5 minutes, so "Send" would seem to hang when Kafka is down.
         MessageTimeoutMs = 5000
     }).Build();

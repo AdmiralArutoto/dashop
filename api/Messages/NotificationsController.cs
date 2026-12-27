@@ -8,7 +8,10 @@ namespace Dashop.Api.Messages;
 [ApiController]
 [Route("api/notifications")]
 [Authorize(Roles = nameof(Role.Admin))]
-public class NotificationsController(MessageProducer producer, ILogger<NotificationsController> log) : ControllerBase
+public class NotificationsController(
+    MessageProducer producer,
+    MessageStore store,
+    ILogger<NotificationsController> log) : ControllerBase
 {
     [HttpPost]
     public async Task<ActionResult<Notification>> Send(NotificationRequest request)
@@ -36,5 +39,22 @@ public class NotificationsController(MessageProducer producer, ILogger<Notificat
         log.LogInformation("Sent notification {Id} to Kafka", notification.Id);
         // 202 and not 201: Kafka has the message, but the consumer hasn't saved it yet.
         return Accepted(notification);
+    }
+
+    // Reads only Redis. The consumer has already moved the messages there from Kafka.
+    [HttpGet]
+    public async Task<ActionResult<List<Notification>>> GetLatest()
+    {
+        try
+        {
+            return await store.GetLatestAsync();
+        }
+        catch (Exception error) when (error is StackExchange.Redis.RedisException or StackExchange.Redis.RedisTimeoutException)
+        {
+            log.LogError(error, "Redis can't be read");
+            return Problem(
+                statusCode: StatusCodes.Status503ServiceUnavailable,
+                detail: "The notifications can't be loaded, because Redis can't be reached");
+        }
     }
 }
