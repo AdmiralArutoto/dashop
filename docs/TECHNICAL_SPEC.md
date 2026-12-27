@@ -423,6 +423,7 @@ docker compose start api
 - **A message can appear twice.** `StoreOffset` only marks a message in memory, and Kafka hears about it up to 5 seconds later. If the API crashes in between, it saves the messages from those seconds again after the restart.
 - **A removed user's open page** still gets pop-ups until their next action, or until the session ends. The API checks the account on calls, not on the open live connection.
 - **Local demo only.** There is no HTTPS.
+- **Port 5000 on a Mac** is often taken by AirPlay Receiver, and then the API can't start. The README has to say how to turn it off (System Settings, General, AirDrop & Handoff).
 - **A warning about "DataProtection" keys** appears in the API log at startup. Nothing in DASHOP uses those keys, so it can be ignored.
 - **Two copies of the API** (EX-1, Later) break in four places:
   - Both copies want port 5000 on the host, so the second one doesn't start.
