@@ -40,6 +40,8 @@ services:
   api:
     build: ./api
     ports: ["5000:8080"]
+    # Time to tell Kafka that it leaves. Without that, Kafka holds the messages back for up to 45 seconds.
+    stop_grace_period: 10s
     environment:
       Kafka__BootstrapServers: kafka:29092
       Redis__ConnectionString: redis:6379,abortConnect=false

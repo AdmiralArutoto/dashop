@@ -136,6 +136,7 @@ One `docker-compose.yml` starts five services (DC-1).
 | `web` | `web/Dockerfile` | 4200, to 80 in the container | `api` started |
 
 - The `kafka` block is the one in DC-4, plus `KAFKA_LOG_DIRS: /var/lib/kafka/data`, a volume and a health check. The health check runs `/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list`.
+- The API has `stop_grace_period: 10s`. Some Docker setups give a container only 1 second to stop, and then the consumer is killed before its `Close()`.
 - Three named volumes keep data after `docker compose down`: `kafka-data`, `redis-data` and `api-data`. `docker compose down -v` deletes them.
 
 ### Settings
@@ -394,7 +395,7 @@ One task at a time, in this order. Each task ends with its check passing, and th
 | 7 | Notifications page | A message sent from the page shows in the table | ST-4, G-1, G-2, UI-1, UI-2 |
 | 8 | Live connection and pop-ups | Sending in one browser shows a pop-up in a second one. The connection comes back after an API restart | BO-2 to BO-4 |
 | 9 | Two Dockerfiles, nginx, `api` and `web` in compose, and `.env.example` | In a new folder, `git clone`, a filled-in `.env` and `docker compose up --build` give a working system | ST-5, G-3, F-2, DC-1, DC-2, SUB-1 |
-| 10 | **First ask the developer how a clean clone starts without a `.env` (section 12, point 4).** Then the break test and README | The README has everything in SUB-2 | ST-6, SUB-2 |
+| 10 | Break test and README | The README has everything in SUB-2 | ST-6, SUB-2 |
 | 11 | Stations: API and page | A release moves stations, and one returns by itself | |
 | 12 | Users: API and page, and the User role on screen | A User can't open Admin settings, and calling the API directly returns 403 | |
 | 13 | System messages and the message board | A release in one browser shows on the board in another | |
@@ -423,7 +424,7 @@ docker compose start api
 - **A message can appear twice.** `StoreOffset` only marks a message in memory, and Kafka hears about it up to 5 seconds later. If the API crashes in between, it saves the messages from those seconds again after the restart.
 - **A removed user's open page** still gets pop-ups until their next action, or until the session ends. The API checks the account on calls, not on the open live connection.
 - **Local demo only.** There is no HTTPS.
-- **Port 5000 on a Mac** is often taken by AirPlay Receiver, and then the API can't start. The README has to say how to turn it off (System Settings, General, AirDrop & Handoff).
+- **Port 5000 on a Mac** is often taken by AirPlay Receiver, and then the API can't start. The README has to say how to turn it off (search for it in System Settings).
 - **A warning about "DataProtection" keys** appears in the API log at startup. Nothing in DASHOP uses those keys, so it can be ignored.
 - **Two copies of the API** (EX-1, Later) break in four places:
   - Both copies want port 5000 on the host, so the second one doesn't start.
