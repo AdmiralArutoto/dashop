@@ -1,0 +1,130 @@
+<section class="card new" aria-labelledby="new-heading">
+  <h2 id="new-heading">New notification</h2>
+
+  <form [formRoot]="notificationForm">
+    <div class="field">
+      <label for="title">Title</label>
+      <input
+        id="title"
+        dir="auto"
+        placeholder="Title"
+        autocomplete="off"
+        [formField]="notificationForm.title"
+        [attr.aria-invalid]="
+          notificationForm.title().touched() && notificationForm.title().invalid()
+        "
+        aria-describedby="title-error"
+      />
+      <p id="title-error" class="error">
+        @if (notificationForm.title().touched() && notificationForm.title().errors()[0]; as error) {
+          {{ error.message }}
+        }
+      </p>
+    </div>
+
+    <div class="field">
+      <label for="severity">Severity</label>
+      <select id="severity" [formField]="notificationForm.severity">
+        <option>Info</option>
+        <option>Warning</option>
+        <option>Critical</option>
+      </select>
+    </div>
+
+    <div class="field wide">
+      <label for="body">Content</label>
+      <textarea
+        id="body"
+        dir="auto"
+        placeholder="Content"
+        [formField]="notificationForm.body"
+        [attr.aria-invalid]="notificationForm.body().touched() && notificationForm.body().invalid()"
+        aria-describedby="body-error"
+      ></textarea>
+      <p id="body-error" class="error">
+        @if (notificationForm.body().touched() && notificationForm.body().errors()[0]; as error) {
+          {{ error.message }}
+        }
+      </p>
+    </div>
+
+    <div class="result wide">
+      <p role="status">
+        <!-- Disappears as soon as someone types the next notification. -->
+        @if (result() === 'sent' && !notificationForm().dirty()) {
+          Notification sent
+        }
+      </p>
+      @if (result() === 'failed') {
+        <p class="failure" role="alert">Sending failed. Try again in a moment.</p>
+      }
+      <!-- Not "disabled", which would lose the keyboard focus. The form ignores a second submit. -->
+      <button
+        type="submit"
+        class="button gradient"
+        [attr.aria-disabled]="notificationForm().submitting()"
+      >
+        {{ notificationForm().submitting() ? 'Sending…' : 'Send' }}
+      </button>
+    </div>
+  </form>
+</section>
+
+<section class="card latest" aria-labelledby="latest-heading">
+  <div class="bar">
+    <h2 id="latest-heading">Latest notifications</h2>
+    <!-- Also tells a screen reader that the table has loaded. -->
+    <p role="status">
+      @if (!loading() && !loadFailed() && latest(); as notifications) {
+        Messages: {{ notifications.length }}
+      }
+    </p>
+    <button
+      type="button"
+      class="button outline"
+      [attr.aria-disabled]="loading()"
+      (click)="showLatest()"
+    >
+      {{ loading() ? 'Loading…' : 'Show messages' }}
+    </button>
+  </div>
+
+  @if (loadFailed()) {
+    <p class="failure" role="alert">The messages can't be loaded. Try again in a moment.</p>
+  } @else if (latest(); as notifications) {
+    @if (notifications.length) {
+      <div class="rows" tabindex="0" role="region" aria-label="Table of notifications">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Severity</th>
+              <th scope="col">Title</th>
+              <th scope="col">Content</th>
+              <th scope="col">Sender</th>
+              <th scope="col">Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (notification of notifications; track $index) {
+              <tr>
+                <td>
+                  <span class="severity" [class]="notification.severity">
+                    {{ notification.severity }}
+                  </span>
+                </td>
+                <td dir="auto">{{ notification.title }}</td>
+                <td dir="auto" class="body">{{ notification.body }}</td>
+                <td dir="auto">{{ notification.sentBy }}</td>
+                <td>{{ notification.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="hint">Nothing has been sent yet</p>
+    }
+  } @else {
+    <p class="hint">Press "Show messages" to see the last 20 notifications</p>
+  }
+</section>

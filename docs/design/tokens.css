@@ -31,6 +31,7 @@
 
   /* Type: weight size/line-height family */
   --font-page-title: 500 32px/38px 'Rubik', sans-serif;
+  --font-login-title: 600 24px/28px 'Rubik', sans-serif;
   --font-card-title: 500 18px/21px 'Rubik', sans-serif;
   --font-body: 400 14px/21px 'Rubik', sans-serif;
   --font-small: 400 12px/18px 'Rubik', sans-serif;

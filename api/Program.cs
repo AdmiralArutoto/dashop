@@ -2,6 +2,7 @@ using Dashop.Api.Auth;
 using Dashop.Api.Messages;
 using Dashop.Api.Storage;
 using Dashop.Api.Users;
+using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
@@ -12,12 +13,18 @@ config.AddJsonFile("appsettings.Secrets.json", optional: true).AddEnvironmentVar
 var dataFolder = config.GetRequiredSection("Data:Folder").Value!;
 var users = await JsonFile<User>.OpenAsync(Path.Combine(dataFolder, "users.json"), () => FirstUsers.Create(config));
 
-var kafkaAddress = config.GetRequiredSection("Kafka:BootstrapServers").Value!;
+var kafka = new KafkaSettings(config.GetRequiredSection("Kafka:BootstrapServers").Value!);
+var redis = await ConnectionMultiplexer.ConnectAsync(config.GetRequiredSection("Redis:ConnectionString").Value!);
 
 builder.Services.AddSingleton(users);
-builder.Services.AddSingleton(_ => new MessageProducer(kafkaAddress));
+builder.Services.AddSingleton(kafka);
+builder.Services.AddSingleton<IConnectionMultiplexer>(redis);
+builder.Services.AddSingleton<MessageProducer>();
+builder.Services.AddSingleton<MessageStore>();
+builder.Services.AddHostedService<MessageConsumer>();
 builder.Services.AddLogin(config);
 builder.Services.AddControllers();
+builder.Services.AddSignalR();
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 
@@ -35,5 +42,7 @@ app.UseAuthorization();
 
 app.MapOpenApi().AllowAnonymous();
 app.MapControllers();
+// Closes a live connection when its session ends. Without this, the page would keep receiving messages.
+app.MapHub<MessagesHub>("/hubs/messages", options => options.CloseOnAuthenticationExpiration = true);
 
 app.Run();

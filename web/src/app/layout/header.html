@@ -1,0 +1,26 @@
+<header>
+  @if (session.user(); as user) {
+    <button type="button" class="picture" popovertarget="account-menu" aria-label="Account menu">
+      <app-icon name="user" [size]="22" />
+    </button>
+    <div class="who">
+      <span>{{ user.firstName }} {{ user.lastName }}</span>
+      <span class="role">{{ user.role }}</span>
+    </div>
+  }
+
+  <button type="button" class="tool" disabled><app-icon name="globe" [size]="20" />English</button>
+  <span class="divider"></span>
+  <!-- Works from task 13 on, when there is a message board to hide. -->
+  <button type="button" class="tool" disabled>
+    <app-icon name="message" [size]="20" />Hide board
+  </button>
+</header>
+
+<!-- The browser itself opens this menu, and closes it on Escape or on a click outside. -->
+<div id="account-menu" popover>
+  <button type="button" (click)="logOut()">Log out</button>
+  @if (logOutFailed()) {
+    <p role="alert">Logging out failed. Try again in a moment.</p>
+  }
+</div>
