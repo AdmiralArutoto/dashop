@@ -345,9 +345,8 @@ Until the Stations page exists (task 11), `/stations` is an empty page inside th
 ### Live connection
 
 - One connection per open page. It starts after login and stops at logout.
-- `withAutomaticReconnect` gives up after four tries by default. Use a retry policy that never stops: after 0, 2 and 5 seconds, and then every 10.
-- It doesn't cover the first connection, so the first start has its own retry.
-- At each retry, the app calls `GET /api/auth/me`. A 401 means that the session ended, and the interceptor opens `/login`. Any other failure means that the API is away, and the retries go on.
+- One loop of our own keeps it open: it tries at once, after 2 and 5 seconds, and then every 10, and it never gives up. SignalR's own `withAutomaticReconnect` gives up after four tries, and it doesn't cover the first connection.
+- After each failure, the app calls `GET /api/auth/me`. A 401 means that the session ended, and the interceptor opens `/login`. Any other failure means that the API is away, and the retries go on.
 - After a reconnect, the message board loads its list again.
 
 ### Look
