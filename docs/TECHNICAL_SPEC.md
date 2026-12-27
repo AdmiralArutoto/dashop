@@ -110,7 +110,7 @@ Each feature has its own folder, with its controller, its logic and its data typ
 | `nginx.conf` | Serves the app and passes API calls to the API in Docker |
 | `Dockerfile` | Builds the web image |
 
-Each project also has a `.dockerignore`, so that local files stay out of its image. In `api/` it lists `bin/`, `obj/` and `data/`. In `web/` it lists `node_modules/`, `dist/` and `.angular/`.
+Each project also has a `.dockerignore`, so that local files stay out of its image. In `api/` it lists `bin/`, `obj/`, `data/` and `appsettings.Secrets.json`. In `web/` it lists `node_modules/`, `dist/` and `.angular/`.
 
 ### How the two projects were created
 
@@ -140,7 +140,7 @@ One `docker-compose.yml` starts five services (DC-1).
 
 ### Settings
 
-All settings of the API come from environment variables in the compose file (DC-2). In development, the same settings come from `appsettings.Development.json`. If a required setting is missing, the API stops at startup and names it.
+All settings of the API come from environment variables in the compose file (DC-2). In development, the same settings come from `appsettings.Development.json`, except the key and the two passwords. Those come from `appsettings.Secrets.json`, which git ignores. If a required setting is missing, the API stops at startup and names it.
 
 | Variable | In compose | In development |
 | --- | --- | --- |
@@ -187,6 +187,7 @@ Every endpoint needs a login unless the table says "Anyone". This is the default
 | `POST /api/users` | Admin | The user's fields and `password` | 201, the user |
 | `PUT /api/users/{id}` | Admin | The user's fields | 200, the user |
 | `DELETE /api/users/{id}` | Admin | | 204 |
+| `GET /openapi/v1.json` | Anyone | | 200, the API description that the Swagger page loads |
 
 `POST /api/notifications` returns 202 and not 201, because Kafka has the message but the consumer has not saved it yet.
 
@@ -247,13 +248,13 @@ Every error uses ASP.NET Core's standard format, `ProblemDetails`.
 ## 5. Login and session
 
 - **Password check:** `PasswordHasher<User>`, which comes with ASP.NET Core. A wrong email and a wrong password both return 401 with "Wrong email or password".
-- **Token:** a JWT signed with HMAC-SHA256 and `Jwt__Key`. It holds the user's ID, name and role.
+- **Token:** a JWT signed with HMAC-SHA256 and `Jwt__Key`. It holds the user's ID, name and role. The issuer and audience checks are off, because only this API signs tokens with this key.
 - **Cookie:** the token is stored in `dashop_session`, with `HttpOnly`, `SameSite=Strict` and `Secure` when the request is HTTPS. Set `MaxAge`, not `Expires`, because the clocks of the browser and the container can differ.
 - **Length:** `Session__Minutes`, 60 by default. Nothing extends it. `ClockSkew` is zero, because the default accepts a token for 5 minutes after it ended.
 - **Reading the token:** `JwtBearer` looks for a header by default. `OnMessageReceived` takes the token from the cookie.
 - **Check on every call:** `OnTokenValidated` finds the account by ID. If it is gone, the call returns 401. If it exists, the current role replaces the one in the token.
 - **Live connection:** the browser sends the same cookie to the hub. `CloseOnAuthenticationExpiration = true` closes the connection when the session ends. Without it, a page keeps receiving messages after its session is over.
-- **First accounts:** if `users.json` doesn't exist, the API creates `admin@dashop.local` (Admin) and `user@dashop.local` (User), with the `Seed__` passwords.
+- **First accounts:** if `users.json` doesn't exist, the API creates `admin@dashop.local` (Admin, user name `admin`, Israel Israeli) and `user@dashop.local` (User, user name `user`, Sample User), with the `Seed__` passwords.
 
 ## 6. Messages
 
@@ -266,7 +267,7 @@ Every error uses ASP.NET Core's standard format, `ProblemDetails`.
 | Hub event | `Notification` | `SystemMessage` |
 
 - Each topic has one partition, so its messages stay in order.
-- At startup, the API creates any missing topic. If Kafka isn't ready, it tries again every 3 seconds, and the rest of the API works meanwhile.
+- At startup, the API creates any missing topic. If Kafka isn't ready, it tries again every 3 seconds, and the rest of the API works meanwhile. The consumer subscribes only after the topics exist.
 
 ### Producer
 
@@ -277,7 +278,7 @@ Every error uses ASP.NET Core's standard format, `ProblemDetails`.
 
 ### Consumer
 
-One `BackgroundService` reads both topics (CON-1), with these settings:
+One `BackgroundService` reads both topics (CON-1). Task 4 starts with `admin-notifications`, and task 13 adds `system-messages`. The settings are:
 
 ```csharp
 GroupId = "dashop-api",
@@ -288,7 +289,7 @@ EnableAutoOffsetStore = false                 // we decide when a message counts
 For each message, in this order:
 
 1. Read the JSON. If it can't be read, or a field is missing, log a warning and go to step 3.
-2. Save it with `LPUSH`, then `LTRIM` to 20 (CON-2). If Redis is down, log it, wait 5 seconds, `Seek` back to the same message and start again.
+2. Save it with `LPUSH`, then `LTRIM` to 20 (CON-2). Any exception from Redis counts as "Redis is down": log it, wait 5 seconds, `Seek` back to the same message and start again.
 3. Call `StoreOffset`. From here, the message counts as done.
 4. Write a log line with the topic, the offset and the message ID (CON-3).
 5. Push it to every open screen through `IHubContext` (BO-1).
@@ -393,7 +394,7 @@ One task at a time, in this order. Each task ends with its check passing, and th
 | 6 | Design tokens, Login page, page frame, guards and interceptor | Login and logout work, and a reload keeps the session | UI-3 |
 | 7 | Notifications page | A message sent from the page shows in the table | ST-4, G-1, G-2, UI-1, UI-2 |
 | 8 | Live connection and pop-ups | Sending in one browser shows a pop-up in a second one. The connection comes back after an API restart | BO-2 to BO-4 |
-| 9 | Two Dockerfiles, nginx, and `api` and `web` in compose | In a new folder, `git clone` and `docker compose up --build` give a working system | ST-5, G-3, F-2, DC-1, DC-2, SUB-1 |
+| 9 | **First ask the developer where the secrets come from (section 12, point 4).** Then two Dockerfiles, nginx, and `api` and `web` in compose | In a new folder, `git clone` and `docker compose up --build` give a working system | ST-5, G-3, F-2, DC-1, DC-2, SUB-1 |
 | 10 | Break test and README | The README has everything in SUB-2 | ST-6, SUB-2 |
 | 11 | Stations: API and page | A release moves stations, and one returns by itself | |
 | 12 | Users: API and page, and the User role on screen | A User can't open Admin settings, and calling the API directly returns 403 | |
@@ -420,7 +421,7 @@ docker compose start api
 
 ## 11. Known limits
 
-- **A message can appear twice.** If the API crashes between saving a message and storing its offset, it saves that message again after the restart.
+- **A message can appear twice.** `StoreOffset` only marks a message in memory, and Kafka hears about it up to 5 seconds later. If the API crashes in between, it saves the messages from those seconds again after the restart.
 - **A removed user's open page** still gets pop-ups until their next action, or until the session ends. The API checks the account on calls, not on the open live connection.
 - **Local demo only.** The default passwords and signing key are in the repository, and there is no HTTPS.
 - **A warning about "DataProtection" keys** appears in the API log at startup. Nothing in DASHOP uses those keys, so it can be ignored.
@@ -437,5 +438,5 @@ Each one has a default that applies unless it is changed.
 1. **Controllers or minimal APIs.** Default: controllers. The role that each endpoint needs is written above its method, and many existing .NET projects use them. If the team uses minimal APIs, switching early is easy.
 2. **Automated tests.** The assignment doesn't ask for them. Default: none in version 1, and each task has a check by hand. If time is left, the first ones to add are for the release and own-account rules.
 3. **Length limits.** The product spec sets none. Default: 100 characters for a title and 1,000 for the content.
-4. **Demo passwords in the repository.** Default: yes, so that a clean clone starts with no manual step.
+4. **Demo passwords in the repository.** For now: no secrets in git, not even demo values. This puts the demo defaults in section 3 on hold. Before task 9, decide how a clean clone starts with no manual step (ST-5) without them, and what the README says about the two logins.
 5. **Swagger inside Docker.** Default: on, so that a reviewer can try the API. A real system would turn it off.
