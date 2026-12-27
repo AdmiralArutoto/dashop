@@ -24,6 +24,7 @@ builder.Services.AddSingleton<MessageStore>();
 builder.Services.AddHostedService<MessageConsumer>();
 builder.Services.AddLogin(config);
 builder.Services.AddControllers();
+builder.Services.AddSignalR();
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 
@@ -41,5 +42,7 @@ app.UseAuthorization();
 
 app.MapOpenApi().AllowAnonymous();
 app.MapControllers();
+// Closes a live connection when its session ends. Without this, the page would keep receiving messages.
+app.MapHub<MessagesHub>("/hubs/messages", options => options.CloseOnAuthenticationExpiration = true);
 
 app.Run();

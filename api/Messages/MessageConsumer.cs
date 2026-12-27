@@ -1,11 +1,17 @@
 using System.Text.Json;
 using Confluent.Kafka;
 using Confluent.Kafka.Admin;
+using Microsoft.AspNetCore.SignalR;
 
 namespace Dashop.Api.Messages;
 
-// Runs in the background for as long as the API runs: reads each message from Kafka and saves it in Redis.
-public class MessageConsumer(KafkaSettings kafka, MessageStore store, ILogger<MessageConsumer> log) : BackgroundService
+// Runs in the background for as long as the API runs: reads each message from Kafka,
+// saves it in Redis and pushes it to the open screens.
+public class MessageConsumer(
+    KafkaSettings kafka,
+    MessageStore store,
+    IHubContext<MessagesHub, IMessagesClient> hub,
+    ILogger<MessageConsumer> log) : BackgroundService
 {
     // With these two options, a missing field or a null is an error.
     private static readonly JsonSerializerOptions StrictJson = new(JsonSerializerOptions.Web)
@@ -81,6 +87,9 @@ public class MessageConsumer(KafkaSettings kafka, MessageStore store, ILogger<Me
         consumer.StoreOffset(result);
         log.LogInformation(
             "Saved notification {Id} from {Topic} offset {Offset}", notification.Id, result.Topic, result.Offset.Value);
+
+        await hub.Clients.All.Notification(notification);
+        log.LogInformation("Pushed notification {Id} to the open screens", notification.Id);
     }
 
     // Returns null if the message isn't a complete notification, such as plain text typed by hand.
