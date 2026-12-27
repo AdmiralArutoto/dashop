@@ -79,7 +79,7 @@ dashop/
 | `web/` | The Angular app |
 | `docs/` | The specs, diagrams and design files |
 | `docker-compose.yml` | Starts all five services |
-| `.env.example` | Lists the settings that a `.env` file can replace |
+| `.env.example` | Lists the secrets that everyone sets in their own `.env` |
 | `.gitignore` | Keeps build output, local data and `.env` out of git |
 | `README.md` | How to run DASHOP, the flow sketch and the stage 6 answer |
 | `AGENTS.md`, `CLAUDE.md` | The working rules for Claude Code |
@@ -146,13 +146,13 @@ All settings of the API come from environment variables in the compose file (DC-
 | --- | --- | --- |
 | `Kafka__BootstrapServers` | `kafka:29092` | `localhost:9092` |
 | `Redis__ConnectionString` | `redis:6379,abortConnect=false` | `localhost:6379,abortConnect=false` |
-| `Jwt__Key` | `${JWT_KEY:-<demo key>}`, at least 32 characters | A demo key |
+| `Jwt__Key` | `${JWT_KEY:?…}`, at least 32 characters | A demo key |
 | `Session__Minutes` | `60` | `60` |
 | `Data__Folder` | `/data` | `data` |
-| `Seed__AdminPassword` | `${ADMIN_PASSWORD:-<demo password>}` | A demo password |
-| `Seed__UserPassword` | `${USER_PASSWORD:-<demo password>}` | A demo password |
+| `Seed__AdminPassword` | `${ADMIN_PASSWORD:?…}` | A demo password |
+| `Seed__UserPassword` | `${USER_PASSWORD:?…}` | A demo password |
 
-The defaults make a clean clone start with no manual step (ST-5). They are for a local demo only. A `.env` file can replace them, `.env.example` lists them, and git ignores `.env`.
+The three secrets come from a `.env` file, which git ignores. `.env.example` lists them without values, and everyone copies it to `.env` and fills it in before the first start. The `:?` makes Compose stop and name the one that is missing. A plain `${ADMIN_PASSWORD}` would only print a warning, and the API would create the admin with an empty password, so that nobody could log in. This extra step doesn't meet ST-5 yet: see section 12, point 4.
 
 ### Images
 
@@ -393,8 +393,8 @@ One task at a time, in this order. Each task ends with its check passing, and th
 | 6 | Design tokens, Login page, page frame, guards and interceptor | Login and logout work, and a reload keeps the session | UI-3 |
 | 7 | Notifications page | A message sent from the page shows in the table | ST-4, G-1, G-2, UI-1, UI-2 |
 | 8 | Live connection and pop-ups | Sending in one browser shows a pop-up in a second one. The connection comes back after an API restart | BO-2 to BO-4 |
-| 9 | **First ask the developer where the secrets come from (section 12, point 4).** Then two Dockerfiles, nginx, and `api` and `web` in compose | In a new folder, `git clone` and `docker compose up --build` give a working system | ST-5, G-3, F-2, DC-1, DC-2, SUB-1 |
-| 10 | Break test and README | The README has everything in SUB-2 | ST-6, SUB-2 |
+| 9 | Two Dockerfiles, nginx, `api` and `web` in compose, and `.env.example` | In a new folder, `git clone`, a filled-in `.env` and `docker compose up --build` give a working system | ST-5, G-3, F-2, DC-1, DC-2, SUB-1 |
+| 10 | **First ask the developer how a clean clone starts without a `.env` (section 12, point 4).** Then the break test and README | The README has everything in SUB-2 | ST-6, SUB-2 |
 | 11 | Stations: API and page | A release moves stations, and one returns by itself | |
 | 12 | Users: API and page, and the User role on screen | A User can't open Admin settings, and calling the API directly returns 403 | |
 | 13 | System messages and the message board | A release in one browser shows on the board in another | |
@@ -422,7 +422,7 @@ docker compose start api
 
 - **A message can appear twice.** `StoreOffset` only marks a message in memory, and Kafka hears about it up to 5 seconds later. If the API crashes in between, it saves the messages from those seconds again after the restart.
 - **A removed user's open page** still gets pop-ups until their next action, or until the session ends. The API checks the account on calls, not on the open live connection.
-- **Local demo only.** The default passwords and signing key are in the repository, and there is no HTTPS.
+- **Local demo only.** There is no HTTPS.
 - **A warning about "DataProtection" keys** appears in the API log at startup. Nothing in DASHOP uses those keys, so it can be ignored.
 - **Two copies of the API** (EX-1, Later) break in four places:
   - Both copies want port 5000 on the host, so the second one doesn't start.
@@ -437,5 +437,5 @@ Each one has a default that applies unless it is changed.
 1. **Controllers or minimal APIs.** Default: controllers. The role that each endpoint needs is written above its method, and many existing .NET projects use them. If the team uses minimal APIs, switching early is easy.
 2. **Automated tests.** The assignment doesn't ask for them. Default: none in version 1, and each task has a check by hand. If time is left, the first ones to add are for the release and own-account rules.
 3. **Length limits.** The product spec sets none. Default: 100 characters for a title and 1,000 for the content.
-4. **Demo passwords in the repository.** For now: no secrets in git, not even demo values. This puts the demo defaults in section 3 on hold. Before task 9, decide how a clean clone starts with no manual step (ST-5) without them, and what the README says about the two logins.
+4. **Secrets in the repository.** None, not even demo values. They come from `.env` (decided on 27 December 2026). **Still open, and needed before the assignment is handed in:** how a clean clone starts with no manual step (ST-5), and what the README says about the two logins.
 5. **Swagger inside Docker.** Default: on, so that a reviewer can try the API. A real system would turn it off.
