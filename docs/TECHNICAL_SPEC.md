@@ -394,7 +394,7 @@ One task at a time, in this order. Each task ends with its check passing, and th
 | 6 | Design tokens, Login page, page frame, guards and interceptor | Login and logout work, and a reload keeps the session | UI-3 |
 | 7 | Notifications page | A message sent from the page shows in the table | ST-4, G-1, G-2, UI-1, UI-2 |
 | 8 | Live connection and pop-ups | Sending in one browser shows a pop-up in a second one. The connection comes back after an API restart | BO-2 to BO-4 |
-| 9 | Two Dockerfiles, nginx, and `api` and `web` in compose | In a new folder, `git clone` and `docker compose up --build` give a working system | ST-5, G-3, F-2, DC-1, DC-2, SUB-1 |
+| 9 | **First ask the developer where the secrets come from (section 12, point 4).** Then two Dockerfiles, nginx, and `api` and `web` in compose | In a new folder, `git clone` and `docker compose up --build` give a working system | ST-5, G-3, F-2, DC-1, DC-2, SUB-1 |
 | 10 | Break test and README | The README has everything in SUB-2 | ST-6, SUB-2 |
 | 11 | Stations: API and page | A release moves stations, and one returns by itself | |
 | 12 | Users: API and page, and the User role on screen | A User can't open Admin settings, and calling the API directly returns 403 | |
@@ -438,5 +438,5 @@ Each one has a default that applies unless it is changed.
 1. **Controllers or minimal APIs.** Default: controllers. The role that each endpoint needs is written above its method, and many existing .NET projects use them. If the team uses minimal APIs, switching early is easy.
 2. **Automated tests.** The assignment doesn't ask for them. Default: none in version 1, and each task has a check by hand. If time is left, the first ones to add are for the release and own-account rules.
 3. **Length limits.** The product spec sets none. Default: 100 characters for a title and 1,000 for the content.
-4. **Demo passwords in the repository.** For now: no secrets in git, not even demo values. This puts the demo defaults in section 3 on hold. Before task 9, decide how a clean clone starts with no manual step (ST-5) without them.
+4. **Demo passwords in the repository.** For now: no secrets in git, not even demo values. This puts the demo defaults in section 3 on hold. Before task 9, decide how a clean clone starts with no manual step (ST-5) without them, and what the README says about the two logins.
 5. **Swagger inside Docker.** Default: on, so that a reviewer can try the API. A real system would turn it off.
