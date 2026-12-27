@@ -20,13 +20,13 @@ export class Session {
   readonly user = this.currentUser.asReadonly();
   readonly isAdmin = computed(() => this.user()?.role === 'Admin');
 
-  // Runs once, when the app starts. This is how a reload keeps the session.
+  // Asks the API who is logged in. Runs when the app starts, which is how a reload keeps the session,
+  // and when the live connection is lost.
   async load() {
     try {
       this.currentUser.set(await firstValueFrom(this.http.get<User>('/api/auth/me')));
     } catch {
-      // Not logged in, or the API is away. Both lead to the Login page.
-      this.clear();
+      // If the session ended, the interceptor opens the Login page. If the API is away, nothing changes.
     }
   }
 

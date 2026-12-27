@@ -1,12 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { LiveConnection } from '../core/live-connection';
 import { Header } from './header';
+import { PopUps } from './pop-ups';
 import { SideMenu } from './side-menu';
 
 // Surrounds every page after login.
 @Component({
   selector: 'app-frame',
-  imports: [Header, RouterOutlet, SideMenu],
+  imports: [Header, PopUps, RouterOutlet, SideMenu],
   template: `
     <app-side-menu />
     <div class="content">
@@ -15,6 +17,7 @@ import { SideMenu } from './side-menu';
         <router-outlet />
       </main>
     </div>
+    <app-pop-ups />
   `,
   styles: `
     :host {
@@ -37,4 +40,11 @@ import { SideMenu } from './side-menu';
     }
   `,
 })
-export class Frame {}
+export class Frame {
+  // The frame is on screen exactly as long as someone is logged in, and so is the live connection.
+  constructor() {
+    const liveConnection = inject(LiveConnection);
+    liveConnection.start();
+    inject(DestroyRef).onDestroy(() => liveConnection.stop());
+  }
+}

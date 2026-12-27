@@ -155,3 +155,37 @@ th {
 td {
   height: var(--table-row-height);
 }
+
+/* The colours of a severity, for its label and for a pop-up */
+.Info {
+  --severity: var(--color-primary);
+  --severity-soft: var(--color-primary-soft);
+}
+
+.Warning {
+  --severity: var(--color-warning);
+  --severity-soft: var(--color-warning-soft);
+}
+
+.Critical {
+  --severity: var(--color-danger);
+  --severity-soft: var(--color-danger-soft);
+}
+
+.severity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--severity-soft);
+  font: var(--font-small);
+}
+
+.severity::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--severity);
+  content: '';
+}

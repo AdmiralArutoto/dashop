@@ -10,6 +10,9 @@ var config = builder.Configuration;
 // Passwords and keys for development. Git ignores this file, and environment variables still win over it.
 config.AddJsonFile("appsettings.Secrets.json", optional: true).AddEnvironmentVariables();
 
+// Before the accounts are created, so that a missing or short key stops the API before it saves anything.
+builder.Services.AddLogin(config);
+
 var dataFolder = config.GetRequiredSection("Data:Folder").Value!;
 var users = await JsonFile<User>.OpenAsync(Path.Combine(dataFolder, "users.json"), () => FirstUsers.Create(config));
 
@@ -22,7 +25,6 @@ builder.Services.AddSingleton<IConnectionMultiplexer>(redis);
 builder.Services.AddSingleton<MessageProducer>();
 builder.Services.AddSingleton<MessageStore>();
 builder.Services.AddHostedService<MessageConsumer>();
-builder.Services.AddLogin(config);
 builder.Services.AddControllers();
 builder.Services.AddSignalR();
 builder.Services.AddOpenApi();

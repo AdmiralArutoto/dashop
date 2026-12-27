@@ -10,8 +10,15 @@ public static class AuthSetup
 {
     public static void AddLogin(this IServiceCollection services, IConfiguration config)
     {
+        var key = config.GetRequiredSection("Jwt:Key").Value!;
+        if (key.Length < 32)
+        {
+            // Otherwise the API would start, and only the first login would fail.
+            throw new InvalidOperationException("The setting 'Jwt:Key' must have at least 32 characters");
+        }
+
         var settings = new SessionSettings(
-            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(config.GetRequiredSection("Jwt:Key").Value!)),
+            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),
             TimeSpan.FromMinutes(config.GetRequiredSection("Session:Minutes").Get<int>()));
 
         services.AddSingleton(settings);
