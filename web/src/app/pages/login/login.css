@@ -1,0 +1,86 @@
+:host {
+  display: flex;
+  min-height: 100dvh;
+}
+
+main {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 484px;
+  padding: 70px;
+  background: var(--color-surface);
+}
+
+/* The design leaves 220px at a height of 1080. Lower screens leave less, so that the form still fits. */
+form {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  margin-top: 20.4vh;
+}
+
+h1 {
+  margin-bottom: 8px;
+  color: var(--color-heading);
+  font: var(--font-login-title);
+}
+
+/* An empty message takes no space, not even the gap above it. */
+.error:empty {
+  display: none;
+}
+
+.failure {
+  padding: 8px 11px;
+  border-radius: var(--radius-input);
+  background: var(--color-danger-soft);
+}
+
+.help {
+  margin-top: -8px;
+}
+
+.help button {
+  padding: 0 0 0 4px;
+  color: var(--color-secondary);
+}
+
+.art {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  overflow: hidden;
+  background: url('/art/stars.svg') top center no-repeat var(--color-secondary);
+}
+
+/* The planets on the right keep their distance to the right edge on wider screens. */
+.purple-large,
+.purple-small,
+.blue-large,
+.blue-small {
+  position: absolute;
+}
+
+.purple-large {
+  top: -324px;
+  right: -283px;
+}
+
+.purple-small {
+  top: -139px;
+  left: -125px;
+  transform: scaleX(-1);
+}
+
+.blue-large {
+  top: 96px;
+  right: 89px;
+}
+
+.blue-small {
+  top: 247px;
+  left: 83px;
+}

@@ -1,0 +1,70 @@
+header {
+  display: flex;
+  align-items: center;
+  height: var(--navbar-height);
+  padding: 0 20px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-navbar);
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.who {
+  display: grid;
+  margin: 0 auto 0 12px;
+}
+
+.role {
+  font: var(--font-small);
+  line-height: 15px;
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  font: var(--font-small);
+}
+
+.divider {
+  height: 16px;
+  margin: 0 16px;
+  border-left: var(--border-input);
+}
+
+#account-menu {
+  inset: 86px auto auto 128px;
+  max-width: 220px;
+  margin: 0;
+  padding: 6px;
+  border: var(--border-divider);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-navbar);
+}
+
+#account-menu button {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: var(--radius-input);
+  text-align: left;
+}
+
+#account-menu button:hover {
+  background: var(--color-primary-soft);
+}
+
+#account-menu p {
+  padding: 4px 14px 8px;
+  font: var(--font-small);
+}

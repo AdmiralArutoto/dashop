@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="956" height="440" viewBox="0 0 956 440">
+  <defs>
+    <linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="395" y1="272" x2="558" y2="178">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="#fff">
+    <circle cx="587.5" cy="77.5" r="3.5"/>
+    <circle cx="829.5" cy="414.5" r="3.5"/>
+    <circle cx="341.5" cy="39.5" r="2.5"/>
+    <circle cx="609.5" cy="200.5" r="2.5"/>
+    <circle cx="48.5" cy="259.5" r="2.5"/>
+    <circle cx="545.5" cy="332.5" r="2.5"/>
+    <circle cx="311.5" cy="413.5" r="2.5"/>
+    <circle cx="227" cy="49" r="0.71"/>
+    <circle cx="264" cy="76" r="0.71"/>
+    <circle cx="417" cy="95" r="0.71"/>
+    <circle cx="549" cy="135" r="0.71"/>
+    <circle cx="321" cy="146" r="0.71"/>
+    <circle cx="426" cy="181" r="0.71"/>
+    <circle cx="479" cy="194" r="0.71"/>
+    <circle cx="287" cy="204" r="0.71"/>
+    <circle cx="181" cy="226" r="0.71"/>
+    <circle cx="394" cy="226" r="0.71"/>
+    <circle cx="528" cy="231" r="0.71"/>
+    <circle cx="498" cy="281" r="0.71"/>
+    <circle cx="599" cy="283" r="0.71"/>
+    <circle cx="285" cy="284" r="0.71"/>
+    <circle cx="46" cy="348" r="0.71"/>
+    <circle cx="377" cy="350" r="0.71"/>
+    <circle cx="250" cy="361" r="0.71"/>
+    <circle cx="703" cy="383" r="0.71"/>
+    <circle cx="146" cy="413" r="0.71"/>
+    <circle cx="537" cy="417" r="0.71"/>
+    <circle cx="636" cy="153" r="0.71"/>
+  </g>
+  <path d="M394.6 271.3 558 178 396 273.6a1.35 1.35 0 0 1-1.4-2.3Z" fill="url(#tail)"/>
+</svg>
