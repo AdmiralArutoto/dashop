@@ -29,6 +29,7 @@ export const routes: Routes = [
       {
         path: 'admin',
         canActivate: [requireAdmin],
+        loadComponent: () => import('./layout/admin-settings').then((m) => m.AdminSettings),
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'notifications' },
           {

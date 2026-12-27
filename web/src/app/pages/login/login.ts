@@ -15,6 +15,9 @@ export class Login {
   private readonly session = inject(Session);
   private readonly router = inject(Router);
 
+  // Why the last try failed. Not an error of the form: that would block the next try.
+  protected readonly failure = signal('');
+
   protected readonly loginForm = form(
     signal({ email: '', password: '' }),
     (path) => {
@@ -30,22 +33,22 @@ export class Login {
     },
   );
 
-  // Runs only when every field is valid. What it returns becomes an error of the whole form.
+  // Runs only when every field is valid.
   private async logIn() {
+    this.failure.set('');
     const { email, password } = this.loginForm().value();
     try {
       await this.session.logIn(email, password);
     } catch (error) {
-      this.loginForm.password().focusBoundControl();
       const wrongDetails = error instanceof HttpErrorResponse && error.status === 401;
-      return {
-        kind: 'login',
-        message: wrongDetails
+      this.failure.set(
+        wrongDetails
           ? 'Wrong email or password'
           : "DASHOP can't be reached right now. Try again in a moment.",
-      };
+      );
+      this.loginForm.password().focusBoundControl();
+      return;
     }
     await this.router.navigateByUrl('/');
-    return undefined;
   }
 }

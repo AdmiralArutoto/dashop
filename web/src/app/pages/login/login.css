@@ -27,17 +27,6 @@ h1 {
   font: var(--font-login-title);
 }
 
-/* An empty message takes no space, not even the gap above it. */
-.error:empty {
-  display: none;
-}
-
-.failure {
-  padding: 8px 11px;
-  border-radius: var(--radius-input);
-  background: var(--color-danger-soft);
-}
-
 .help {
   margin-top: -8px;
 }

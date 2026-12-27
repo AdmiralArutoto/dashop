@@ -43,8 +43,8 @@
       </p>
     </div>
 
-    @for (error of loginForm().errors(); track error) {
-      <p class="failure" role="alert">{{ error.message }}</p>
+    @if (failure()) {
+      <p class="failure" role="alert">{{ failure() }}</p>
     }
 
     <button type="submit" class="button" [disabled]="loginForm().submitting()">Log in</button>
