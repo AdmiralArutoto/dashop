@@ -1,4 +1,5 @@
 using Dashop.Api.Auth;
+using Dashop.Api.Messages;
 using Dashop.Api.Storage;
 using Dashop.Api.Users;
 
@@ -11,7 +12,10 @@ config.AddJsonFile("appsettings.Secrets.json", optional: true).AddEnvironmentVar
 var dataFolder = config.GetRequiredSection("Data:Folder").Value!;
 var users = await JsonFile<User>.OpenAsync(Path.Combine(dataFolder, "users.json"), () => FirstUsers.Create(config));
 
+var kafkaAddress = config.GetRequiredSection("Kafka:BootstrapServers").Value!;
+
 builder.Services.AddSingleton(users);
+builder.Services.AddSingleton(_ => new MessageProducer(kafkaAddress));
 builder.Services.AddLogin(config);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
