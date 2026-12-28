@@ -64,7 +64,6 @@ dashop/
 │   └── .dockerignore
 ├── docs/
 ├── docker-compose.yml
-├── .env.example
 ├── .gitignore
 ├── README.md
 ├── AGENTS.md
@@ -79,8 +78,7 @@ dashop/
 | `web/` | The Angular app |
 | `docs/` | The specs, diagrams and design files |
 | `docker-compose.yml` | Starts all five services |
-| `.env.example` | Lists the secrets that everyone sets in their own `.env` |
-| `.gitignore` | Keeps build output, local data and `.env` out of git |
+| `.gitignore` | Keeps build output, local data and `appsettings.Secrets.json` out of git |
 | `README.md` | How to run DASHOP, the flow sketch and the answer about the break test |
 | `AGENTS.md`, `CLAUDE.md` | The working rules for Claude Code |
 
@@ -147,13 +145,13 @@ All settings of the API come from environment variables in the compose file. In 
 | --- | --- | --- |
 | `Kafka__BootstrapServers` | `kafka:29092` | `localhost:9092` |
 | `Redis__ConnectionString` | `redis:6379,abortConnect=false` | `localhost:6379,abortConnect=false` |
-| `Jwt__Key` | `${JWT_KEY:?…}`, at least 32 characters | A demo key |
+| `Jwt__Key` | `demo-only-key-with-at-least-32-characters` | A demo key |
 | `Session__Minutes` | `60` | `60` |
 | `Data__Folder` | `/data` | `data` |
-| `Seed__AdminPassword` | `${ADMIN_PASSWORD:?…}` | A demo password |
-| `Seed__UserPassword` | `${USER_PASSWORD:?…}` | A demo password |
+| `Seed__AdminPassword` | `demo-admin` | A demo password |
+| `Seed__UserPassword` | `demo-user` | A demo password |
 
-The three secrets come from a `.env` file, which git ignores. `.env.example` lists them without values, and everyone copies it to `.env` and fills it in before the first start. The `:?` makes Compose stop and name the one that is missing. A plain `${ADMIN_PASSWORD}` would only print a warning, and the API would create the admin with an empty password, so that nobody could log in. The assignment wants a clean clone to start with no manual step, so this isn't final: see section 12, point 4.
+The key and the two passwords are demo values, and they are in the compose file on purpose: a fresh clone starts without any setup, as the assignment wants. Everyone can read them, so anyone could sign their own login for a copy that runs with this key. That is fine on one's own computer. A real system would get its own values from outside the repository.
 
 ### Images
 
@@ -402,7 +400,7 @@ One task at a time, in this order. Each task ends with its check passing, and th
 | 6 | Design tokens, Login page, page frame, guards and interceptor | Login and logout work, and a reload keeps the session |
 | 7 | Notifications page | A message sent from the page shows in the table |
 | 8 | Live connection and pop-ups | Sending in one browser shows a pop-up in a second one. The connection comes back after an API restart |
-| 9 | Two Dockerfiles, nginx, `api` and `web` in compose, and `.env.example` | In a new folder, `git clone`, a filled-in `.env` and `docker compose up --build` give a working system |
+| 9 | Two Dockerfiles, nginx, and `api` and `web` in compose | In a new folder, `git clone` and `docker compose up --build` give a working system |
 | 10 | Break test and README | The README has the run instructions, a sketch of the flow, and what the break test showed |
 | 11 | Stations: API and page | A release moves stations, and one returns by itself |
 | 12 | Users: API and page, and the User role on screen | A User can't open Users or Notifications, and calling the API directly returns 403 |
@@ -447,5 +445,5 @@ Each one has a default that applies unless it is changed.
 1. **Controllers or minimal APIs.** Default: controllers. The role that each endpoint needs is written above its method, and many existing .NET projects use them. If the team uses minimal APIs, switching early is easy.
 2. **Automated tests.** The assignment doesn't ask for them. Decided: none. Each task was checked by hand instead.
 3. **Length limits.** The product spec sets none. Default: 100 characters for a title and 1,000 for the content.
-4. **Secrets in the repository.** None, not even demo values. They come from `.env` (decided on 27 December 2026). **Still open, and needed before the assignment is handed in:** how a clean clone starts with no manual step, and what the README says about the two logins.
+4. **Secrets in the repository.** Decided on 28 December 2026: demo values are in `docker-compose.yml`, and the README names the two logins. Nothing real goes into git.
 5. **Swagger inside Docker.** Default: on, so that a reviewer can try the API. A real system would turn it off.

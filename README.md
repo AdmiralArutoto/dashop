@@ -20,13 +20,7 @@ You need Git and Docker with Docker Compose, and nothing else. On Windows, use P
    cd dashop
    ```
 
-2. Create your settings file, and fill in its three values. This is the only manual step. The file explains each value, and git ignores it.
-
-   ```bash
-   cp .env.example .env
-   ```
-
-3. Start everything:
+2. Start everything:
 
    ```bash
    docker compose up --build
@@ -46,8 +40,8 @@ Two accounts exist from the first start:
 
 | Email | Password | Role |
 | --- | --- | --- |
-| `admin@dashop.local` | Your `ADMIN_PASSWORD` from `.env` | Admin: can do everything, including sending notifications and managing users |
-| `user@dashop.local` | Your `USER_PASSWORD` from `.env` | User: releases stations and gets the pop-ups |
+| `admin@dashop.local` | `demo-admin` | Admin: can do everything, including sending notifications and managing users |
+| `user@dashop.local` | `demo-user` | User: releases stations and gets the pop-ups |
 
 **Try it:** log in as the admin in one window and as the user in another. The second one has to be a private window or a different browser, because all normal windows of a browser share one login.
 
@@ -69,12 +63,11 @@ To delete them too, so that the next start begins from zero:
 docker compose down -v
 ```
 
-The two passwords are used only when the accounts are created. If you change them in `.env` later, run the second command before the next start.
+The two passwords in `docker-compose.yml` are used only when the accounts are created. If you change them there, run the second command before the next start.
 
 ### If it doesn't start
 
-- **"required variable JWT_KEY is missing a value":** `.env` is missing, or one of its values is empty.
-- **The API stops at once:** run `docker compose logs api`. The first error names the setting that is wrong, such as a `JWT_KEY` with fewer than 32 characters.
+- **The API stops at once:** run `docker compose logs api`. The first error names the setting that is wrong, such as a `Jwt:Key` with fewer than 32 characters.
 - **"address already in use":** another program uses port 4200, 5000, 6379, 8080 or 9092. On a Mac, port 5000 often belongs to AirPlay Receiver. Search for it in System Settings, and turn it off.
 
 ## How a message travels
@@ -146,8 +139,7 @@ This isn't fixed, and DASHOP is meant to run with one copy. These changes would 
 
 Kafka and Redis run in Docker. The API and the web app run directly, so that a change shows at once. You need the .NET 10 SDK and Node 24, version 24.15 or newer.
 
-1. Create `.env` as above, because Compose reads it even when you start only some of the services.
-2. Create `api/appsettings.Secrets.json`, which git ignores:
+1. Create `api/appsettings.Secrets.json`, which git ignores. Without Docker, the API takes its key and the two passwords from there:
 
    ```json
    {
@@ -156,20 +148,20 @@ Kafka and Redis run in Docker. The API and the web app run directly, so that a c
    }
    ```
 
-3. Start Kafka and Redis. The API and the web app use the same ports here as in Docker, so stop their containers:
+2. Start Kafka and Redis. The API and the web app use the same ports here as in Docker, so stop their containers:
 
    ```bash
    docker compose up -d kafka kafka-ui redis
    docker compose stop api web
    ```
 
-4. Start the API:
+3. Start the API:
 
    ```bash
    dotnet watch --project api
    ```
 
-5. Start the web app in another terminal:
+4. Start the web app in another terminal:
 
    ```bash
    cd web
@@ -179,7 +171,7 @@ Kafka and Redis run in Docker. The API and the web app run directly, so that a c
 
 ## Known limits
 
-- **Creating `.env` is a manual step.** That keeps every password and key out of git.
+- **The passwords and the key are public.** They are demo values in `docker-compose.yml`, so that the system starts without any setup. Anyone who knows the key can log in as any account, so it must not run on a server like this.
 - **It is a local demo.** There is no HTTPS.
 - **Some pages are empty on purpose.** Home, Checks, nine settings pages and the "Advanced" tab are in the design, but only as a menu item or a tab. They open and say that they are empty for now.
 - **A message can appear twice.** The API tells Kafka every 5 seconds how far it has read. If it crashes in between, it saves the messages of those seconds again.

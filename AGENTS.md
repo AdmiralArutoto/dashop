@@ -22,7 +22,7 @@ If two of them disagree, the higher row wins. Say so, and don't pick silently. I
 - Write the simplest code that meets the spec. No extra layers, interfaces, options or packages for later. Ask before adding any package.
 - Finish by running the task's "Done when" check yourself, and show the result. If you couldn't run it, say so.
 - Then stop. Commit only after the developer says yes, one commit per task, with a short message such as `Add notification producer`.
-- Never commit `.env`. Never run `docker compose down -v` without asking, because it deletes the data.
+- The passwords and the key in `docker-compose.yml` are demo values and public on purpose. Never commit a real one, and never commit `appsettings.Secrets.json`. Never run `docker compose down -v` without asking, because it deletes the data.
 
 ## Commands
 
