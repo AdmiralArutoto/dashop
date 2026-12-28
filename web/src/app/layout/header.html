@@ -11,9 +11,8 @@
 
   <button type="button" class="tool" disabled><app-icon name="globe" [size]="20" />English</button>
   <span class="divider"></span>
-  <!-- Works from task 13 on, when there is a message board to hide. -->
-  <button type="button" class="tool" disabled>
-    <app-icon name="message" [size]="20" />Hide board
+  <button type="button" class="tool" (click)="toggleBoard()">
+    <app-icon name="message" [size]="20" />{{ board.visible() ? 'Hide board' : 'Show board' }}
   </button>
 </header>
 

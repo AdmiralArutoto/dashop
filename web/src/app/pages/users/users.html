@@ -1,0 +1,138 @@
+<section class="card" aria-label="Users">
+  <div class="search">
+    <label for="search">Search</label>
+    <input
+      #text
+      id="search"
+      placeholder="Search"
+      autocomplete="off"
+      (input)="search.set(text.value)"
+    />
+    <button type="button" class="button gradient" (click)="editing.set('new')">
+      <app-icon name="user-plus" [size]="14" />Add user
+    </button>
+  </div>
+
+  @if (loadFailed()) {
+    <p class="failure" role="alert">The users can't be loaded. Try again in a moment.</p>
+  }
+
+  @if (users()) {
+    <div class="rows" tabindex="0" role="region" aria-label="Table of users">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending">
+              Username<app-icon name="chevron-up" [size]="16" />
+            </th>
+            <th scope="col">First name</th>
+            <th scope="col">Last name</th>
+            <th scope="col">Roles</th>
+            <th scope="col">Segments</th>
+            <td></td>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of visible(); track user.id) {
+            <tr>
+              <td>
+                <bdi>{{ user.userName }}</bdi>
+              </td>
+              <td>
+                <bdi>{{ user.firstName }}</bdi>
+              </td>
+              <td>
+                <bdi>{{ user.lastName }}</bdi>
+              </td>
+              <td>
+                <!-- The browser itself opens the role next to its button, and closes it on Escape or on a click outside. -->
+                <button
+                  type="button"
+                  class="pill"
+                  [attr.popovertarget]="'role-' + user.id"
+                  [attr.aria-label]="'View the role of ' + user.userName"
+                >
+                  View
+                </button>
+                <div popover class="role" [id]="'role-' + user.id">{{ user.role }}</div>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="pill"
+                  disabled
+                  [attr.aria-label]="'View the segments of ' + user.userName"
+                >
+                  View
+                </button>
+              </td>
+              <td>
+                <div class="actions">
+                  <button
+                    type="button"
+                    [disabled]="user.id === session.user()?.id"
+                    [attr.aria-label]="'Remove ' + user.userName"
+                    (click)="askToRemove(user)"
+                  >
+                    <app-icon name="trash" [size]="20" />
+                  </button>
+                  <button
+                    type="button"
+                    [attr.aria-label]="'Edit ' + user.userName"
+                    (click)="editing.set(user)"
+                  >
+                    <app-icon name="edit" [size]="20" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6">No users were found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else if (!loadFailed()) {
+    <p class="hint">Loading…</p>
+  }
+</section>
+
+@if (editing(); as user) {
+  <app-user-form [user]="user === 'new' ? null : user" (closed)="editing.set(null); load()" />
+}
+
+@if (removing(); as user) {
+  <app-modal #question label="Remove user" [busy]="waiting()" (closed)="removing.set(null); load()">
+    <div class="card question">
+      <app-icon name="warning" [size]="80" />
+      <h2>Remove user</h2>
+      <p>
+        Are you sure you want to remove <strong dir="auto">{{ user.userName }}</strong>?
+      </p>
+      @if (removeFailure()) {
+        <p class="failure" role="alert">{{ removeFailure() }}</p>
+      }
+      <div class="buttons">
+        <button
+          type="button"
+          class="button outline"
+          autofocus
+          [disabled]="waiting()"
+          (click)="question.close()"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="button danger"
+          [attr.aria-disabled]="waiting()"
+          (click)="remove(user)"
+        >
+          Remove
+        </button>
+      </div>
+    </div>
+  </app-modal>
+}

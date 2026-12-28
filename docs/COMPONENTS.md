@@ -134,7 +134,7 @@ The board shows system messages only, as in the design. They have their own Kafk
 
 | # | Component | What it does | Priority |
 | --- | --- | --- | --- |
-| 4.5 | Search field | Filters rows as you type, across all columns | Must |
+| 4.5 | Search field | Filters rows as you type, across all columns except the countdown | Must |
 | 4.6 | “Customize Columns” button | Would choose which columns are visible. Disabled | Out |
 | 4.7 | Checkbox in the header | Selects or clears all visible rows | Must |
 | 4.8 | Checkbox in a row | Selects that station for release | Must |
@@ -163,6 +163,7 @@ The board shows system messages only, as in the design. They have their own Kafk
 | 4.21 | “10 Hours” button | Releases the selected stations for 10 hours. Disabled when nothing is selected | Must |
 | 4.22 | “1 hour” button | The same, for 1 hour | Must |
 | 4.23 | Both buttons on the Released tab | Restart the countdown with the chosen time | Must |
+| 4.23a | Number of stations (added) | The text says how many stations are ticked, such as “Release 2 stations for”. The search can hide ticked rows, and they are released too | Must |
 | 4.24 | Automatic return (added) | When the countdown ends, the station moves back to Blocked | Must |
 | 4.25 | Sample data (added) | About 30 made-up stations, created on first start. A few start out released, one with 2 minutes left, so the second tab isn’t empty and you can show a station returning to Blocked | Must |
 | 4.26 | Adding or editing a station by hand | Not in the design. In a real system, stations are found on the network, so nobody types them in | Out |
@@ -203,7 +204,7 @@ These are the people who log in to DASHOP, not the owners of the stations. Nothi
 | 5.19 | “View” button under Segments | Would list the user’s network segments. Disabled | Out |
 | 5.20 | Bin icon | Opens the Remove user pop-up | Must |
 | 5.21 | Pencil icon | Opens the Edit user pop-up | Must |
-| 5.22 | Protection for your own account (added) | You can’t remove the account you are logged in with, or take away its Admin role. That way, there is always at least one admin | Must |
+| 5.22 | Protection for your own account (added) | You can’t remove the account you are logged in with, or take away its Admin role. The API also refuses a change that would leave no Admin | Must |
 
 ### Edit user pop-up
 
@@ -229,7 +230,7 @@ These are the people who log in to DASHOP, not the owners of the stations. Nothi
 
 | # | Component | What it does | Priority |
 | --- | --- | --- | --- |
-| 5.32 | Red warning icon, title and question | Asks “Are you sure you want to remove?” | Must |
+| 5.32 | Red warning icon, title and question | Asks “Are you sure you want to remove israel?”. The user name is added, so that nobody removes the wrong row | Must |
 | 5.33 | “Cancel” button | Closes without removing | Must |
 | 5.34 | “Remove” button | Removes the user and updates the table | Must |
 
@@ -262,7 +263,7 @@ None of this is in the design.
 | 6.6 | Phone and tablet layout | The design is for a 1920 × 1080 desktop only | Out |
 | 6.7 | Forgot password | No link in the design | Out |
 | 6.8 | Live connection | One SignalR connection per open page carries both pop-ups and board messages. If it drops, it keeps trying to reconnect, and then the board reloads its list so nothing is missed | Must |
-| 6.9 | Access changes apply at the next action | The API checks the account on every call, so removing a user or changing their role takes effect at that user’s next action, not only when their session ends | Must |
+| 6.9 | Access changes apply at once | An open page notices the change through the message board. The API also checks the account on every call, so the change takes effect at that user’s next action at the latest, not only when their session ends | Must |
 
 ## Build order
 
@@ -278,7 +279,7 @@ Step 2 completes the assignment, including its bonus, and step 4 completes versi
 
 Each point has a default that will be used unless you change it.
 
-1. **First page after login.** Default: Stations, and Notifications until Stations exists. Home can’t be it, because it is out.
+1. **First page after login.** Default: Stations. Home can’t be it, because it is out.
 2. **“Faculty” column.** The values look like block reasons. Default: keep the title from the design.
 3. **Spelling.** “Cahce”, “KeyCloack” and “Temporary released Endpoints” look like mistakes. Default: use “Cache”, “Keycloak” and “Temporarily released endpoints”.
 4. **Warning pop-ups.** The assignment says when Info and Critical close, but not Warning. Default: after 10 seconds.

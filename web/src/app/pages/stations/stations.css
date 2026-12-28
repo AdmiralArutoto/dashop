@@ -1,0 +1,120 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* The browser's own arrow looks different everywhere, so the design's arrow replaces it. */
+select.button {
+  width: 205px;
+  appearance: none;
+  background: url('/icons/chevron-down.svg') no-repeat right 23px center / 14px;
+}
+
+.tabs {
+  margin-top: 35px;
+}
+
+.columns {
+  display: flex;
+  flex: 1;
+  min-height: 420px;
+  margin-top: 25px;
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 500px;
+}
+
+.card > .failure {
+  margin: 0 20px 24px;
+}
+
+/* The bar at the bottom stays there, also when there is no table above it. */
+.release {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--release-bar-height);
+  margin-top: auto;
+  padding: 0 20px;
+  border-top: var(--border-divider);
+}
+
+.release span {
+  margin-right: -4px;
+}
+
+.release .failure {
+  margin-left: auto;
+}
+
+/* Wide enough for all columns. On a smaller screen, the table scrolls sideways. */
+table {
+  min-width: 1150px;
+}
+
+/* The checkbox and the arrow */
+td:nth-child(-n + 2) {
+  width: 40px;
+  padding-right: 0;
+}
+
+td:nth-child(2) {
+  width: 44px;
+}
+
+th:nth-child(3) {
+  width: 140px;
+}
+
+th:nth-child(4) {
+  width: 131px;
+}
+
+th:nth-child(5) {
+  width: 171px;
+}
+
+th:nth-child(6) {
+  width: 167px;
+}
+
+th:nth-child(7) {
+  width: 161px;
+}
+
+/* The last column with a title gets the space that is left. */
+th:nth-child(8):not(:nth-last-child(2)) {
+  width: 112px;
+}
+
+td:last-child {
+  width: 60px;
+}
+
+td app-icon {
+  display: block;
+}
+
+.later {
+  opacity: 0.5;
+}
+
+input[type='checkbox'] {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0 0 0 1px;
+  accent-color: var(--color-primary);
+}
+
+.pill {
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
+  /* Every digit has the same width, so the text doesn't shake. */
+  font-variant-numeric: tabular-nums;
+}

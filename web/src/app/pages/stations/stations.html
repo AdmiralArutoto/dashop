@@ -1,0 +1,173 @@
+<app-title-bar heading="Stations">
+  <!-- "+" turns the text of the option into a number. -->
+  <select
+    #seconds
+    class="button outline"
+    aria-label="Automatic refresh"
+    (change)="refreshSeconds.set(+seconds.value)"
+  >
+    <option value="10">Refresh: Every 10 s</option>
+    <option value="30">Refresh: Every 30 s</option>
+    <option value="60">Refresh: Every 60 s</option>
+    <option value="0">Refresh: Off</option>
+  </select>
+  <button type="button" class="button gradient" (click)="load()">
+    <app-icon name="refresh" [size]="14" />Refresh
+  </button>
+</app-title-bar>
+
+<div class="tabs" role="group" aria-label="List of stations">
+  <button
+    type="button"
+    class="tab"
+    [attr.aria-pressed]="list() === 'blocked'"
+    (click)="open('blocked')"
+  >
+    Blocked endpoints
+  </button>
+  <button
+    type="button"
+    class="tab"
+    [attr.aria-pressed]="list() === 'released'"
+    (click)="open('released')"
+  >
+    Temporarily released endpoints
+  </button>
+</div>
+
+<div class="columns">
+  <section class="card" aria-label="Stations">
+    <div class="search">
+      <label for="search">Search</label>
+      <input
+        #text
+        id="search"
+        placeholder="Search"
+        autocomplete="off"
+        (input)="search.set(text.value)"
+      />
+      <button type="button" class="button outline" disabled>
+        <app-icon name="logs" [size]="14" />Customize Columns
+      </button>
+    </div>
+
+    @if (loadFailed()) {
+      <p class="failure" role="alert">The stations can't be loaded right now.</p>
+    }
+
+    @if (stations()) {
+      <div class="rows" tabindex="0" role="region" aria-label="Table of stations">
+        <table>
+          <thead>
+            <tr>
+              <td>
+                <input
+                  type="checkbox"
+                  aria-label="Select all visible stations"
+                  [disabled]="!visible().length"
+                  [checked]="allTicked()"
+                  [indeterminate]="someTicked() && !allTicked()"
+                  (change)="toggleVisible()"
+                />
+              </td>
+              <td></td>
+              <th scope="col" aria-sort="ascending">
+                Mac<app-icon name="chevron-up" [size]="16" />
+              </th>
+              <th scope="col">IP</th>
+              <th scope="col">Switch details</th>
+              <th scope="col">Operating system</th>
+              <th scope="col">Faculty</th>
+              <th scope="col">Block type</th>
+              @if (list() === 'released') {
+                <th scope="col">Release time</th>
+              }
+              <td></td>
+            </tr>
+          </thead>
+          <tbody>
+            @for (station of visible(); track station.id) {
+              <tr>
+                <td>
+                  <input
+                    type="checkbox"
+                    [attr.aria-label]="'Select ' + station.mac"
+                    [checked]="ticked().has(station.id)"
+                    (change)="toggle(station.id)"
+                  />
+                </td>
+                <!-- This arrow and the dots at the end are in the design, but not built yet. -->
+                <td><app-icon class="later" name="chevron-down" [size]="24" /></td>
+                <td>{{ station.mac }}</td>
+                <td>{{ station.ip }}</td>
+                <td>
+                  @if (station.switchDetails) {
+                    {{ station.switchDetails }}
+                  } @else {
+                    <span lang="he">{{ noDetails }}</span>
+                  }
+                </td>
+                <td>{{ station.operatingSystem }}</td>
+                <td>{{ station.faculty }}</td>
+                <td>{{ station.blockType }}</td>
+                @if (station.endsAt) {
+                  <!-- The time that is left, shown as if it were a time of day. UTC, so that no time zone is added. -->
+                  <td>
+                    <span class="pill">
+                      {{ timeLeft(station.endsAt) | date: 'HH:mm:ss' : 'UTC' }}
+                    </span>
+                  </td>
+                }
+                <td><app-icon class="later" name="more" [size]="20" /></td>
+              </tr>
+            } @empty {
+              <tr>
+                <td [attr.colspan]="list() === 'released' ? 10 : 9">No stations were found</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else if (!loadFailed()) {
+      <p class="hint">Loading…</p>
+    }
+
+    <div class="release" role="group" aria-labelledby="release-label">
+      <span id="release-label">
+        @switch (ticked().size) {
+          @case (0) {
+            Release stations for
+          }
+          @case (1) {
+            Release 1 station for
+          }
+          @default {
+            Release {{ ticked().size }} stations for
+          }
+        }
+      </span>
+      <!-- Not "disabled", which would lose the keyboard focus after a release. release() checks again. -->
+      <button
+        type="button"
+        class="button outline"
+        [attr.aria-disabled]="!ticked().size || releasing()"
+        (click)="release(10)"
+      >
+        <app-icon name="clock" [size]="14" />10 Hours
+      </button>
+      <button
+        type="button"
+        class="button outline"
+        [attr.aria-disabled]="!ticked().size || releasing()"
+        (click)="release(1)"
+      >
+        <app-icon name="clock" [size]="14" />1 hour
+      </button>
+      @if (releaseFailed()) {
+        <p class="failure" role="alert">Releasing failed. Try again in a moment.</p>
+      }
+    </div>
+  </section>
+
+  <app-message-board />
+</div>

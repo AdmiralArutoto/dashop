@@ -49,8 +49,8 @@ Users are the people who log in to DASHOP. They are not the owners of the statio
 - The API checks the role on every call. Hiding a button is not the protection.
 - A User doesn’t see the gear icon that opens Admin settings.
 - The first start creates one Admin account and one sample User account, so a clean copy can be used at once. The README lists both logins.
-- Nobody can remove their own account or take away their own Admin role. That way, there is always at least one Admin.
-- A role change applies from the user’s next action.
+- Nobody can remove their own account or take away their own Admin role. The API also refuses a change that would leave no Admin, because two admins could remove each other at the same moment.
+- A role change applies at once on an open page, and at the latest at the user’s next action.
 
 ## System overview
 
@@ -95,7 +95,7 @@ A session is valid when it is less than 1 hour old and its account still exists.
 - After login, the first page is Stations.
 - A session lasts 1 hour, counted from login, and nothing extends it. When it ends, the live connection closes and the screen returns to Login. The length is a setting, so changing it needs no code.
 - The session is a signed token (JWT) that names the user and the role. The browser holds it in a cookie that page scripts can’t read.
-- The API checks on every call that the account still exists, and it uses the account’s current role. A removed user is therefore out at their next action.
+- The API checks on every call that the account still exists, and it uses the account’s current role. A removed user is therefore out at their next action at the latest.
 - Passwords are stored only as hashes.
 - “Log out” opens from the profile picture and ends the session.
 - There is no “forgot password”. An admin sets each new user’s first password.
@@ -158,7 +158,7 @@ The board message travels as a system message, through Kafka and Redis. If the r
 
 - **Two lists.** “Blocked endpoints” shows the blocked stations. “Temporarily released endpoints” shows the stations that are released for now.
 - **Columns.** Mac, IP, switch details, operating system, faculty and block type. The released list adds the release time, as a green countdown.
-- **Search.** Typing filters the rows, across all columns.
+- **Search.** Typing filters the rows, across all columns except the countdown.
 - **Selecting.** Each row has a checkbox, and the header has one for all visible rows.
 - **Releasing.** “1 hour” or “10 Hours” releases the selected stations for that time. Both buttons are disabled when nothing is selected. Both roles can release.
 - **Releasing again.** On the released list, the same buttons restart the countdown with the chosen time.
@@ -173,17 +173,17 @@ An admin manages the accounts on the Users page, under Admin settings.
 
 ![A saved change reaches the table, the board and the changed user](diagrams/8-user-change.png)
 
-A change is allowed unless an admin tries to remove their own account or their own Admin role.
+A change is refused if a field is wrong or already taken, if an admin tries to remove their own account or their own Admin role, or if no Admin would be left.
 
 - **Table.** User name, first name, last name and role, with a search field that filters as you type.
 - **Add.** User name, first name, last name, email, role and a first password. The role starts as User.
 - **Edit.** The same fields, without the password.
-- **Remove.** The page first asks “Are you sure you want to remove?”.
+- **Remove.** The page first asks “Are you sure you want to remove israel?”, with the user name.
 - **Unique details.** No two users share a user name or an email. The email is what a user logs in with.
 - **Validation.** Each field says what is wrong under it, and “Save” stays disabled until the form is valid.
 - **Own account.** An admin can’t remove their own account or take away their own Admin role.
 - **Board message.** Each change puts a success message on the message board.
-- **Effect.** A removed user is out at their next action. A new role also applies from the user’s next action, with no new login.
+- **Effect.** A removed user is out, and a new role applies, with no new login. An open page notices the change through the message board, and at the latest at the user’s next action.
 
 ## Stored data
 
@@ -212,7 +212,7 @@ When one part fails, the rest keeps working where it can, and the user is told w
 | A message in Kafka can’t be read, such as plain text typed by hand | It is skipped and logged, and later messages are still handled |
 | Redis is down | The table and the board show an error. New messages wait in Kafka and are saved when Redis is back |
 | A screen loses its live connection | It keeps trying to reconnect. Once back, the board reloads its list. Pop-ups sent in between are not shown later, but those notifications are in the table |
-| A session ended, or its user was removed | When a session ends, its live connection closes and the screen returns to Login. A removed user gets there at their next action |
+| A session ended, or its user was removed | When a session ends, its live connection closes and the screen returns to Login. A removed user gets there when the board message about it arrives, and at the latest at their next action |
 
 ![Messages sent while the API is down wait in Kafka](diagrams/9-stop-and-restart.png)
 
@@ -238,7 +238,7 @@ These choices were made while planning. Each one has its reason next to it.
 | Stations are sample data, with no form to add them | Real stations are found on the network |
 | Login is email and password, with the session in a cookie that scripts can’t read | [Microsoft recommends cookies for browser apps](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity-api-authorization?view=aspnetcore-10.0), and [the live connection picks the cookie up by itself](https://learn.microsoft.com/en-us/aspnet/core/signalr/authn-and-authz?view=aspnetcore-10.0) |
 | A session lasts 1 hour, counted from login | 8 hours would leave a forgotten screen open for a whole workday. A fixed hour needs no renewal mechanism |
-| The API checks the account on every call | Removing a user or changing a role then takes effect at the user’s next action, not when the session ends |
+| The API checks the account on every call | Removing a user or changing a role then takes effect at the user’s next action at the latest, not when the session ends |
 | No one-time codes, email, company login or forgot password | None is in the design or the assignment, and each needs another server or secret |
 | Pop-ups close after 5 seconds for Info and 10 for Warning. Critical stays open | The assignment sets Info and Critical, and Warning sits between them |
 | Parts that are out stay visible but disabled | The screens then match the design |
@@ -260,7 +260,7 @@ Step 2 completes the assignment, including its bonus, and step 4 completes versi
 
 Each point has a default that applies unless it is changed.
 
-1. **First page after login.** Default: Stations, and Notifications until Stations exists.
+1. **First page after login.** Default: Stations.
 2. **“Faculty” column.** Its values look like block reasons. Default: keep the title from the design.
 3. **Spelling in the design.** Default: “Cache”, “Keycloak” and “Temporarily released endpoints”.
 4. **Warning pop-ups.** The assignment gives no time for them. Default: 10 seconds.

@@ -2,7 +2,10 @@
 
 A web system for managing blocked network stations. An admin writes a notification, it travels through Kafka and Redis, and it pops up live on every open screen.
 
-This version has the login with two roles, the Notifications page (the assignment's "System messages" screen) and the live pop-ups. The Stations page is still empty, and the Users page and the message board aren't built yet.
+- **Notifications** is the assignment's "System messages" screen: a form, the "Show messages" button and a table.
+- **Stations** lists the blocked stations and releases them for 1 or 10 hours. After that, they are blocked again by themselves.
+- **Users** manages the accounts, with two roles.
+- **The message board** shows live what the system did, such as "2 Stations released".
 
 It is built with Angular 22, ASP.NET Core on .NET 10, Kafka, Redis, SignalR and nginx, and all of it runs in Docker.
 
@@ -37,16 +40,20 @@ The first start downloads the images and takes a few minutes. Then open:
 | --- | --- |
 | http://localhost:4200 | DASHOP |
 | http://localhost:5000/swagger | The API, for trying it by hand. Log in there first, with `POST /api/auth/login` |
-| http://localhost:8080 | Kafka UI, which shows the topic and its messages |
+| http://localhost:8080 | Kafka UI, which shows the topics and their messages |
 
 Two accounts exist from the first start:
 
 | Email | Password | Role |
 | --- | --- | --- |
-| `admin@dashop.local` | Your `ADMIN_PASSWORD` from `.env` | Admin: sends notifications and sees the last 20 in a table |
-| `user@dashop.local` | Your `USER_PASSWORD` from `.env` | User: gets the pop-ups |
+| `admin@dashop.local` | Your `ADMIN_PASSWORD` from `.env` | Admin: can do everything, including sending notifications and managing users |
+| `user@dashop.local` | Your `USER_PASSWORD` from `.env` | User: releases stations and gets the pop-ups |
 
-**Try it:** log in as the admin in one browser and as the user in another. Send a notification, and it pops up in both.
+**Try it:** log in as the admin in one browser and as the user in another.
+
+- Open the gear icon and then Notifications as the admin, and send a notification. It pops up in both browsers.
+- Release a station as the user. The message board shows it in both browsers.
+- Change the role of the user to Admin. The gear icon appears in the other browser.
 
 ### Stop it
 
@@ -99,7 +106,7 @@ Start the system, and send at least one notification from the page. Without that
    {"id":"00000000-0000-0000-0000-000000000003","title":"Three","body":"Sent while the API was down","severity":"Info","createdAt":"2026-12-27T10:00:03Z","sentBy":"CLI"}
    ```
 
-3. See them wait. `LAG` is the number of messages that the API hasn't read yet:
+3. See them wait in the row of `admin-notifications`. `LAG` is the number of messages that the API hasn't read yet:
 
    ```bash
    docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group dashop-api
@@ -152,7 +159,7 @@ Kafka and Redis run in Docker. The API and the web app run directly, so that a c
 - **It is a local demo.** There is no HTTPS.
 - **A message can appear twice.** The API tells Kafka every 5 seconds how far it has read. If it crashes in between, it saves the messages of those seconds again.
 - **A pop-up is live only.** A screen that isn't connected when the API pushes a notification doesn't show it later. The notification is still in the table.
-- **Two copies of the API don't work yet.** Both want port 5000. One copy reads all the messages and saves them, so the table stays complete, but only the screens connected to that copy get the pop-up. A live connection starts with two requests, and it fails if they reach different copies. And each copy reads the accounts only when it starts, so it doesn't see what the other one changes.
+- **Two copies of the API don't work yet.** Both want port 5000. One copy reads all the messages and saves them, so the table stays complete, but only the screens connected to that copy get the pop-up. A live connection starts with two requests, and it fails if they reach different copies. And each copy reads the accounts and stations only when it starts, so it doesn't see what the other one changes.
 
 ## More
 

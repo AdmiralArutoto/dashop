@@ -47,7 +47,7 @@ public class NotificationsController(
     {
         try
         {
-            return await store.GetLatestAsync();
+            return await store.GetNotificationsAsync();
         }
         catch (Exception error) when (error is StackExchange.Redis.RedisException or StackExchange.Redis.RedisTimeoutException)
         {

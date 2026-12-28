@@ -16,6 +16,11 @@
   --color-surface: #ffffff;
   --color-page: #f8f8f8;
   --gradient-primary: linear-gradient(69.45deg, #2a62e1 27.27%, #1c2bb3 100%);
+  /* Darker than in Figma, where this text is too hard to read (WCAG AA asks for a contrast of 4.5 to 1) */
+  --color-success-text: #1b7d55;  /* on --color-success-soft */
+  --color-danger-strong: #db382b; /* behind white text */
+  /* The dark layer behind a pop-up, measured in the screenshots */
+  --color-overlay: rgba(18, 19, 20, 0.24);
 
   /* Border, radius, shadow */
   --border-input: 1px solid rgba(18, 19, 20, 0.24);
@@ -32,6 +37,8 @@
   /* Type: weight size/line-height family */
   --font-page-title: 500 32px/38px 'Rubik', sans-serif;
   --font-login-title: 600 24px/28px 'Rubik', sans-serif;
+  --font-dialog-title: 500 28px/33px 'Rubik', sans-serif;
+  --font-question-title: 500 21px/25px 'Rubik', sans-serif;
   --font-card-title: 500 18px/21px 'Rubik', sans-serif;
   --font-body: 400 14px/21px 'Rubik', sans-serif;
   --font-small: 400 12px/18px 'Rubik', sans-serif;

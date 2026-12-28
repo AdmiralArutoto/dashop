@@ -1,20 +1,10 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormField, FormRoot, form, validate } from '@angular/forms/signals';
+import { checkText } from '../../core/check-text';
 import { Notification, NotificationsApi, Severity } from '../../core/notifications-api';
 
 const EMPTY = { title: '', body: '', severity: 'Info' as Severity };
-
-// The same rules as in the API. Angular's own maxLength() would also limit the field itself,
-// and the browser then cuts off pasted text without saying so.
-function checkText(text: string, limit: number, blankMessage: string) {
-  if (!text.trim()) {
-    return { kind: 'blank', message: blankMessage };
-  }
-  return text.length > limit
-    ? { kind: 'tooLong', message: `Use up to ${limit} characters. This text has ${text.length}` }
-    : null;
-}
 
 @Component({
   selector: 'app-notifications',

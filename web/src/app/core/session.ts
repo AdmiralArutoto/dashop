@@ -21,10 +21,16 @@ export class Session {
   readonly isAdmin = computed(() => this.user()?.role === 'Admin');
 
   // Asks the API who is logged in. Runs when the app starts, which is how a reload keeps the session,
-  // and when the live connection is lost.
+  // when the live connection is lost, and when an account was changed.
   async load() {
+    const wasLoggedIn = this.user() !== null;
     try {
-      this.currentUser.set(await firstValueFrom(this.http.get<User>('/api/auth/me')));
+      const user = await firstValueFrom(this.http.get<User>('/api/auth/me'));
+      // Someone who logged out during this call must not be logged in again.
+      const loggedOut = wasLoggedIn && !this.user();
+      if (!loggedOut) {
+        this.currentUser.set(user);
+      }
     } catch {
       // If the session ended, the interceptor opens the Login page. If the API is away, nothing changes.
     }

@@ -6,6 +6,7 @@ namespace Dashop.Api.Messages;
 public interface IMessagesClient
 {
     Task Notification(Notification notification);
+    Task SystemMessage(SystemMessage message);
 }
 
 // The address that screens connect to. It is empty, because screens only listen and never call it.

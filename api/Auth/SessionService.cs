@@ -30,15 +30,17 @@ public class SessionService(JsonFile<User> users, SessionSettings settings)
     public string CreateToken(User user) =>
         new JsonWebTokenHandler().CreateToken(new SecurityTokenDescriptor
         {
-            Subject = new ClaimsIdentity(
-            [
-                new Claim("sub", user.Id.ToString()),
-                new Claim("name", $"{user.FirstName} {user.LastName}"),
-                new Claim("role", user.Role.ToString())
-            ]),
+            Subject = new ClaimsIdentity([new Claim("sub", user.Id.ToString()), .. NameAndRole(user)]),
             Expires = DateTime.UtcNow + settings.Length,
             SigningCredentials = new SigningCredentials(settings.Key, SecurityAlgorithms.HmacSha256)
         });
+
+    // The parts of a token that an admin can change while the session goes on.
+    public static Claim[] NameAndRole(User user) =>
+    [
+        new("name", $"{user.FirstName} {user.LastName}"),
+        new("role", user.Role.ToString())
+    ];
 
     // Finds the account that a token belongs to, or null if it was removed.
     public User? FindUser(ClaimsPrincipal principal)

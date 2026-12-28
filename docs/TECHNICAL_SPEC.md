@@ -226,6 +226,8 @@ Every endpoint needs a login unless the table says "Anyone". This is the default
 | `password` | Required for a new user, at least 8 characters |
 | `userName`, `email` | Unique, ignoring upper and lower case |
 
+Spaces around names and emails are cut off before they are checked and saved. Otherwise "israel" and "israel " would be two users.
+
 ### Errors
 
 Every error uses ASP.NET Core's standard format, `ProblemDetails`.
@@ -236,7 +238,7 @@ Every error uses ASP.NET Core's standard format, `ProblemDetails`.
 | 401 | Not logged in, the session ended, or the login details are wrong |
 | 403 | Logged in, but not an Admin |
 | 404 | No such user |
-| 409 | An admin tries to remove their own account or their own Admin role |
+| 409 | An admin tries to remove their own account or their own Admin role, or no Admin would be left. The last check runs while saving, because two admins could remove each other at the same moment |
 | 503 | Kafka can't take the notification, or Redis can't be read |
 | 500 | Anything else. The details go to the log, not to the browser |
 
@@ -253,7 +255,7 @@ Every error uses ASP.NET Core's standard format, `ProblemDetails`.
 - **Cookie:** the token is stored in `dashop_session`, with `HttpOnly`, `SameSite=Strict` and `Secure` when the request is HTTPS. Set `MaxAge`, not `Expires`, because the clocks of the browser and the container can differ.
 - **Length:** `Session__Minutes`, 60 by default. Nothing extends it. `ClockSkew` is zero, because the default accepts a token for 5 minutes after it ended.
 - **Reading the token:** `JwtBearer` looks for a header by default. `OnMessageReceived` takes the token from the cookie.
-- **Check on every call:** `OnTokenValidated` finds the account by ID. If it is gone, the call returns 401. If it exists, the current role replaces the one in the token.
+- **Check on every call:** `OnTokenValidated` finds the account by ID. If it is gone, the call returns 401. If it exists, the current name and role replace the ones in the token.
 - **Live connection:** the browser sends the same cookie to the hub. `CloseOnAuthenticationExpiration = true` closes the connection when the session ends. Without it, a page keeps receiving messages after its session is over.
 - **First accounts:** if `users.json` doesn't exist, the API creates `admin@dashop.local` (Admin, user name `admin`, Israel Israeli) and `user@dashop.local` (User, user name `user`, Sample User), with the `Seed__` passwords.
 
@@ -279,7 +281,7 @@ Every error uses ASP.NET Core's standard format, `ProblemDetails`.
 
 ### Consumer
 
-One `BackgroundService` reads both topics (CON-1). Task 4 starts with `admin-notifications`, and task 13 adds `system-messages`. The settings are:
+One `BackgroundService` reads both topics (CON-1). The settings are:
 
 ```csharp
 GroupId = "dashop-api",
@@ -334,21 +336,21 @@ For each message, in this order:
 | `/admin/users` | Users | Admin |
 | `/admin/notifications` | Notifications | Admin |
 
-Until the Stations page exists (task 11), `/stations` is an empty page inside the frame, and an Admin lands on Notifications instead.
-
 - **Coding rules:** `web/CLAUDE.md`, from Angular itself.
-- **State:** signals in services, one service per area. No state library.
+- **State:** signals. What several parts share is in a service, such as the session and the message board. What only one page needs stays in that page. No state library.
 - **Session:** on start, the app calls `GET /api/auth/me` once, before the first page opens. A guard sends a visitor without a session to `/login`, and a User away from `/admin`.
 - **401:** one HTTP interceptor clears the session, stops the live connection and opens `/login`. It ignores the login call itself.
+- **403:** the role was taken away. The interceptor loads the session again, and Admin settings opens Stations for someone who is no longer an Admin.
+- **Changed accounts:** when a `Success` message arrives, every open page loads its session again. A new role or a removed account then shows at once, and not only at the next action.
 - **Loading, empty and error:** every list shows all three states.
-- **Refresh on Stations:** a timer in the page, stopped when the page closes. Ticked rows, search and sorting stay.
+- **Refresh on Stations:** one timer in the page, once a second. It moves the countdowns on, and it reloads the list when the interval is over or a countdown has ended. It stops when the page closes. Ticked rows, search and sorting stay.
 
 ### Live connection
 
 - One connection per open page. It starts after login and stops at logout.
 - One loop of our own keeps it open: it tries at once, after 2 and 5 seconds, and then every 10, and it never gives up. SignalR's own `withAutomaticReconnect` gives up after four tries, and it doesn't cover the first connection.
 - After each failure, the app calls `GET /api/auth/me`. A 401 means that the session ended, and the interceptor opens `/login`. Any other failure means that the API is away, and the retries go on.
-- After a reconnect, the message board loads its list again.
+- After every connect, the message board loads its list again. A message that arrives in the meantime isn't lost: loaded and pushed messages are merged by ID.
 
 ### Look
 
@@ -360,11 +362,12 @@ Design files are in `docs/design`:
 - `icons/` has every icon as an SVG. One small icon component shows them as a CSS mask, so that they take the text colour. An `<img>` would always show them in black.
 - `art/` has the logo in white and in colour, and the planets of the Login page.
 
-Three things the design doesn't settle:
+What the design doesn't settle:
 
-- Some icons were missing from the Figma export or came out as plain squares. Twelve of the icons are from Feather Icons (free, MIT license), and `segments` and `forescout` are redrawn from the screenshots.
+- Some icons were missing from the Figma export or came out as plain squares. Fourteen of the icons are from Feather Icons (free, MIT license), and `segments` and `forescout` are redrawn from the screenshots.
 - The profile photo wasn't exported. The default picture is `user.svg` on a soft blue circle.
 - The Notifications page has no design at all. It uses the look of the Users page: the same card, table, fields and buttons.
+- Two colours are darker than in Figma, where the text is too hard to read (WCAG AA): the green countdown (`--color-success-text`) and the red "Remove" button (`--color-danger-strong`).
 
 ## 9. Development
 
@@ -416,13 +419,14 @@ docker compose start api
 ```
 
 - All six fields are needed, or the consumer skips the message.
-- To see the waiting messages, run `/opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group dashop-api` in the `kafka` container while the API is stopped. `LAG` shows 3.
+- To see the waiting messages, run `/opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group dashop-api` in the `kafka` container while the API is stopped. In the row of `admin-notifications`, `LAG` shows 3.
 - Use `stop` and not `kill`. After a `kill`, Kafka waits about 45 seconds before it gives the messages to the restarted API.
 
 ## 11. Known limits
 
 - **A message can appear twice.** `StoreOffset` only marks a message in memory, and Kafka hears about it up to 5 seconds later. If the API crashes in between, it saves the messages from those seconds again after the restart.
-- **A removed user's open page** still gets pop-ups until their next action, or until the session ends. The API checks the account on calls, not on the open live connection.
+- **A removed user's open page** closes when the board message about it arrives. If that message is lost, because Kafka is down, the page still gets pop-ups until the next action, or until the session ends. The API checks the account on calls, not on the open live connection.
+- **A notification that arrives while an Add, Edit or Remove pop-up is open** lies under its dark layer, and can only be closed after it.
 - **Local demo only.** There is no HTTPS.
 - **Port 5000 on a Mac** is often taken by AirPlay Receiver, and then the API can't start. The README has to say how to turn it off (search for it in System Settings).
 - **A warning about "DataProtection" keys** appears in the API log at startup. Nothing in DASHOP uses those keys, so it can be ignored.

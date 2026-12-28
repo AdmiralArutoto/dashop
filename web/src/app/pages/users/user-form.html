@@ -1,0 +1,91 @@
+<app-modal
+  #modal
+  [label]="user() ? 'Edit user' : 'Add user'"
+  [busy]="userForm().submitting()"
+  (closed)="closed.emit()"
+>
+  <form class="card" [formRoot]="userForm">
+    <h2>{{ user() ? 'Edit user' : 'Add user' }}</h2>
+
+    @for (field of fields; track field.name) {
+      <div class="field">
+        <label [for]="field.name">{{ field.label }}</label>
+        <input
+          [id]="field.name"
+          [type]="field.type"
+          dir="auto"
+          autocomplete="off"
+          [formField]="userForm[field.name]"
+          [attr.autofocus]="$first ? '' : null"
+          [attr.aria-invalid]="userForm[field.name]().touched() && userForm[field.name]().invalid()"
+          [attr.aria-describedby]="field.name + '-error'"
+        />
+        <p class="error" [id]="field.name + '-error'">
+          @if (userForm[field.name]().touched() && userForm[field.name]().errors()[0]; as error) {
+            {{ error.message }}
+          }
+        </p>
+      </div>
+    }
+
+    <div class="field">
+      <label for="role">Role</label>
+      <select id="role" [formField]="userForm.role">
+        <option>User</option>
+        <option>Admin</option>
+      </select>
+    </div>
+
+    @if (!user()) {
+      <div class="field">
+        <label for="password">Initial password</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="new-password"
+          [formField]="userForm.password"
+          [attr.aria-invalid]="userForm.password().touched() && userForm.password().invalid()"
+          aria-describedby="password-error"
+        />
+        <p class="error" id="password-error">
+          @if (userForm.password().touched() && userForm.password().errors()[0]; as error) {
+            {{ error.message }}
+          }
+        </p>
+      </div>
+    }
+
+    @if (failure()) {
+      <p class="failure" role="alert">{{ failure() }}</p>
+    }
+
+    <div class="buttons">
+      <button
+        type="button"
+        class="button outline"
+        [disabled]="userForm().submitting()"
+        (click)="modal.close()"
+      >
+        Close
+      </button>
+      <!-- Not "disabled", which would lose the keyboard focus when the API finds an error. An invalid form saves nothing. -->
+      <button
+        type="submit"
+        class="button save"
+        [attr.aria-disabled]="userForm().invalid() || userForm().submitting()"
+      >
+        <app-icon name="save" [size]="14" />{{ userForm().submitting() ? 'Saving…' : 'Save' }}
+      </button>
+    </div>
+  </form>
+
+  <button
+    type="button"
+    class="x"
+    aria-label="Close"
+    [disabled]="userForm().submitting()"
+    (click)="modal.close()"
+  >
+    <app-icon name="close" [size]="20" />
+  </button>
+</app-modal>
