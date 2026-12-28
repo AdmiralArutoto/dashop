@@ -72,13 +72,34 @@ The two passwords in `docker-compose.yml` are used only when the accounts are cr
 
 ## How a message travels
 
-*Still to be written.*
+```
+Send:  page --POST--> API --> Kafka (admin-notifications)
+                                |
+                                v
+                       consumer in the API --> Redis (last 20)
+                                |
+                                +--SignalR--> pop-up on every open page
+
+Show:  page --GET---> API --> Redis
+```
+
+An admin fills in the form and presses "Send". The API checks that they are an admin and that the input is valid. Then it adds the id, the time and the name of the sender, writes the message to Kafka and waits until Kafka confirms it. Only then does the page say "Notification sent". If Kafka doesn't answer within about 5 seconds, sending fails, and the text stays in the form.
+
+A consumer runs in the background of the same API. It takes the message from Kafka and saves it in a Redis list, which keeps the last 20. After that, it sends the message to every open page over SignalR, and the pop-up appears. The "Show messages" button reads only from Redis, never from Kafka.
+
+So sending and saving are separate steps. If Redis is down, sending still works: the message waits in Kafka and is saved later.
 
 ## The break test
 
 What happens to messages that are sent while the API is stopped?
 
-*Still to be written.*
+Nothing is lost. I stopped the API and sent three messages from the command line. They waited in Kafka, and the lag showed 3. A few seconds after I started the API again, the lag was 0, and all three were in the table, in the right order.
+
+They weren't lost because Kafka writes every message to its own disk, whether somebody reads it or not. Only the reader was gone.
+
+The API also knew where to go on. Every message in a topic has a number, its offset. Our consumer belongs to a consumer group, and Kafka stores the next offset to read for that group. After the restart, the consumer joined the same group and went on from there. So it didn't skip the three messages, and it didn't read the older ones again.
+
+The pop-ups can be missing in this test. A page needs a moment to reconnect after the start, and a pop-up is only sent once. The messages are still in the table.
 
 ### Repeat it
 
@@ -111,29 +132,32 @@ Start the system, and send at least one notification from the page. Without that
    docker compose start api
    ```
 
-## Two copies of the API
+## Project structure
 
-What happens with `docker compose up --scale api=2`?
-
-**It doesn't start.** Both copies want port 5000 on your computer, and only one of them can have it. The second copy fails, and then the web app isn't started either.
-
-To try it anyway, delete the line `ports: ["5000:8080"]` under `api` in `docker-compose.yml`. The page still works, because nginx reaches the API inside Docker. This is what happened then:
-
-| | What happened | Why |
-| --- | --- | --- |
-| **Messages** | Six notifications were sent through both copies. None was lost, and each was saved once, all by the same copy | Both copies are in the consumer group `dashop-api`, and Kafka gives a partition to only one consumer of a group. The topic has one partition, so the second copy waits. When the first one was stopped, it took over after 5 seconds |
-| **Pop-ups** | Only 9 of 23 open pages showed them | A copy knows only the pages that are connected to it. The copy that reads from Kafka pushes to its own pages, and the others hear nothing |
-| **Live connection** | 7 of 30 attempts failed | It starts with two requests, and nginx can send them to different copies. The copy that gets the second request then doesn't know the connection. The page tries again until it works |
-| **Accounts and stations** | Six users were added, and every answer said that it worked. After a restart, only four of them were left | Each copy reads the files once, when it starts, and then keeps its own list. When it saves, it writes its whole list, and with that it removes what the other copy has added |
-
-So Kafka and Redis can deal with a second copy. The problem is everything that a copy keeps in its own memory: its connections, its accounts and its stations.
-
-This isn't fixed, and DASHOP is meant to run with one copy. These changes would fix it:
-
-- **Port:** no fixed port for the API, because the browser only needs nginx.
-- **Pop-ups:** SignalR's Redis backplane. Every push then goes through Redis to all copies, and each copy passes it on to its own pages.
-- **Live connection:** only WebSockets, without the first request.
-- **Accounts and stations:** a database that both copies share, instead of files.
+```
+dashop/
+├── docker-compose.yml       starts all five services
+├── api/                     the ASP.NET Core API
+│   ├── Program.cs           startup: settings, services, order of the request steps
+│   ├── Auth/                login, session cookie, token
+│   ├── Messages/            Kafka producer and consumer, Redis lists, SignalR hub
+│   ├── Stations/            list and release stations, sample data
+│   ├── Users/               accounts and roles
+│   ├── Storage/             reads and writes the JSON data files
+│   └── Dockerfile
+├── web/                     the Angular app
+│   ├── src/app/
+│   │   ├── core/            session, guards, API calls, live connection
+│   │   ├── layout/          header, menus, message board, pop-ups
+│   │   └── pages/           login, notifications, stations, users
+│   ├── src/tokens.css       colours, fonts and sizes of the design
+│   ├── public/              icons and pictures
+│   ├── nginx.conf           serves the app, passes /api and /hubs to the API
+│   └── Dockerfile
+└── docs/                    product spec, technical spec, components
+    ├── diagrams/            the drawings in the product spec
+    └── design/              screenshots, icons and CSS from the design
+```
 
 ## Development
 
@@ -174,9 +198,7 @@ Kafka and Redis run in Docker. The API and the web app run directly, so that a c
 - **The passwords and the key are public.** They are demo values in `docker-compose.yml`, so that the system starts without any setup. Anyone who knows the key can log in as any account, so it must not run on a server like this.
 - **It is a local demo.** There is no HTTPS.
 - **Some pages are empty on purpose.** Home, Checks, nine settings pages and the "Advanced" tab are in the design, but only as a menu item or a tab. They open and say that they are empty for now.
-- **A message can appear twice.** The API tells Kafka every 5 seconds how far it has read. If it crashes in between, it saves the messages of those seconds again.
 - **A pop-up is live only.** A screen that isn't connected when the API pushes a notification doesn't show it later. The notification is still in the table.
-- **Only one copy of the API works.** With two, pop-ups and even saved accounts get lost. [Two copies of the API](#two-copies-of-the-api) explains why.
 
 ## More
 

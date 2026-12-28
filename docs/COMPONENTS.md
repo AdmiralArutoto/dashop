@@ -258,7 +258,7 @@ None of this is in the design.
 | 6.1 | Loading state | Shows that a table or button is waiting for the API | Must |
 | 6.2 | Error state | Shows a readable message when the API can’t be reached | Must |
 | 6.3 | First admin account | Created on first start, so you can log in on a clean copy. A sample User account is created with it. The README lists both logins, because even a test call from Swagger needs one | Must |
-| 6.4 | Live notification pop-up | Appears on every open page when an admin sends a notification. Info closes after 5 seconds, Warning after 10, and Critical stays until closed | Must |
+| 6.4 | Live notification pop-up (added) | Appears at the bottom right of every open page when an admin sends a notification. It is dark and a little see-through, and its icon and label have the colour of the severity. Info closes after 5 seconds, Warning after 10, and Critical stays until closed | Must |
 | 6.5 | Roles: Admin and User | A User sees stations, the board and pop-ups, and can release stations. In the settings, a User gets only Preferences and Logs. Everything else there, including users and notifications, needs the Admin role. The API checks this, not only the screens | Must |
 | 6.6 | Phone and tablet layout | The design is for a 1920 × 1080 desktop only | Out |
 | 6.7 | Forgot password | No link in the design | Out |

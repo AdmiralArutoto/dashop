@@ -21,6 +21,13 @@
   --color-danger-strong: #db382b; /* behind white text */
   /* The dark layer behind a pop-up, measured in the screenshots */
   --color-overlay: rgba(18, 19, 20, 0.24);
+  /* The dark pop-up of a new notification. Not in Figma. The page shines through a little. */
+  --color-pop-up: rgba(19, 23, 38, 0.85);
+  --color-pop-up-tile: rgba(255, 255, 255, 0.11);
+  --color-pop-up-hover: rgba(255, 255, 255, 0.15);
+  --color-info-on-dark: #9db1ff;
+  --color-warning-on-dark: #ffb974;
+  --color-danger-on-dark: #ff9a90;
 
   /* Border, radius, shadow */
   --border-input: 1px solid rgba(18, 19, 20, 0.24);
@@ -33,6 +40,7 @@
   --radius-pill: 99px;
   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.06);
   --shadow-navbar: 0 4px 24px rgba(24, 41, 47, 0.1);
+  --shadow-pop-up: 0 12px 36px rgba(0, 0, 0, 0.3);
 
   /* Type: weight size/line-height family */
   --font-page-title: 500 32px/38px 'Rubik', sans-serif;
@@ -42,6 +50,8 @@
   --font-card-title: 500 18px/21px 'Rubik', sans-serif;
   --font-body: 400 14px/21px 'Rubik', sans-serif;
   --font-small: 400 12px/18px 'Rubik', sans-serif;
+  --font-pop-up-title: 500 16px/21px 'Rubik', sans-serif;
+  --font-pop-up-label: 500 12px/18px 'Rubik', sans-serif;
   --font-button: 500 14px/17px 'Rubik', sans-serif;       /* letter-spacing 0.4px */
   --font-table-header: 600 12px/14px 'Rubik', sans-serif; /* letter-spacing 1px */
   --font-message-time: 600 14px/21px 'Montserrat', sans-serif;

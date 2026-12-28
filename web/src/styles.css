@@ -245,16 +245,19 @@ thead :is(th, td) {
 .Info {
   --severity: var(--color-primary);
   --severity-soft: var(--color-primary-soft);
+  --severity-on-dark: var(--color-info-on-dark);
 }
 
 .Warning {
   --severity: var(--color-warning);
   --severity-soft: var(--color-warning-soft);
+  --severity-on-dark: var(--color-warning-on-dark);
 }
 
 .Critical {
   --severity: var(--color-danger);
   --severity-soft: var(--color-danger-soft);
+  --severity-on-dark: var(--color-danger-on-dark);
 }
 
 .severity {

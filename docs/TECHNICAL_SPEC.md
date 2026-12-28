@@ -79,7 +79,7 @@ dashop/
 | `docs/` | The specs, diagrams and design files |
 | `docker-compose.yml` | Starts all five services |
 | `.gitignore` | Keeps build output, local data and `appsettings.Secrets.json` out of git |
-| `README.md` | How to run DASHOP, the flow sketch and the answer about the break test |
+| `README.md` | How to run DASHOP, how a message travels, and the answer about the break test |
 | `AGENTS.md`, `CLAUDE.md` | The working rules for Claude Code |
 
 ### Inside `api/`
@@ -367,7 +367,7 @@ Design files are in `docs/design`:
 
 What the design doesn't settle:
 
-- Some icons were missing from the Figma export or came out as plain squares. Fourteen of the icons are from Feather Icons (free, MIT license), and `segments` and `forescout` are redrawn from the screenshots.
+- Some icons were missing from the Figma export or came out as plain squares. Seventeen of the icons are from Feather Icons (free, MIT license), and `segments` and `forescout` are redrawn from the screenshots.
 - The profile photo wasn't exported. The default picture is `user.svg` on a soft blue circle.
 - The Notifications page has no design at all. It uses the look of the Users page: the same card, table, fields and buttons.
 - Two colours are darker than in Figma, where the text is too hard to read (WCAG AA): the green countdown (`--color-success-text`) and the red "Remove" button (`--color-danger-strong`).
@@ -401,14 +401,12 @@ One task at a time, in this order. Each task ends with its check passing, and th
 | 7 | Notifications page | A message sent from the page shows in the table |
 | 8 | Live connection and pop-ups | Sending in one browser shows a pop-up in a second one. The connection comes back after an API restart |
 | 9 | Two Dockerfiles, nginx, and `api` and `web` in compose | In a new folder, `git clone` and `docker compose up --build` give a working system |
-| 10 | Break test and README | The README has the run instructions, a sketch of the flow, and what the break test showed |
+| 10 | Break test and README | The README has the run instructions, how a message travels, and what the break test showed |
 | 11 | Stations: API and page | A release moves stations, and one returns by itself |
 | 12 | Users: API and page, and the User role on screen | A User can't open Users or Notifications, and calling the API directly returns 403 |
 | 13 | System messages and the message board | A release in one browser shows on the board in another |
 
 Tasks 1 to 10 complete the assignment and its bonus (steps 1 and 2 in the product spec). Tasks 11 to 13 complete version 1 (steps 3 and 4).
-
-In the README, the developer writes the flow sketch and the answer about the break test, because the assignment asks for them in your own words.
 
 ### Break test
 
@@ -432,7 +430,7 @@ docker compose start api
 - **Local demo only.** There is no HTTPS.
 - **Port 5000 on a Mac** is often taken by AirPlay Receiver, and then the API can't start. The README has to say how to turn it off (search for it in System Settings).
 - **A warning about "DataProtection" keys** appears in the API log at startup. Nothing in DASHOP uses those keys, so it can be ignored.
-- **Two copies of the API** break in four places. The README describes what happened in a test:
+- **Two copies of the API** break in four places:
   - Both copies want port 5000 on the host, so the second one doesn't start.
   - One partition feeds one consumer, so only the screens connected to that copy get the pop-up. The usual fix is SignalR's Redis backplane.
   - SignalR's first request and its WebSocket can reach different copies. The usual fix is to use WebSockets only and skip the first request.

@@ -20,7 +20,7 @@ Version 1 builds the assignment’s notification flow first, with live pop-ups, 
 | Stations | Blocked and released lists, search, release for 1 or 10 hours, countdown and automatic return | Must |
 | Users | List, search, add, edit and remove, with two roles | Must |
 | Message board | The last 20 system messages, arriving live | Must |
-| Two copies of the API | The assignment’s extra task. The README explains what breaks and how it could be fixed. DASHOP itself runs with one copy | Out |
+| Two copies of the API | The assignment’s extra task. DASHOP runs with one copy. The [technical spec](TECHNICAL_SPEC.md#11-known-limits) lists what breaks with two | Out |
 | Empty pages | Home, Checks (the check mark), nine other settings pages and the “Advanced” tab. They open, but have no content yet | Empty |
 | Not built | Column sorting, the row arrow and “...” menu, the “Contact Us” link, a limit on login attempts, the language switch, “Customize Columns”, phone layout, forgot password, one-time codes, email and company login | Out |
 

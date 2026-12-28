@@ -14,14 +14,15 @@ const CLOSE_AFTER = { Info: 5_000, Warning: 10_000, Critical: null };
   template: `
     @for (popUp of popUps(); track popUp) {
       <article [class]="popUp.severity">
-        <div class="top">
-          <span class="severity" [class]="popUp.severity">{{ popUp.severity }}</span>
-          <button type="button" aria-label="Close" (click)="close(popUp)">
-            <app-icon name="close" />
-          </button>
+        <span class="tile"><app-icon [name]="icons[popUp.severity]" [size]="22" /></span>
+        <div class="text">
+          <span class="label">{{ popUp.severity }}</span>
+          <h2 dir="auto">{{ popUp.title }}</h2>
+          <p dir="auto">{{ popUp.body }}</p>
         </div>
-        <h2 dir="auto">{{ popUp.title }}</h2>
-        <p dir="auto">{{ popUp.body }}</p>
+        <button type="button" aria-label="Close" (click)="close(popUp)">
+          <app-icon name="close" />
+        </button>
       </article>
     }
   `,
@@ -35,43 +36,86 @@ const CLOSE_AFTER = { Info: 5_000, Warning: 10_000, Critical: null };
       display: flex;
       flex-direction: column-reverse;
       gap: 12px;
-      width: 420px;
+      width: 448px;
       max-height: 100dvh;
       padding: 28px;
-      overflow: auto;
+      /* Not sideways, because a new pop-up slides in from there. */
+      overflow: hidden auto;
       pointer-events: none;
     }
 
     article {
+      display: flex;
       flex: none;
-      padding: 14px 16px 16px;
-      border-left: 4px solid var(--severity);
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
       border-radius: var(--radius-card);
-      background: var(--color-surface);
-      box-shadow: var(--shadow-navbar);
+      background: var(--color-pop-up);
+      color: var(--color-surface);
+      box-shadow: var(--shadow-pop-up);
+      /* Blurs what shines through, so that the text stays easy to read. */
+      backdrop-filter: blur(16px);
       overflow-wrap: anywhere;
       pointer-events: auto;
+      animation: slide-in 0.3s ease-out;
     }
 
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
+    @keyframes slide-in {
+      from {
+        opacity: 0;
+        transform: translateX(60px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      article {
+        animation: none;
+      }
+    }
+
+    .tile {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-tile);
+      background: var(--color-pop-up-tile);
+      color: var(--severity-on-dark);
+    }
+
+    .text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .label {
+      display: block;
+      color: var(--severity-on-dark);
+      font: var(--font-pop-up-label);
+    }
+
+    h2 {
+      font: var(--font-pop-up-title);
+    }
+
+    p {
+      margin-top: 2px;
+      white-space: pre-line;
     }
 
     button {
       display: grid;
-      padding: 4px;
+      flex: none;
+      margin: -4px -4px 0 0;
+      padding: 5px;
+      border-radius: var(--radius-input);
+      outline-color: currentColor;
     }
 
-    h2 {
-      font: var(--font-card-title);
-    }
-
-    p {
-      margin-top: 4px;
-      white-space: pre-line;
+    button:hover {
+      background: var(--color-pop-up-hover);
     }
   `,
   // A screen reader reads each new pop-up without moving there.
@@ -79,6 +123,11 @@ const CLOSE_AFTER = { Info: 5_000, Warning: 10_000, Critical: null };
 })
 export class PopUps {
   protected readonly popUps = signal<Notification[]>([]);
+  protected readonly icons = {
+    Info: 'info',
+    Warning: 'alert-triangle',
+    Critical: 'alert-octagon',
+  };
 
   constructor() {
     inject(LiveConnection)
