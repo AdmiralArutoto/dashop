@@ -1,0 +1,53 @@
+/* Scrolls if the window is too low for all fields. */
+form {
+  width: 428px;
+  max-height: calc(100dvh - 40px);
+  padding: 64px;
+  overflow: auto;
+}
+
+h2 {
+  margin-bottom: 30px;
+  color: var(--color-text);
+  font: var(--font-dialog-title);
+}
+
+/* Keeps the space of a message free. Otherwise everything below moves when one appears. */
+.field {
+  margin-bottom: 2px;
+}
+
+.error:empty {
+  display: block;
+  height: 18px;
+}
+
+.field:has(select) {
+  margin-bottom: 22px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.save {
+  background: var(--color-primary);
+}
+
+/* Hangs over the corner of the box. */
+.x {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--radius-tile);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-navbar);
+}

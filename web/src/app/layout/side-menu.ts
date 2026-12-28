@@ -1,7 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { Session } from '../core/session';
 import { Icon } from './icon';
 
 @Component({
@@ -10,24 +9,14 @@ import { Icon } from './icon';
   template: `
     <nav aria-label="Main menu">
       <img ngSrc="/art/logo-color.svg" width="46" height="43" alt="DASHOP" priority />
-      <button type="button" disabled aria-label="Home"><app-icon name="home" /></button>
-      <a
-        routerLink="/stations"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page"
-        aria-label="Stations"
-      >
-        <app-icon name="laptop" />
-      </a>
-      <button type="button" disabled aria-label="Checks"><app-icon name="check-circle" /></button>
-      @if (session.isAdmin()) {
+      @for (link of links; track link.path) {
         <a
-          routerLink="/admin"
+          [routerLink]="link.path"
           routerLinkActive="active"
           ariaCurrentWhenActive="page"
-          aria-label="Admin settings"
+          [attr.aria-label]="link.name"
         >
-          <app-icon name="gear" />
+          <app-icon [name]="link.icon" />
         </a>
       }
     </nav>
@@ -51,13 +40,11 @@ import { Icon } from './icon';
       margin-bottom: 18px;
     }
 
-    a,
-    button {
+    a {
       display: grid;
       place-items: center;
       width: 42px;
       height: 42px;
-      padding: 0;
       border-radius: var(--radius-tile);
       color: inherit;
     }
@@ -69,5 +56,10 @@ import { Icon } from './icon';
   `,
 })
 export class SideMenu {
-  protected readonly session = inject(Session);
+  protected readonly links = [
+    { path: '/home', name: 'Home', icon: 'home' },
+    { path: '/stations', name: 'Stations', icon: 'laptop' },
+    { path: '/checks', name: 'Checks', icon: 'check-circle' },
+    { path: '/settings', name: 'Settings', icon: 'gear' },
+  ];
 }

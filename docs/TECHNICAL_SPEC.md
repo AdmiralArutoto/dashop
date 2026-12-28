@@ -2,9 +2,9 @@
 
 This document says how DASHOP is built. What it does is in `PRODUCT_SPEC.md`, and every screen element is in `COMPONENTS.md`.
 
-If two documents disagree, the order is: `ASSIGNMENT.md`, then `PRODUCT_SPEC.md`, then this file. IDs such as `API-1` or `ST-5` point to `ASSIGNMENT.md`.
+If two documents disagree, the order is: the assignment, then `PRODUCT_SPEC.md`, then this file.
 
-There is no earlier system to extend. DASHOP is built from scratch, and the Notifications page is part of it (UI-3).
+There is no earlier system to extend. DASHOP is built from scratch, and the Notifications page is part of it.
 
 ## 1. Stack
 
@@ -22,8 +22,8 @@ There is no earlier system to extend. DASHOP is built from scratch, and the Noti
 
 | NuGet package | Version | Used for |
 | --- | --- | --- |
-| `Confluent.Kafka` | 2.16.0 | Producer and consumer (API-4) |
-| `StackExchange.Redis` | 3.6.0 | Redis (API-4) |
+| `Confluent.Kafka` | 2.16.0 | Producer and consumer |
+| `StackExchange.Redis` | 3.6.0 | Redis |
 | `Microsoft.AspNetCore.Authentication.JwtBearer` | 10.0.16 | Login session |
 | `Microsoft.Bcl.Cryptography` | 10.0.16 | Pinned only because `JwtBearer` brings in 10.0.2, which has a known vulnerability |
 | `Microsoft.AspNetCore.OpenApi` | 10.0.16 | Describes the API |
@@ -64,7 +64,6 @@ dashop/
 │   └── .dockerignore
 ├── docs/
 ├── docker-compose.yml
-├── .env.example
 ├── .gitignore
 ├── README.md
 ├── AGENTS.md
@@ -79,9 +78,8 @@ dashop/
 | `web/` | The Angular app |
 | `docs/` | The specs, diagrams and design files |
 | `docker-compose.yml` | Starts all five services |
-| `.env.example` | Lists the secrets that everyone sets in their own `.env` |
-| `.gitignore` | Keeps build output, local data and `.env` out of git |
-| `README.md` | How to run DASHOP, the flow sketch and the stage 6 answer |
+| `.gitignore` | Keeps build output, local data and `appsettings.Secrets.json` out of git |
+| `README.md` | How to run DASHOP, how a message travels, and the answer about the break test |
 | `AGENTS.md`, `CLAUDE.md` | The working rules for Claude Code |
 
 ### Inside `api/`
@@ -102,8 +100,8 @@ Each feature has its own folder, with its controller, its logic and its data typ
 
 | Path | What it holds |
 | --- | --- |
-| `src/app/pages/` | One folder per page: login, notifications, stations, users |
-| `src/app/layout/` | What surrounds every page: page frame, message board, pop-ups |
+| `src/app/pages/` | One folder per page: login, notifications, stations, users, and `empty` for Home and Checks |
+| `src/app/layout/` | What surrounds every page: page frame, message board, pop-ups. Also the card that stands in for an empty page |
 | `src/app/core/` | What every page uses: session, guards, interceptor, live connection |
 | `src/tokens.css` | The design's colours, fonts and sizes, copied from `docs/design` |
 | `proxy.conf.json` | Passes API calls to the API in development |
@@ -121,11 +119,11 @@ dotnet new webapi --use-controllers --no-https -n Dashop.Api -o api
 ng new web --style=css --ssr=false --skip-git --skip-tests --ai-config=claude-code --defaults
 ```
 
-The example files were then deleted, the packages from section 1 were installed, and the API's port was set to 5000. Keep `web/CLAUDE.md`, because it holds Angular's own coding rules for version 22.
+The example files and the leftovers for tests were then deleted, the packages from section 1 were installed, and the API's port was set to 5000. Keep `web/CLAUDE.md`, because it holds Angular's own coding rules for version 22.
 
 ## 3. Services
 
-One `docker-compose.yml` starts five services (DC-1).
+One `docker-compose.yml` starts five services.
 
 | Service | Image | Host port | Waits for |
 | --- | --- | --- | --- |
@@ -135,25 +133,25 @@ One `docker-compose.yml` starts five services (DC-1).
 | `api` | `api/Dockerfile` | 5000, to 8080 in the container | `kafka` healthy, `redis` started |
 | `web` | `web/Dockerfile` | 4200, to 80 in the container | `api` started |
 
-- The `kafka` block is the one in DC-4, plus `KAFKA_LOG_DIRS: /var/lib/kafka/data`, a volume and a health check. The health check runs `/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list`.
+- The `kafka` block is the one that the assignment gives, plus `KAFKA_LOG_DIRS: /var/lib/kafka/data`, a volume and a health check. The health check runs `/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list`.
 - The API has `stop_grace_period: 10s`. Some Docker setups give a container only 1 second to stop, and then the consumer is killed before its `Close()`.
 - Three named volumes keep data after `docker compose down`: `kafka-data`, `redis-data` and `api-data`. `docker compose down -v` deletes them.
 
 ### Settings
 
-All settings of the API come from environment variables in the compose file (DC-2). In development, the same settings come from `appsettings.Development.json`, except the key and the two passwords. Those come from `appsettings.Secrets.json`, which git ignores. If a required setting is missing, the API stops at startup and names it.
+All settings of the API come from environment variables in the compose file. In development, the same settings come from `appsettings.Development.json`, except the key and the two passwords. Those come from `appsettings.Secrets.json`, which git ignores. If a required setting is missing, the API stops at startup and names it.
 
 | Variable | In compose | In development |
 | --- | --- | --- |
 | `Kafka__BootstrapServers` | `kafka:29092` | `localhost:9092` |
 | `Redis__ConnectionString` | `redis:6379,abortConnect=false` | `localhost:6379,abortConnect=false` |
-| `Jwt__Key` | `${JWT_KEY:?…}`, at least 32 characters | A demo key |
+| `Jwt__Key` | `demo-only-key-with-at-least-32-characters` | A demo key |
 | `Session__Minutes` | `60` | `60` |
 | `Data__Folder` | `/data` | `data` |
-| `Seed__AdminPassword` | `${ADMIN_PASSWORD:?…}` | A demo password |
-| `Seed__UserPassword` | `${USER_PASSWORD:?…}` | A demo password |
+| `Seed__AdminPassword` | `demo-admin` | A demo password |
+| `Seed__UserPassword` | `demo-user` | A demo password |
 
-The three secrets come from a `.env` file, which git ignores. `.env.example` lists them without values, and everyone copies it to `.env` and fills it in before the first start. The `:?` makes Compose stop and name the one that is missing. A plain `${ADMIN_PASSWORD}` would only print a warning, and the API would create the admin with an empty password, so that nobody could log in. This extra step doesn't meet ST-5 yet: see section 12, point 4.
+The key and the two passwords are demo values, and they are in the compose file on purpose: a fresh clone starts without any setup, as the assignment wants. Everyone can read them, so anyone could sign their own login for a copy that runs with this key. That is fine on one's own computer. A real system would get its own values from outside the repository.
 
 ### Images
 
@@ -163,7 +161,7 @@ The three secrets come from a `.env` file, which git ignores. `.env.example` lis
 
 ### nginx
 
-- Any path that is not a file returns `index.html`, so a deep link such as `/admin/users` works.
+- Any path that is not a file returns `index.html`, so a deep link such as `/settings/users` works.
 - `/api/` and `/hubs/` go to `http://api:8080`. The browser therefore sees one address, the session cookie works, and no CORS setup is needed.
 - `/hubs/` also passes on the WebSocket `Upgrade` and `Connection` headers.
 - The API address is held in a variable, with `resolver 127.0.0.11 valid=5s;`. Without this, nginx looks up the `api` name only once, and it loses the API when its container is replaced.
@@ -172,7 +170,7 @@ The three secrets come from a `.env` file, which git ignores. `.env.example` lis
 
 ### Endpoints
 
-Every endpoint needs a login unless the table says "Anyone". This is the default rule in `Program.cs`, so a forgotten attribute can't open an endpoint.
+Every endpoint needs a login unless the table says "Anyone". This is the default rule in `Auth/AuthSetup.cs`, so a forgotten attribute can't open an endpoint.
 
 | Endpoint | Who | Request | Success |
 | --- | --- | --- | --- |
@@ -199,7 +197,7 @@ Every endpoint needs a login unless the table says "Anyone". This is the default
 - For Kafka and Redis, use `JsonSerializerOptions.Web`.
 
 ```jsonc
-// Notification: exactly the assignment's six fields (API-2)
+// Notification: exactly the assignment's six fields
 { "id": "…", "title": "…", "body": "…", "severity": "Warning", "createdAt": "2026-12-27T08:30:00Z", "sentBy": "Israel Israeli" }
 
 // System message. kind: Released, Success or Error
@@ -226,6 +224,8 @@ Every endpoint needs a login unless the table says "Anyone". This is the default
 | `password` | Required for a new user, at least 8 characters |
 | `userName`, `email` | Unique, ignoring upper and lower case |
 
+Spaces around names and emails are cut off before they are checked and saved. Otherwise "israel" and "israel " would be two users.
+
 ### Errors
 
 Every error uses ASP.NET Core's standard format, `ProblemDetails`.
@@ -236,7 +236,7 @@ Every error uses ASP.NET Core's standard format, `ProblemDetails`.
 | 401 | Not logged in, the session ended, or the login details are wrong |
 | 403 | Logged in, but not an Admin |
 | 404 | No such user |
-| 409 | An admin tries to remove their own account or their own Admin role |
+| 409 | An admin tries to remove their own account or their own Admin role, or no Admin would be left. The last check runs while saving, because two admins could remove each other at the same moment |
 | 503 | Kafka can't take the notification, or Redis can't be read |
 | 500 | Anything else. The details go to the log, not to the browser |
 
@@ -253,7 +253,7 @@ Every error uses ASP.NET Core's standard format, `ProblemDetails`.
 - **Cookie:** the token is stored in `dashop_session`, with `HttpOnly`, `SameSite=Strict` and `Secure` when the request is HTTPS. Set `MaxAge`, not `Expires`, because the clocks of the browser and the container can differ.
 - **Length:** `Session__Minutes`, 60 by default. Nothing extends it. `ClockSkew` is zero, because the default accepts a token for 5 minutes after it ended.
 - **Reading the token:** `JwtBearer` looks for a header by default. `OnMessageReceived` takes the token from the cookie.
-- **Check on every call:** `OnTokenValidated` finds the account by ID. If it is gone, the call returns 401. If it exists, the current role replaces the one in the token.
+- **Check on every call:** `OnTokenValidated` finds the account by ID. If it is gone, the call returns 401. If it exists, the current name and role replace the ones in the token.
 - **Live connection:** the browser sends the same cookie to the hub. `CloseOnAuthenticationExpiration = true` closes the connection when the session ends. Without it, a page keeps receiving messages after its session is over.
 - **First accounts:** if `users.json` doesn't exist, the API creates `admin@dashop.local` (Admin, user name `admin`, Israel Israeli) and `user@dashop.local` (User, user name `user`, Sample User), with the `Seed__` passwords.
 
@@ -279,7 +279,7 @@ Every error uses ASP.NET Core's standard format, `ProblemDetails`.
 
 ### Consumer
 
-One `BackgroundService` reads both topics (CON-1). Task 4 starts with `admin-notifications`, and task 13 adds `system-messages`. The settings are:
+One `BackgroundService` reads both topics. The settings are:
 
 ```csharp
 GroupId = "dashop-api",
@@ -290,10 +290,10 @@ EnableAutoOffsetStore = false                 // we decide when a message counts
 For each message, in this order:
 
 1. Read the JSON. If it can't be read, or a field is missing, log a warning and go to step 3.
-2. Save it with `LPUSH`, then `LTRIM` to 20 (CON-2). Any exception from Redis counts as "Redis is down": log it, wait 5 seconds, `Seek` back to the same message and start again.
+2. Save it with `LPUSH`, then `LTRIM` to 20. Any exception from Redis counts as "Redis is down": log it, wait 5 seconds, `Seek` back to the same message and start again.
 3. Call `StoreOffset`. From here, the message counts as done.
-4. Write a log line with the topic, the offset and the message ID (CON-3).
-5. Push it to every open screen through `IHubContext` (BO-1).
+4. Write a log line with the topic, the offset and the message ID.
+5. Push it to every open screen through `IHubContext`.
 
 - An unexpected error is logged, and the loop goes on. An exception that leaves `ExecuteAsync` would stop the whole API.
 - When the API stops, the consumer calls `Close()`. Kafka then knows at once that it left, and the next start continues within seconds.
@@ -331,24 +331,29 @@ For each message, in this order:
 | --- | --- | --- |
 | `/login` | Login | Anyone |
 | `/stations` | Stations. The first page after login | Logged in |
-| `/admin/users` | Users | Admin |
-| `/admin/notifications` | Notifications | Admin |
+| `/settings/users` | Users | Admin |
+| `/settings/notifications` | Notifications | Admin |
+| `/home`, `/checks` | Empty pages | Logged in |
+| `/settings/preferences`, `/settings/logs` | Empty settings pages | Logged in |
+| `/settings/roles` and six more | Empty settings pages | Admin |
 
-Until the Stations page exists (task 11), `/stations` is an empty page inside the frame, and an Admin lands on Notifications instead.
+The settings menu and its routes both come from the list in `layout/settings-pages.ts`. A page is only for admins unless the list says `forUsers`, and it is empty until the list says how to `load` it. `/settings` itself opens Users for an Admin and Preferences for a User.
 
 - **Coding rules:** `web/CLAUDE.md`, from Angular itself.
-- **State:** signals in services, one service per area. No state library.
-- **Session:** on start, the app calls `GET /api/auth/me` once, before the first page opens. A guard sends a visitor without a session to `/login`, and a User away from `/admin`.
+- **State:** signals. What several parts share is in a service, such as the session and the message board. What only one page needs stays in that page. No state library.
+- **Session:** on start, the app calls `GET /api/auth/me` once, before the first page opens. A guard sends a visitor without a session to `/login`. Another one sends a User from the settings pages for admins to `/settings`.
 - **401:** one HTTP interceptor clears the session, stops the live connection and opens `/login`. It ignores the login call itself.
+- **403:** the role was taken away. The interceptor loads the session again. Someone who is no longer an Admin then sees the settings of a User, and leaves a page that is only for admins.
+- **Changed accounts:** when a `Success` message arrives, every open page loads its session again. A new role or a removed account then shows at once, and not only at the next action.
 - **Loading, empty and error:** every list shows all three states.
-- **Refresh on Stations:** a timer in the page, stopped when the page closes. Ticked rows, search and sorting stay.
+- **Refresh on Stations:** one timer in the page, once a second. It moves the countdowns on, and it reloads the list when the interval is over or a countdown has ended. It stops when the page closes. Ticked rows and the search stay.
 
 ### Live connection
 
 - One connection per open page. It starts after login and stops at logout.
 - One loop of our own keeps it open: it tries at once, after 2 and 5 seconds, and then every 10, and it never gives up. SignalR's own `withAutomaticReconnect` gives up after four tries, and it doesn't cover the first connection.
 - After each failure, the app calls `GET /api/auth/me`. A 401 means that the session ended, and the interceptor opens `/login`. Any other failure means that the API is away, and the retries go on.
-- After a reconnect, the message board loads its list again.
+- After every connect, the message board loads its list again. A message that arrives in the meantime isn't lost: loaded and pushed messages are merged by ID.
 
 ### Look
 
@@ -360,11 +365,12 @@ Design files are in `docs/design`:
 - `icons/` has every icon as an SVG. One small icon component shows them as a CSS mask, so that they take the text colour. An `<img>` would always show them in black.
 - `art/` has the logo in white and in colour, and the planets of the Login page.
 
-Three things the design doesn't settle:
+What the design doesn't settle:
 
-- Some icons were missing from the Figma export or came out as plain squares. Twelve of the icons are from Feather Icons (free, MIT license), and `segments` and `forescout` are redrawn from the screenshots.
+- Some icons were missing from the Figma export or came out as plain squares. Seventeen of the icons are from Feather Icons (free, MIT license), and `segments` and `forescout` are redrawn from the screenshots.
 - The profile photo wasn't exported. The default picture is `user.svg` on a soft blue circle.
 - The Notifications page has no design at all. It uses the look of the Users page: the same card, table, fields and buttons.
+- Two colours are darker than in Figma, where the text is too hard to read (WCAG AA): the green countdown (`--color-success-text`) and the red "Remove" button (`--color-danger-strong`).
 
 ## 9. Development
 
@@ -382,30 +388,27 @@ cd web && npm start               # http://localhost:4200
 
 ## 10. Build plan
 
-One task at a time, in this order. Each task ends with its check passing, and then a commit (ST-0).
+One task at a time, in this order. Each task ends with its check passing, and then a commit.
 
-| # | Task | Done when | Covers |
-| --- | --- | --- | --- |
-| 1 | Compose file with `kafka`, `kafka-ui` and `redis` | A message sent from the CLI shows in Kafka UI | ST-1, DC-3, DC-4 |
-| 2 | Data files, first accounts, login, logout, current user, Swagger | In Swagger, `me` returns 401, and after login it returns the admin | |
-| 3 | Producer and `POST /api/notifications` | A message sent from Swagger shows in Kafka UI. With Kafka stopped, sending returns 503 after about 5 seconds | ST-2, API-1, API-2 |
-| 4 | Consumer, Redis list and `GET /api/notifications` | A message sent with POST comes back in GET. Plain text typed in the CLI is skipped | ST-3, F-1, API-3, CON-1 to CON-3 |
-| 5 | Hub, and the push after saving | The API log shows the save and then the push | BO-1 |
-| 6 | Design tokens, Login page, page frame, guards and interceptor | Login and logout work, and a reload keeps the session | UI-3 |
-| 7 | Notifications page | A message sent from the page shows in the table | ST-4, G-1, G-2, UI-1, UI-2 |
-| 8 | Live connection and pop-ups | Sending in one browser shows a pop-up in a second one. The connection comes back after an API restart | BO-2 to BO-4 |
-| 9 | Two Dockerfiles, nginx, `api` and `web` in compose, and `.env.example` | In a new folder, `git clone`, a filled-in `.env` and `docker compose up --build` give a working system | ST-5, G-3, F-2, DC-1, DC-2, SUB-1 |
-| 10 | Break test and README | The README has everything in SUB-2 | ST-6, SUB-2 |
-| 11 | Stations: API and page | A release moves stations, and one returns by itself | |
-| 12 | Users: API and page, and the User role on screen | A User can't open Admin settings, and calling the API directly returns 403 | |
-| 13 | System messages and the message board | A release in one browser shows on the board in another | |
-| 14 | Items marked Later | | EX-1 |
+| # | Task | Done when |
+| --- | --- | --- |
+| 1 | Compose file with `kafka`, `kafka-ui` and `redis` | A message sent from the CLI shows in Kafka UI |
+| 2 | Data files, first accounts, login, logout, current user, Swagger | In Swagger, `me` returns 401, and after login it returns the admin |
+| 3 | Producer and `POST /api/notifications` | A message sent from Swagger shows in Kafka UI. With Kafka stopped, sending returns 503 after about 5 seconds |
+| 4 | Consumer, Redis list and `GET /api/notifications` | A message sent with POST comes back in GET. Plain text typed in the CLI is skipped |
+| 5 | Hub, and the push after saving | The API log shows the save and then the push |
+| 6 | Design tokens, Login page, page frame, guards and interceptor | Login and logout work, and a reload keeps the session |
+| 7 | Notifications page | A message sent from the page shows in the table |
+| 8 | Live connection and pop-ups | Sending in one browser shows a pop-up in a second one. The connection comes back after an API restart |
+| 9 | Two Dockerfiles, nginx, and `api` and `web` in compose | In a new folder, `git clone` and `docker compose up --build` give a working system |
+| 10 | Break test and README | The README has the run instructions, how a message travels, and what the break test showed |
+| 11 | Stations: API and page | A release moves stations, and one returns by itself |
+| 12 | Users: API and page, and the User role on screen | A User can't open Users or Notifications, and calling the API directly returns 403 |
+| 13 | System messages and the message board | A release in one browser shows on the board in another |
 
-Tasks 1 to 10 complete the assignment and its bonus (steps 1 and 2 in the product spec). Tasks 11 to 13 complete version 1 (steps 3 and 4). API-4 is covered by the packages in section 1, and PR-1 to PR-3 are about the presentation.
+Tasks 1 to 10 complete the assignment and its bonus (steps 1 and 2 in the product spec). Tasks 11 to 13 complete version 1 (steps 3 and 4).
 
-In the README, the developer writes the flow sketch and the stage 6 answer, because the assignment asks for them in your own words.
-
-### Break test (ST-6)
+### Break test
 
 ```bash
 docker compose stop api
@@ -416,28 +419,29 @@ docker compose start api
 ```
 
 - All six fields are needed, or the consumer skips the message.
-- To see the waiting messages, run `/opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group dashop-api` in the `kafka` container while the API is stopped. `LAG` shows 3.
+- To see the waiting messages, run `/opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group dashop-api` in the `kafka` container while the API is stopped. In the row of `admin-notifications`, `LAG` shows 3.
 - Use `stop` and not `kill`. After a `kill`, Kafka waits about 45 seconds before it gives the messages to the restarted API.
 
 ## 11. Known limits
 
 - **A message can appear twice.** `StoreOffset` only marks a message in memory, and Kafka hears about it up to 5 seconds later. If the API crashes in between, it saves the messages from those seconds again after the restart.
-- **A removed user's open page** still gets pop-ups until their next action, or until the session ends. The API checks the account on calls, not on the open live connection.
+- **A removed user's open page** closes when the board message about it arrives. If that message is lost, because Kafka is down, the page still gets pop-ups until the next action, or until the session ends. The API checks the account on calls, not on the open live connection.
+- **A notification that arrives while an Add, Edit or Remove pop-up is open** lies under its dark layer, and can only be closed after it.
 - **Local demo only.** There is no HTTPS.
 - **Port 5000 on a Mac** is often taken by AirPlay Receiver, and then the API can't start. The README has to say how to turn it off (search for it in System Settings).
 - **A warning about "DataProtection" keys** appears in the API log at startup. Nothing in DASHOP uses those keys, so it can be ignored.
-- **Two copies of the API** (EX-1, Later) break in four places:
+- **Two copies of the API** break in four places:
   - Both copies want port 5000 on the host, so the second one doesn't start.
   - One partition feeds one consumer, so only the screens connected to that copy get the pop-up. The usual fix is SignalR's Redis backplane.
   - SignalR's first request and its WebSocket can reach different copies. The usual fix is to use WebSockets only and skip the first request.
-  - Each copy keeps its own users and stations in memory.
+  - Each copy keeps its own users and stations in memory, and writes its whole list when it saves. So the copies overwrite each other's changes. The usual fix is a database.
 
 ## 12. Choices to confirm
 
 Each one has a default that applies unless it is changed.
 
 1. **Controllers or minimal APIs.** Default: controllers. The role that each endpoint needs is written above its method, and many existing .NET projects use them. If the team uses minimal APIs, switching early is easy.
-2. **Automated tests.** The assignment doesn't ask for them. Default: none in version 1, and each task has a check by hand. If time is left, the first ones to add are for the release and own-account rules.
+2. **Automated tests.** The assignment doesn't ask for them. Decided: none. Each task was checked by hand instead.
 3. **Length limits.** The product spec sets none. Default: 100 characters for a title and 1,000 for the content.
-4. **Secrets in the repository.** None, not even demo values. They come from `.env` (decided on 27 December 2026). **Still open, and needed before the assignment is handed in:** how a clean clone starts with no manual step (ST-5), and what the README says about the two logins.
+4. **Secrets in the repository.** Decided on 28 December 2026: demo values are in `docker-compose.yml`, and the README names the two logins. Nothing real goes into git.
 5. **Swagger inside Docker.** Default: on, so that a reviewer can try the API. A real system would turn it off.

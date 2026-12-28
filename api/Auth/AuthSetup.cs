@@ -69,8 +69,11 @@ public static class AuthSetup
         }
 
         var identity = (ClaimsIdentity)context.Principal!.Identity!;
-        identity.TryRemoveClaim(identity.FindFirst("role"));
-        identity.AddClaim(new Claim("role", user.Role.ToString()));
+        foreach (var claim in SessionService.NameAndRole(user))
+        {
+            identity.TryRemoveClaim(identity.FindFirst(claim.Type));
+            identity.AddClaim(claim);
+        }
         return Task.CompletedTask;
     }
 }

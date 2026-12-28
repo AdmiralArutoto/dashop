@@ -36,15 +36,17 @@ public class JsonFile<T>
     }
 
     // Changes a copy of the list. If the change or the save fails, the real list stays as it was.
-    public async Task ChangeAsync(Action<List<T>> change)
+    // Returns what the change itself returns, such as a number of items.
+    public async Task<TResult> ChangeAsync<TResult>(Func<List<T>, TResult> change)
     {
         await oneAtATime.WaitAsync();
         try
         {
             var copy = items.ToList();
-            change(copy);
+            var result = change(copy);
             await SaveAsync(copy);
             items = copy;
+            return result;
         }
         finally
         {

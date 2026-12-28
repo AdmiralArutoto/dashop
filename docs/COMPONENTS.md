@@ -10,7 +10,7 @@ The [product spec](PRODUCT_SPEC.md) describes the roles, the mechanisms and the 
 
 - **Must:** needed for version 1.
 - **Should:** wanted, but version 1 works without it.
-- **Later:** only if time is left.
+- **Empty:** the page or tab opens and says that it is empty for now.
 - **Out:** not built. If it is visible in the design, it stays on screen but disabled.
 
 Items marked **(added)** are not in the design.
@@ -30,9 +30,9 @@ Items marked **(added)** are not in the design.
 | Remove user pop-up | Yes | Must |
 | Add user pop-up | No, only its button | Must |
 | Live notification pop-up (toast) | No, assignment bonus | Must |
-| Home | No, only its menu icon | Out |
-| Check mark page | No, only its menu icon | Out |
-| Admin settings: Preferences, Roles, Maintenance, ForeScout, Policies - ForeScout, Segments, Keycloak, Cache, Logs | No, only their menu items | Out |
+| Home | No, only its menu icon | Empty |
+| Checks, the check mark page | No, only its menu icon | Empty |
+| Admin settings: Preferences, Roles, Maintenance, ForeScout, Policies - ForeScout, Segments, Keycloak, Cache, Logs | No, only their menu items | Empty |
 
 ## 1. Login
 
@@ -44,12 +44,12 @@ Items marked **(added)** are not in the design.
 | 1.4 | Password field | Takes the password, with the characters hidden. Required | Must |
 | 1.5 | “Log in” button | Checks the details with the API, then opens the first page. Disabled while waiting | Must |
 | 1.6 | Error message (added) | Says “Wrong email or password”, without revealing which one was wrong | Must |
-| 1.7 | “Need help? Contact Us” | Opens an email to support | Later |
+| 1.7 | “Need help? Contact Us” | Would open an email to support. Shown but disabled | Out |
 | 1.8 | Space artwork with the white logo | Decoration on the right side | Should |
 | 1.9 | Redirect to login (added) | Sends anyone who is not logged in, or whose session has ended, back to this page | Must |
 | 1.10 | Login session (added) | After a correct login, the API creates a signed token (JWT) that says who the user is and what their role is. The browser keeps it in a cookie that page scripts can’t read, and sends it with every API call and the live connection. It lasts 1 hour from login. Then the live connection closes and the user logs in again | Must |
 | 1.11 | Stored passwords (added) | Saved only as hashes, so the data file never holds a real password | Must |
-| 1.12 | Limit on login attempts (added) | Blocks more tries for a short time after several wrong passwords | Later |
+| 1.12 | Limit on login attempts (added) | Would block more tries for a short time after several wrong passwords | Out |
 | 1.13 | One-time code (OTP) | A second login step with a code. Not in the design or the assignment | Out |
 | 1.14 | Sending email (SMTP) | Nothing needs it. An admin sets the first password, and there is no “forgot password” link | Out |
 | 1.15 | Company login (Keycloak or similar) | Common in real company products, but it would be a sixth server, and the assignment lists five | Out |
@@ -63,10 +63,10 @@ Shown on every page after login.
 | # | Component | What it does | Priority |
 | --- | --- | --- | --- |
 | 2.1 | Small logo | Branding only | Must |
-| 2.2 | Home icon | Would open Home. Disabled | Out |
+| 2.2 | Home icon | Opens Home | Empty |
 | 2.3 | Laptop icon | Opens Stations | Must |
-| 2.4 | Check mark icon | Purpose unknown, because no screen shows its page. Disabled | Out |
-| 2.5 | Gear icon | Opens Admin settings. Hidden for a regular User | Must |
+| 2.4 | Check mark icon | Opens Checks. Its purpose is unknown, because no screen shows its page, and the name is ours | Empty |
+| 2.5 | Gear icon | Opens the settings: Users for an Admin, and Preferences for a User | Must |
 | 2.6 | Active state | Blue gradient behind the icon of the current page | Must |
 
 ### Header
@@ -84,11 +84,11 @@ Shown on every page after login.
 | # | Component | What it does | Priority |
 | --- | --- | --- | --- |
 | 2.12 | Page title | Name of the current page | Must |
-| 2.13 | Breadcrumb | Home icon and page name. The Home icon does nothing, because Home is out | Must |
+| 2.13 | Breadcrumb | Home icon and page name, such as “Home / Admin settings / Users”. The Home icon opens Home. In Admin settings, the design stops at “Admin settings”. The third part is added, and “Admin settings” opens Users. For a User, it says “Settings” and opens Preferences | Must |
 
 ## 3. Message board
 
-The panel on the right side of Stations and Admin settings.
+The panel on the right side of every page after login.
 
 ### Panel
 
@@ -96,8 +96,8 @@ The panel on the right side of Stations and Admin settings.
 | --- | --- | --- | --- |
 | 3.1 | “Message board” title | Names the panel | Must |
 | 3.2 | X button | Hides the panel, same as “Hide board” | Must |
-| 3.3 | “Messages” tab | Shows the message list. Always active | Must |
-| 3.4 | “Advanced” tab | Purpose unknown. Disabled | Out |
+| 3.3 | “Messages” tab | Shows the message list. Open at first | Must |
+| 3.4 | “Advanced” tab | Purpose unknown. Opens an empty tab | Empty |
 | 3.5 | Message row | Coloured icon, text, and time as hours and minutes | Must |
 | 3.6 | Order and scrolling | The last 20, newest first. The list scrolls when it is longer than the panel | Must |
 | 3.7 | Empty state (added) | Says there are no messages yet | Must |
@@ -125,7 +125,7 @@ The board shows system messages only, as in the design. They have their own Kafk
 | --- | --- | --- | --- |
 | 4.1 | “Refresh: Every 10 s” dropdown | Reloads the open tab’s list by itself, with polling and not SignalR. Options: off, 10, 30 and 60 seconds. Stops when you leave the page | Must |
 | 4.2 | “Refresh” button | Reloads the open tab’s list now | Must |
-| 4.2a | What a reload keeps (added) | Ticked rows, search and sorting stay as they were. A station that is no longer in the list is unticked | Must |
+| 4.2a | What a reload keeps (added) | Ticked rows and the search stay as they were. A station that is no longer in the list is unticked | Must |
 | 4.2b | Other reloads (added) | The list also reloads when you switch tabs, after a release, and when a countdown ends | Must |
 | 4.3 | “Blocked Endpoints” tab | Shows stations that are blocked | Must |
 | 4.4 | “Temporary released Endpoints” tab | Shows stations that are released for now | Must |
@@ -134,13 +134,13 @@ The board shows system messages only, as in the design. They have their own Kafk
 
 | # | Component | What it does | Priority |
 | --- | --- | --- | --- |
-| 4.5 | Search field | Filters rows as you type, across all columns | Must |
+| 4.5 | Search field | Filters rows as you type, across all columns except the countdown | Must |
 | 4.6 | “Customize Columns” button | Would choose which columns are visible. Disabled | Out |
 | 4.7 | Checkbox in the header | Selects or clears all visible rows | Must |
 | 4.8 | Checkbox in a row | Selects that station for release | Must |
-| 4.9 | Arrow in a row | Would expand the row. The design does not show what is inside | Later |
-| 4.10 | “...” menu in a row | Would open actions for one station. The design does not show them | Later |
-| 4.11 | Sort arrow on a column title | Sorts by that column, and reverses on a second click. The active column is blue | Later |
+| 4.9 | Arrow in a row | Would expand the row. The design does not show what is inside. Shown but disabled | Out |
+| 4.10 | “...” menu in a row | Would open actions for one station. The design does not show them. Shown but disabled | Out |
+| 4.11 | Sort arrow on a column title | Would sort by that column. The list always has the same order | Out |
 | 4.12 | Scroll bar | Scrolls the rows while the header and release bar stay in place | Must |
 | 4.13 | Empty state (added) | Says no stations were found | Must |
 
@@ -163,6 +163,7 @@ The board shows system messages only, as in the design. They have their own Kafk
 | 4.21 | “10 Hours” button | Releases the selected stations for 10 hours. Disabled when nothing is selected | Must |
 | 4.22 | “1 hour” button | The same, for 1 hour | Must |
 | 4.23 | Both buttons on the Released tab | Restart the countdown with the chosen time | Must |
+| 4.23a | Number of stations (added) | The text says how many stations are ticked, such as “Release 2 stations for”. The search can hide ticked rows, and they are released too | Must |
 | 4.24 | Automatic return (added) | When the countdown ends, the station moves back to Blocked | Must |
 | 4.25 | Sample data (added) | About 30 made-up stations, created on first start. A few start out released, one with 2 minutes left, so the second tab isn’t empty and you can show a station returning to Blocked | Must |
 | 4.26 | Adding or editing a station by hand | Not in the design. In a real system, stations are found on the network, so nobody types them in | Out |
@@ -171,21 +172,21 @@ The board shows system messages only, as in the design. They have their own Kafk
 
 ### Settings menu
 
-Disabled items stay visible, so the menu matches the design.
+Every item opens its page, but most pages have no content yet. An Admin sees all eleven items, under the title “Admin settings”. A User sees only Preferences and Logs, under the title “Settings”.
 
 | # | Item | What it does | Priority |
 | --- | --- | --- | --- |
-| 5.1 | Preferences | Would hold general settings. Disabled | Out |
+| 5.1 | Preferences | Would hold general settings | Empty |
 | 5.2 | Users | Opens the Users page | Must |
 | 5.3 | Notifications (added) | Opens the Notifications page | Must |
-| 5.4 | Roles | Would manage roles and permissions. Disabled | Out |
-| 5.5 | Maintenance | Purpose unknown. Disabled | Out |
-| 5.6 | ForeScout | Would configure the ForeScout network security product. Disabled | Out |
-| 5.7 | Policies - ForeScout | Would manage ForeScout policies. Disabled | Out |
-| 5.8 | Segments | Would manage network segments. Disabled | Out |
-| 5.9 | KeyCloack | Would configure Keycloak, a login server. Disabled | Out |
-| 5.10 | Cahce | Would show or clear cached data. Disabled | Out |
-| 5.11 | Logs | Would show system logs. Disabled | Out |
+| 5.4 | Roles | Would manage roles and permissions | Empty |
+| 5.5 | Maintenance | Purpose unknown | Empty |
+| 5.6 | ForeScout | Would configure the ForeScout network security product | Empty |
+| 5.7 | Policies - ForeScout | Would manage ForeScout policies | Empty |
+| 5.8 | Segments | Would manage network segments | Empty |
+| 5.9 | KeyCloack | Would configure Keycloak, a login server | Empty |
+| 5.10 | Cahce | Would show or clear cached data | Empty |
+| 5.11 | Logs | Would show system logs | Empty |
 | 5.12 | Active state | Blue gradient on the current item | Must |
 
 ### Users
@@ -198,12 +199,12 @@ These are the people who log in to DASHOP, not the owners of the stations. Nothi
 | 5.14 | “Show 50” dropdown | Would set rows per page. It appears only behind the pop-ups, not on the Users screen | Out |
 | 5.15 | “Add user” button | Opens the Add user pop-up | Must |
 | 5.16 | Username, First name, Last name columns | Show the user’s details | Must |
-| 5.17 | Sort arrow on a column title | Sorts by that column | Later |
+| 5.17 | Sort arrow on a column title | Would sort by that column. The list always has the same order | Out |
 | 5.18 | “View” button under Roles | Opens a small pop-up that shows the user’s role | Must |
 | 5.19 | “View” button under Segments | Would list the user’s network segments. Disabled | Out |
 | 5.20 | Bin icon | Opens the Remove user pop-up | Must |
 | 5.21 | Pencil icon | Opens the Edit user pop-up | Must |
-| 5.22 | Protection for your own account (added) | You can’t remove the account you are logged in with, or take away its Admin role. That way, there is always at least one admin | Must |
+| 5.22 | Protection for your own account (added) | You can’t remove the account you are logged in with, or take away its Admin role. The API also refuses a change that would leave no Admin | Must |
 
 ### Edit user pop-up
 
@@ -229,7 +230,7 @@ These are the people who log in to DASHOP, not the owners of the stations. Nothi
 
 | # | Component | What it does | Priority |
 | --- | --- | --- | --- |
-| 5.32 | Red warning icon, title and question | Asks “Are you sure you want to remove?” | Must |
+| 5.32 | Red warning icon, title and question | Asks “Are you sure you want to remove israel?”. The user name is added, so that nobody removes the wrong row | Must |
 | 5.33 | “Cancel” button | Closes without removing | Must |
 | 5.34 | “Remove” button | Removes the user and updates the table | Must |
 
@@ -257,12 +258,12 @@ None of this is in the design.
 | 6.1 | Loading state | Shows that a table or button is waiting for the API | Must |
 | 6.2 | Error state | Shows a readable message when the API can’t be reached | Must |
 | 6.3 | First admin account | Created on first start, so you can log in on a clean copy. A sample User account is created with it. The README lists both logins, because even a test call from Swagger needs one | Must |
-| 6.4 | Live notification pop-up | Appears on every open page when an admin sends a notification. Info closes after 5 seconds, Warning after 10, and Critical stays until closed | Must |
-| 6.5 | Roles: Admin and User | A User sees stations, the board and pop-ups, and can release stations. Everything under Admin settings, including users and notifications, needs the Admin role. The API checks this, not only the screens | Must |
+| 6.4 | Live notification pop-up (added) | Appears at the bottom right of every open page when an admin sends a notification. It is dark and a little see-through, and its icon and label have the colour of the severity. Info closes after 5 seconds, Warning after 10, and Critical stays until closed | Must |
+| 6.5 | Roles: Admin and User | A User sees stations, the board and pop-ups, and can release stations. In the settings, a User gets only Preferences and Logs. Everything else there, including users and notifications, needs the Admin role. The API checks this, not only the screens | Must |
 | 6.6 | Phone and tablet layout | The design is for a 1920 × 1080 desktop only | Out |
 | 6.7 | Forgot password | No link in the design | Out |
 | 6.8 | Live connection | One SignalR connection per open page carries both pop-ups and board messages. If it drops, it keeps trying to reconnect, and then the board reloads its list so nothing is missed | Must |
-| 6.9 | Access changes apply at the next action | The API checks the account on every call, so removing a user or changing their role takes effect at that user’s next action, not only when their session ends | Must |
+| 6.9 | Access changes apply at once | An open page notices the change through the message board. The API also checks the account on every call, so the change takes effect at that user’s next action at the latest, not only when their session ends | Must |
 
 ## Build order
 
@@ -272,14 +273,13 @@ Step 2 completes the assignment, including its bonus, and step 4 completes versi
 2. Everything in Docker with one command, the assignment’s stop-and-restart test, and the README
 3. Stations, Users and the two roles
 4. The message board, with system messages arriving live
-5. Items marked Later, if there is time
 
 ## Still to decide
 
 Each point has a default that will be used unless you change it.
 
-1. **First page after login.** Default: Stations, and Notifications until Stations exists. Home can’t be it, because it is out.
+1. **First page after login.** Default: Stations. Home can’t be it, because it is empty.
 2. **“Faculty” column.** The values look like block reasons. Default: keep the title from the design.
 3. **Spelling.** “Cahce”, “KeyCloack” and “Temporary released Endpoints” look like mistakes. Default: use “Cache”, “Keycloak” and “Temporarily released endpoints”.
 4. **Warning pop-ups.** The assignment says when Info and Critical close, but not Warning. Default: after 10 seconds.
-5. **What a regular User can do.** Default: everything on Stations, including releasing, and nothing in Admin settings.
+5. **What a regular User can do.** Default: everything on Stations, including releasing, and only Preferences and Logs in the settings.

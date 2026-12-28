@@ -1,6 +1,8 @@
 import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { LiveConnection } from '../core/live-connection';
+import { Session } from '../core/session';
 import { Header } from './header';
 import { PopUps } from './pop-ups';
 import { SideMenu } from './side-menu';
@@ -41,10 +43,20 @@ import { SideMenu } from './side-menu';
   `,
 })
 export class Frame {
-  // The frame is on screen exactly as long as someone is logged in, and so is the live connection.
   constructor() {
+    const session = inject(Session);
     const liveConnection = inject(LiveConnection);
+
+    // The frame is on screen exactly as long as someone is logged in, and so is the live connection.
     liveConnection.start();
     inject(DestroyRef).onDestroy(() => liveConnection.stop());
+
+    // "Success" means that an account was changed. It can be the one on this screen,
+    // with a new role or name, or removed.
+    liveConnection.systemMessages.pipe(takeUntilDestroyed()).subscribe((message) => {
+      if (message.kind === 'Success') {
+        session.load();
+      }
+    });
   }
 }

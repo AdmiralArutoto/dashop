@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 import { requireAdmin, requireLogin, requireVisitor } from './core/guards';
 import { Session } from './core/session';
+import { SETTINGS_PAGES } from './layout/settings-pages';
 
 export const routes: Routes = [
   {
@@ -15,11 +16,18 @@ export const routes: Routes = [
     canActivate: [requireLogin],
     loadComponent: () => import('./layout/frame').then((m) => m.Frame),
     children: [
+      { path: '', pathMatch: 'full', redirectTo: 'stations' },
       {
-        path: '',
-        pathMatch: 'full',
-        // Until the Stations page is built (task 11), an Admin starts on Notifications.
-        redirectTo: () => (inject(Session).isAdmin() ? '/admin/notifications' : '/stations'),
+        path: 'home',
+        title: 'Home - DASHOP',
+        data: { name: 'Home' },
+        loadComponent: () => import('./pages/empty/empty-page').then((m) => m.EmptyPage),
+      },
+      {
+        path: 'checks',
+        title: 'Checks - DASHOP',
+        data: { name: 'Checks' },
+        loadComponent: () => import('./pages/empty/empty-page').then((m) => m.EmptyPage),
       },
       {
         path: 'stations',
@@ -27,17 +35,20 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/stations/stations').then((m) => m.Stations),
       },
       {
-        path: 'admin',
-        canActivate: [requireAdmin],
-        loadComponent: () => import('./layout/admin-settings').then((m) => m.AdminSettings),
+        path: 'settings',
+        loadComponent: () => import('./layout/settings').then((m) => m.Settings),
         children: [
-          { path: '', pathMatch: 'full', redirectTo: 'notifications' },
           {
-            path: 'notifications',
-            title: 'Notifications - DASHOP',
-            loadComponent: () =>
-              import('./pages/notifications/notifications').then((m) => m.Notifications),
+            path: '',
+            pathMatch: 'full',
+            redirectTo: () => (inject(Session).isAdmin() ? 'users' : 'preferences'),
           },
+          ...SETTINGS_PAGES.map(({ path, name, forUsers, load }) => ({
+            path,
+            title: `${name} - DASHOP`,
+            canActivate: forUsers ? [] : [requireAdmin],
+            loadComponent: load ?? (() => import('./layout/empty-card').then((m) => m.EmptyCard)),
+          })),
         ],
       },
     ],

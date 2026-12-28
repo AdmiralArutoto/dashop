@@ -1,0 +1,101 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+section > .failure {
+  margin: 0 20px 24px;
+}
+
+/* Wide enough for all columns. On a smaller screen, the table scrolls sideways. */
+table {
+  min-width: 660px;
+}
+
+th:nth-child(1) {
+  width: 128px;
+}
+
+th:nth-child(2) {
+  width: 113px;
+}
+
+th:nth-child(3) {
+  width: 110px;
+}
+
+th:nth-child(4) {
+  width: 96px;
+}
+
+/* The bin and the pencil */
+td:nth-child(6) {
+  width: 108px;
+}
+
+.pill {
+  margin-left: 7px;
+  background: var(--gradient-primary);
+  color: var(--color-surface);
+}
+
+/* Opens below its button. */
+.role {
+  position-area: bottom;
+  inset: auto;
+  margin: 6px 0 0;
+  padding: 8px 14px;
+  border: var(--border-divider);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-navbar);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-right: -4px;
+}
+
+.actions button {
+  display: grid;
+  padding: 4px;
+}
+
+.question {
+  display: grid;
+  justify-items: center;
+  width: 512px;
+  padding: 43px 64px;
+  text-align: center;
+}
+
+.question app-icon {
+  color: var(--color-danger);
+}
+
+.question h2 {
+  margin-top: 18px;
+  font: var(--font-question-title);
+}
+
+.question p {
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+
+strong {
+  font-weight: 600;
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 26px;
+}
