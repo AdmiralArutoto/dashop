@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Session } from '../core/session';
 import { Icon } from './icon';
@@ -6,21 +6,16 @@ import { MessageBoard } from './message-board';
 import { SETTINGS_PAGES } from './settings-pages';
 import { TitleBar } from './title-bar';
 
-// Surrounds every page of Admin settings: the title and the menu on the left.
+// Surrounds every settings page: the title and the menu on the left. Both depend on the role.
 @Component({
-  selector: 'app-admin-settings',
+  selector: 'app-settings',
   imports: [Icon, MessageBoard, RouterLink, RouterLinkActive, RouterOutlet, TitleBar],
   template: `
-    <app-title-bar heading="Admin settings" [page]="openPage()" />
+    <app-title-bar [heading]="heading()" [page]="openPage()?.name ?? ''" />
     <div class="columns">
-      <nav aria-label="Admin settings">
-        @for (page of pages; track page.path) {
-          <a
-            [routerLink]="page.path"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            (isActiveChange)="$event && openPage.set(page.name)"
-          >
+      <nav [attr.aria-label]="heading()">
+        @for (page of pages(); track page.path) {
+          <a [routerLink]="page.path" routerLinkActive="active" ariaCurrentWhenActive="page">
             <app-icon [name]="page.icon" />{{ page.name }}
           </a>
         }
@@ -80,19 +75,28 @@ import { TitleBar } from './title-bar';
     }
   `,
 })
-export class AdminSettings {
-  protected readonly pages = SETTINGS_PAGES;
-  // The name of the open page, for the breadcrumb. Each link of the menu reports when it becomes active.
-  protected readonly openPage = signal('');
+export class Settings {
+  private readonly session = inject(Session);
+  private readonly router = inject(Router);
+
+  protected readonly heading = computed(() =>
+    this.session.isAdmin() ? 'Admin settings' : 'Settings',
+  );
+  protected readonly pages = computed(() =>
+    SETTINGS_PAGES.filter((page) => page.forUsers || this.session.isAdmin()),
+  );
+  // The page that belongs to the address. Runs again after every navigation.
+  protected readonly openPage = computed(() => {
+    const address = this.router.lastSuccessfulNavigation()?.finalUrl?.toString();
+    return SETTINGS_PAGES.find((page) => address === '/settings/' + page.path);
+  });
 
   constructor() {
-    const session = inject(Session);
-    const router = inject(Router);
-
-    // Runs again whenever the session changes. Someone who is no longer an Admin has to leave.
+    // The role can change while a page is open. Then a page that is only for admins has to be left.
     effect(() => {
-      if (session.user() && !session.isAdmin()) {
-        router.navigateByUrl('/stations');
+      const page = this.openPage();
+      if (this.session.user() && page && !this.pages().includes(page)) {
+        this.router.navigateByUrl('/settings');
       }
     });
   }

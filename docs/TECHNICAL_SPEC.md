@@ -163,7 +163,7 @@ The three secrets come from a `.env` file, which git ignores. `.env.example` lis
 
 ### nginx
 
-- Any path that is not a file returns `index.html`, so a deep link such as `/admin/users` works.
+- Any path that is not a file returns `index.html`, so a deep link such as `/settings/users` works.
 - `/api/` and `/hubs/` go to `http://api:8080`. The browser therefore sees one address, the session cookie works, and no CORS setup is needed.
 - `/hubs/` also passes on the WebSocket `Upgrade` and `Connection` headers.
 - The API address is held in a variable, with `resolver 127.0.0.11 valid=5s;`. Without this, nginx looks up the `api` name only once, and it loses the API when its container is replaced.
@@ -333,18 +333,19 @@ For each message, in this order:
 | --- | --- | --- |
 | `/login` | Login | Anyone |
 | `/stations` | Stations. The first page after login | Logged in |
-| `/admin/users` | Users | Admin |
-| `/admin/notifications` | Notifications | Admin |
+| `/settings/users` | Users | Admin |
+| `/settings/notifications` | Notifications | Admin |
 | `/home`, `/checks` | Empty pages | Logged in |
-| `/admin/roles`, `/admin/logs` and seven more | Empty settings pages | Admin |
+| `/settings/preferences`, `/settings/logs` | Empty settings pages | Logged in |
+| `/settings/roles` and six more | Empty settings pages | Admin |
 
-The settings menu and its routes both come from the list in `layout/settings-pages.ts`. Every page in that list is empty until it gets a route of its own.
+The settings menu and its routes both come from the list in `layout/settings-pages.ts`. A page is only for admins unless the list says `forUsers`, and it is empty until the list says how to `load` it. `/settings` itself opens Users for an Admin and Preferences for a User.
 
 - **Coding rules:** `web/CLAUDE.md`, from Angular itself.
 - **State:** signals. What several parts share is in a service, such as the session and the message board. What only one page needs stays in that page. No state library.
-- **Session:** on start, the app calls `GET /api/auth/me` once, before the first page opens. A guard sends a visitor without a session to `/login`, and a User away from `/admin`.
+- **Session:** on start, the app calls `GET /api/auth/me` once, before the first page opens. A guard sends a visitor without a session to `/login`. Another one sends a User from the settings pages for admins to `/settings`.
 - **401:** one HTTP interceptor clears the session, stops the live connection and opens `/login`. It ignores the login call itself.
-- **403:** the role was taken away. The interceptor loads the session again, and Admin settings opens Stations for someone who is no longer an Admin.
+- **403:** the role was taken away. The interceptor loads the session again. Someone who is no longer an Admin then sees the settings of a User, and leaves a page that is only for admins.
 - **Changed accounts:** when a `Success` message arrives, every open page loads its session again. A new role or a removed account then shows at once, and not only at the next action.
 - **Loading, empty and error:** every list shows all three states.
 - **Refresh on Stations:** one timer in the page, once a second. It moves the countdowns on, and it reloads the list when the interval is over or a countdown has ended. It stops when the page closes. Ticked rows, search and sorting stay.
@@ -404,7 +405,7 @@ One task at a time, in this order. Each task ends with its check passing, and th
 | 9 | Two Dockerfiles, nginx, `api` and `web` in compose, and `.env.example` | In a new folder, `git clone`, a filled-in `.env` and `docker compose up --build` give a working system | ST-5, G-3, F-2, DC-1, DC-2, SUB-1 |
 | 10 | Break test and README | The README has everything in SUB-2 | ST-6, SUB-2 |
 | 11 | Stations: API and page | A release moves stations, and one returns by itself | |
-| 12 | Users: API and page, and the User role on screen | A User can't open Admin settings, and calling the API directly returns 403 | |
+| 12 | Users: API and page, and the User role on screen | A User can't open Users or Notifications, and calling the API directly returns 403 | |
 | 13 | System messages and the message board | A release in one browser shows on the board in another | |
 | 14 | Items marked Later | | EX-1 |
 

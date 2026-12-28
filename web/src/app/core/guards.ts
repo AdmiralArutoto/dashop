@@ -7,8 +7,9 @@ import { Session } from './session';
 export const requireLogin: CanActivateFn = () =>
   inject(Session).user() ? true : inject(Router).parseUrl('/login');
 
+// For the settings pages that are only for admins. A User gets to their own settings instead.
 export const requireAdmin: CanActivateFn = () =>
-  inject(Session).isAdmin() ? true : inject(Router).parseUrl('/stations');
+  inject(Session).isAdmin() ? true : inject(Router).parseUrl('/settings');
 
 // Someone who is logged in doesn't need the Login page.
 export const requireVisitor: CanActivateFn = () =>

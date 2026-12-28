@@ -1,5 +1,7 @@
+import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
 import { requireAdmin, requireLogin, requireVisitor } from './core/guards';
+import { Session } from './core/session';
 import { SETTINGS_PAGES } from './layout/settings-pages';
 
 export const routes: Routes = [
@@ -33,28 +35,19 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/stations/stations').then((m) => m.Stations),
       },
       {
-        path: 'admin',
-        canActivate: [requireAdmin],
-        loadComponent: () => import('./layout/admin-settings').then((m) => m.AdminSettings),
+        path: 'settings',
+        loadComponent: () => import('./layout/settings').then((m) => m.Settings),
         children: [
-          { path: '', pathMatch: 'full', redirectTo: 'users' },
           {
-            path: 'users',
-            title: 'Users - DASHOP',
-            loadComponent: () => import('./pages/users/users').then((m) => m.Users),
+            path: '',
+            pathMatch: 'full',
+            redirectTo: () => (inject(Session).isAdmin() ? 'users' : 'preferences'),
           },
-          {
-            path: 'notifications',
-            title: 'Notifications - DASHOP',
-            loadComponent: () =>
-              import('./pages/notifications/notifications').then((m) => m.Notifications),
-          },
-          // All other settings pages are empty. Angular takes the first route that fits,
-          // so to build one of them, add its own route above.
-          ...SETTINGS_PAGES.map(({ path, name }) => ({
+          ...SETTINGS_PAGES.map(({ path, name, forUsers, load }) => ({
             path,
             title: `${name} - DASHOP`,
-            loadComponent: () => import('./layout/empty-card').then((m) => m.EmptyCard),
+            canActivate: forUsers ? [] : [requireAdmin],
+            loadComponent: load ?? (() => import('./layout/empty-card').then((m) => m.EmptyCard)),
           })),
         ],
       },

@@ -67,7 +67,7 @@ Shown on every page after login.
 | 2.2 | Home icon | Opens Home | Empty |
 | 2.3 | Laptop icon | Opens Stations | Must |
 | 2.4 | Check mark icon | Opens Checks. Its purpose is unknown, because no screen shows its page, and the name is ours | Empty |
-| 2.5 | Gear icon | Opens Admin settings. Hidden for a regular User | Must |
+| 2.5 | Gear icon | Opens the settings: Users for an Admin, and Preferences for a User | Must |
 | 2.6 | Active state | Blue gradient behind the icon of the current page | Must |
 
 ### Header
@@ -85,7 +85,7 @@ Shown on every page after login.
 | # | Component | What it does | Priority |
 | --- | --- | --- | --- |
 | 2.12 | Page title | Name of the current page | Must |
-| 2.13 | Breadcrumb | Home icon and page name, such as “Home / Admin settings / Users”. The Home icon opens Home. In Admin settings, the design stops at “Admin settings”. The third part is added, and “Admin settings” opens Users | Must |
+| 2.13 | Breadcrumb | Home icon and page name, such as “Home / Admin settings / Users”. The Home icon opens Home. In Admin settings, the design stops at “Admin settings”. The third part is added, and “Admin settings” opens Users. For a User, it says “Settings” and opens Preferences | Must |
 
 ## 3. Message board
 
@@ -173,7 +173,7 @@ The board shows system messages only, as in the design. They have their own Kafk
 
 ### Settings menu
 
-Every item opens its page, but most pages have no content yet.
+Every item opens its page, but most pages have no content yet. An Admin sees all eleven items, under the title “Admin settings”. A User sees only Preferences and Logs, under the title “Settings”.
 
 | # | Item | What it does | Priority |
 | --- | --- | --- | --- |
@@ -260,7 +260,7 @@ None of this is in the design.
 | 6.2 | Error state | Shows a readable message when the API can’t be reached | Must |
 | 6.3 | First admin account | Created on first start, so you can log in on a clean copy. A sample User account is created with it. The README lists both logins, because even a test call from Swagger needs one | Must |
 | 6.4 | Live notification pop-up | Appears on every open page when an admin sends a notification. Info closes after 5 seconds, Warning after 10, and Critical stays until closed | Must |
-| 6.5 | Roles: Admin and User | A User sees stations, the board and pop-ups, and can release stations. Everything under Admin settings, including users and notifications, needs the Admin role. The API checks this, not only the screens | Must |
+| 6.5 | Roles: Admin and User | A User sees stations, the board and pop-ups, and can release stations. In the settings, a User gets only Preferences and Logs. Everything else there, including users and notifications, needs the Admin role. The API checks this, not only the screens | Must |
 | 6.6 | Phone and tablet layout | The design is for a 1920 × 1080 desktop only | Out |
 | 6.7 | Forgot password | No link in the design | Out |
 | 6.8 | Live connection | One SignalR connection per open page carries both pop-ups and board messages. If it drops, it keeps trying to reconnect, and then the board reloads its list so nothing is missed | Must |
@@ -284,4 +284,4 @@ Each point has a default that will be used unless you change it.
 2. **“Faculty” column.** The values look like block reasons. Default: keep the title from the design.
 3. **Spelling.** “Cahce”, “KeyCloack” and “Temporary released Endpoints” look like mistakes. Default: use “Cache”, “Keycloak” and “Temporarily released endpoints”.
 4. **Warning pop-ups.** The assignment says when Info and Critical close, but not Warning. Default: after 10 seconds.
-5. **What a regular User can do.** Default: everything on Stations, including releasing, and nothing in Admin settings.
+5. **What a regular User can do.** Default: everything on Stations, including releasing, and only Preferences and Logs in the settings.

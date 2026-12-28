@@ -15,7 +15,7 @@ import { Icon } from './icon';
           <a routerLink="/home" aria-label="Home"><app-icon name="home" [size]="14" /></a>
         </li>
         @if (page()) {
-          <!-- A dot is the address that this title bar belongs to, such as /admin. -->
+          <!-- A dot is the address that this title bar belongs to, such as /settings. -->
           <li>
             <a routerLink=".">{{ heading() }}</a>
           </li>

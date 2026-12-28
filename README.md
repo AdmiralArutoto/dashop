@@ -51,9 +51,9 @@ Two accounts exist from the first start:
 
 **Try it:** log in as the admin in one window and as the user in another. The second one has to be a private window or a different browser, because all normal windows of a browser share one login.
 
-- Open the gear icon and then Notifications as the admin, and send a notification. It pops up in both browsers.
-- Release a station as the user. The message board shows it in both browsers.
-- Change the role of the user to Admin. The gear icon appears in the other browser.
+- Open the gear icon and then Notifications as the admin, and send a notification. It pops up in both windows.
+- Release a station as the user. The message board shows it in both windows.
+- Open the gear icon as the user. "Settings" has two pages. Then change the role of the user to Admin in the other window: it becomes "Admin settings", with all eleven pages.
 
 ### Stop it
 

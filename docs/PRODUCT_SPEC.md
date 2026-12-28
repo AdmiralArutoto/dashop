@@ -33,7 +33,7 @@ Version 1 builds the assignment’s notification flow first, with live pop-ups, 
 
 ## Users and roles
 
-DASHOP has two roles. An Admin can do everything, and a User can do everything except Admin settings.
+DASHOP has two roles. An Admin can do everything. A User can do everything except send notifications, manage users and open the other settings pages for admins.
 
 Users are the people who log in to DASHOP. They are not the owners of the stations, and nothing links a user to a station.
 
@@ -44,12 +44,13 @@ Users are the people who log in to DASHOP. They are not the owners of the statio
 | Release stations | Yes | Yes |
 | See the message board | Yes | Yes |
 | Get notification pop-ups | Yes | Yes |
-| Open Admin settings | Yes | No |
+| Open Preferences and Logs in the settings | Yes | Yes |
+| Open all other settings pages | Yes | No |
 | Send notifications and see their table | Yes | No |
 | Add, edit and remove users | Yes | No |
 
 - The API checks the role on every call. Hiding a button is not the protection.
-- A User doesn’t see the gear icon that opens Admin settings.
+- The gear icon opens the settings for both roles. An Admin sees “Admin settings” with all eleven pages. A User sees “Settings” with only Preferences and Logs.
 - The first start creates one Admin account and one sample User account, so a clean copy can be used at once. The README lists both logins.
 - Nobody can remove their own account or take away their own Admin role. The API also refuses a change that would leave no Admin, because two admins could remove each other at the same moment.
 - A role change applies at once on an open page, and at the latest at the user’s next action.
@@ -64,11 +65,11 @@ Port 5000 also reaches the API directly. It is for testing the API by hand, and 
 
 ## Screens
 
-Version 1 has four screens with content, plus a board and a pop-up that sit on top of them. Everyone lands on Stations after login, and only an Admin can open Admin settings.
+Version 1 has four screens with content, plus a board and a pop-up that sit on top of them. Everyone lands on Stations after login. Both roles can open the settings, but a User gets only two of the pages there.
 
 ![Everyone lands on Stations, and only an Admin can open Admin settings](diagrams/2-screen-map.png)
 
-The picture leaves out the empty pages. The message board is on those too.
+The picture is from the planning. It leaves out the empty pages, and it shows the settings for admins only. The message board is on every page after login.
 
 Logging out, or a session that has ended, leads back to Login.
 
@@ -80,7 +81,8 @@ Logging out, or a session that has ended, leads back to Login.
 | Admin settings: Users | Search, “Add user”, users table, role view, and pop-ups to add, edit and remove | Admin | Must |
 | Admin settings: Notifications | Title, content and severity fields, “Send”, “Show messages” and a table of the last 20 | Admin | Must |
 | Home, Checks | The text “This page is empty for now” | Admin and User | Empty |
-| Admin settings: the other nine pages | The same text | Admin | Empty |
+| Settings: Preferences, Logs | The same text | Admin and User | Empty |
+| Admin settings: the other seven pages | The same text | Admin | Empty |
 | Message board | Side panel with the last 20 system messages, on every page after login | Admin and User | Must |
 | Notification pop-up | Title and content, coloured by severity, on every screen after login | Admin and User | Must |
 
@@ -270,7 +272,7 @@ Each point has a default that applies unless it is changed.
 2. **“Faculty” column.** Its values look like block reasons. Default: keep the title from the design.
 3. **Spelling in the design.** Default: “Cache”, “Keycloak” and “Temporarily released endpoints”.
 4. **Warning pop-ups.** The assignment gives no time for them. Default: 10 seconds.
-5. **What a User can do.** Default: everything on Stations, including releasing, and nothing in Admin settings.
+5. **What a User can do.** Default: everything on Stations, including releasing, and only Preferences and Logs in the settings.
 6. **Reloading the notifications table.** Default: only “Show messages” loads it, as the assignment describes.
 7. **Changing a password.** Default: not in version 1. An admin removes the user and adds them again.
 8. **Redis is down.** Default: messages wait in Kafka and are saved once Redis is back.
