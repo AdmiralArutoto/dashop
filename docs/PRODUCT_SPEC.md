@@ -22,11 +22,13 @@ Version 1 builds the assignment’s notification flow first, with live pop-ups, 
 | Message board | The last 20 system messages, arriving live | Must |
 | Smaller extras | Column sorting, the row arrow and “...” menu, the “Contact Us” link, and a limit on login attempts | Later |
 | Two copies of the API | The assignment’s extra task: run two copies of the API, then find, explain and fix what breaks | Later |
-| Not built | Home, the check mark page, nine other settings pages, the language switch, the “Advanced” tab, “Customize Columns”, phone layout, forgot password, one-time codes, email and company login | Out |
+| Empty pages | Home, Checks (the check mark), nine other settings pages and the “Advanced” tab. They open, but have no content yet | Empty |
+| Not built | The language switch, “Customize Columns”, phone layout, forgot password, one-time codes, email and company login | Out |
 
 - **Must:** needed for version 1.
 - **Should:** wanted, but version 1 works without it.
 - **Later:** built only if time is left.
+- **Empty:** the page or tab opens and says that it is empty for now.
 - **Out:** not built. If the design shows it, it stays on screen but disabled.
 
 ## Users and roles
@@ -62,20 +64,24 @@ Port 5000 also reaches the API directly. It is for testing the API by hand, and 
 
 ## Screens
 
-Version 1 has four screens, plus a board and a pop-up that sit on top of them. Everyone lands on Stations after login, and only an Admin can open Admin settings.
+Version 1 has four screens with content, plus a board and a pop-up that sit on top of them. Everyone lands on Stations after login, and only an Admin can open Admin settings.
 
 ![Everyone lands on Stations, and only an Admin can open Admin settings](diagrams/2-screen-map.png)
+
+The picture leaves out the empty pages. The message board is on those too.
 
 Logging out, or a session that has ended, leads back to Login.
 
 | Screen | Main components | Who sees it | Priority |
 | --- | --- | --- | --- |
 | Login | Email and password fields, “Log in” button, error message | Everyone | Must |
-| Page frame | Side menu, header with name, role and “Log out”, “Hide board” button, page title and breadcrumb | Admin and User | Must |
+| Page frame | Side menu, header with name, role and “Log out”, “Hide board” button, page title and a breadcrumb with links | Admin and User | Must |
 | Stations | Refresh controls, two tabs, search, table with checkboxes, release bar with “10 Hours” and “1 hour” | Admin and User | Must |
 | Admin settings: Users | Search, “Add user”, users table, role view, and pop-ups to add, edit and remove | Admin | Must |
 | Admin settings: Notifications | Title, content and severity fields, “Send”, “Show messages” and a table of the last 20 | Admin | Must |
-| Message board | Side panel with the last 20 system messages, on Stations and Admin settings | Admin and User | Must |
+| Home, Checks | The text “This page is empty for now” | Admin and User | Empty |
+| Admin settings: the other nine pages | The same text | Admin | Empty |
+| Message board | Side panel with the last 20 system messages, on every page after login | Admin and User | Must |
 | Notification pop-up | Title and content, coloured by severity, on every screen after login | Admin and User | Must |
 
 The [components list](COMPONENTS.md) describes every element of these screens, including the ones that are visible but disabled.
@@ -137,7 +143,7 @@ Because the two kinds are kept apart, a busy day of station releases can’t pus
 | A user was added, changed or removed | A success message | Green check mark |
 | An action failed, such as a release | An error message | Red |
 
-- The board is a side panel on Stations and Admin settings. “Hide board” in the header, or the X on the panel, hides it.
+- The board is a side panel on every page after login. “Hide board” in the header, or the X on the panel, hides it.
 - It shows the last 20 system messages, newest first. Each has an icon, a text and the time in hours and minutes.
 - A new message appears at the top as it happens, on every open screen, with no reload.
 - Every logged-in user sees the same board.
@@ -241,7 +247,7 @@ These choices were made while planning. Each one has its reason next to it.
 | The API checks the account on every call | Removing a user or changing a role then takes effect at the user’s next action at the latest, not when the session ends |
 | No one-time codes, email, company login or forgot password | None is in the design or the assignment, and each needs another server or secret |
 | Pop-ups close after 5 seconds for Info and 10 for Warning. Critical stays open | The assignment sets Info and Critical, and Warning sits between them |
-| Parts that are out stay visible but disabled | The screens then match the design |
+| Parts that are out stay visible but disabled. Pages and tabs without content open anyway | The screens then match the design, and everything that looks like a page or a tab opens |
 | The graded flow is built first | The project can be submitted after step 2, whatever happens later |
 
 ## Build order

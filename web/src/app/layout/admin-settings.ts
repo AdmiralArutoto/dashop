@@ -1,8 +1,9 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Session } from '../core/session';
 import { Icon } from './icon';
 import { MessageBoard } from './message-board';
+import { SETTINGS_PAGES } from './settings-pages';
 import { TitleBar } from './title-bar';
 
 // Surrounds every page of Admin settings: the title and the menu on the left.
@@ -10,17 +11,18 @@ import { TitleBar } from './title-bar';
   selector: 'app-admin-settings',
   imports: [Icon, MessageBoard, RouterLink, RouterLinkActive, RouterOutlet, TitleBar],
   template: `
-    <app-title-bar heading="Admin settings" />
+    <app-title-bar heading="Admin settings" [page]="openPage()" />
     <div class="columns">
       <nav aria-label="Admin settings">
-        @for (item of items; track item.label) {
-          @if (item.link) {
-            <a [routerLink]="item.link" routerLinkActive="active" ariaCurrentWhenActive="page">
-              <app-icon [name]="item.icon" />{{ item.label }}
-            </a>
-          } @else {
-            <button type="button" disabled><app-icon [name]="item.icon" />{{ item.label }}</button>
-          }
+        @for (page of pages; track page.path) {
+          <a
+            [routerLink]="page.path"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (isActiveChange)="$event && openPage.set(page.name)"
+          >
+            <app-icon [name]="page.icon" />{{ page.name }}
+          </a>
         }
       </nav>
       <div class="page">
@@ -52,8 +54,7 @@ import { TitleBar } from './title-bar';
       margin-right: 28px;
     }
 
-    a,
-    button {
+    a {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -80,20 +81,9 @@ import { TitleBar } from './title-bar';
   `,
 })
 export class AdminSettings {
-  // Items without a link are in the design, but not built.
-  protected readonly items: { label: string; icon: string; link?: string }[] = [
-    { label: 'Preferences', icon: 'gear' },
-    { label: 'Users', icon: 'users', link: '/admin/users' },
-    { label: 'Notifications', icon: 'message', link: '/admin/notifications' },
-    { label: 'Roles', icon: 'shield' },
-    { label: 'Maintenance', icon: 'maintenance' },
-    { label: 'ForeScout', icon: 'forescout' },
-    { label: 'Policies - ForeScout', icon: 'policies' },
-    { label: 'Segments', icon: 'segments' },
-    { label: 'Keycloak', icon: 'keycloak' },
-    { label: 'Cache', icon: 'cache' },
-    { label: 'Logs', icon: 'logs' },
-  ];
+  protected readonly pages = SETTINGS_PAGES;
+  // The name of the open page, for the breadcrumb. Each link of the menu reports when it becomes active.
+  protected readonly openPage = signal('');
 
   constructor() {
     const session = inject(Session);

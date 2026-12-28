@@ -102,8 +102,8 @@ Each feature has its own folder, with its controller, its logic and its data typ
 
 | Path | What it holds |
 | --- | --- |
-| `src/app/pages/` | One folder per page: login, notifications, stations, users |
-| `src/app/layout/` | What surrounds every page: page frame, message board, pop-ups |
+| `src/app/pages/` | One folder per page: login, notifications, stations, users, and `empty` for Home and Checks |
+| `src/app/layout/` | What surrounds every page: page frame, message board, pop-ups. Also the card that stands in for an empty page |
 | `src/app/core/` | What every page uses: session, guards, interceptor, live connection |
 | `src/tokens.css` | The design's colours, fonts and sizes, copied from `docs/design` |
 | `proxy.conf.json` | Passes API calls to the API in development |
@@ -335,6 +335,10 @@ For each message, in this order:
 | `/stations` | Stations. The first page after login | Logged in |
 | `/admin/users` | Users | Admin |
 | `/admin/notifications` | Notifications | Admin |
+| `/home`, `/checks` | Empty pages | Logged in |
+| `/admin/roles`, `/admin/logs` and seven more | Empty settings pages | Admin |
+
+The settings menu and its routes both come from the list in `layout/settings-pages.ts`. Every page in that list is empty until it gets a route of its own.
 
 - **Coding rules:** `web/CLAUDE.md`, from Angular itself.
 - **State:** signals. What several parts share is in a service, such as the session and the message board. What only one page needs stays in that page. No state library.

@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Board } from '../core/board';
 import { Icon } from './icon';
 
-// The panel on the right of Stations and Admin settings. It shows what the system did.
+// The panel on the right of every page after login. It shows what the system did.
 @Component({
   selector: 'app-message-board',
   imports: [DatePipe, Icon],
@@ -18,34 +18,52 @@ import { Icon } from './icon';
         </div>
 
         <div class="tabs">
-          <button type="button" class="tab" aria-pressed="true">Messages</button>
-          <button type="button" class="tab" disabled>Advanced</button>
+          <button
+            type="button"
+            class="tab"
+            [attr.aria-pressed]="tab() === 'messages'"
+            (click)="tab.set('messages')"
+          >
+            Messages
+          </button>
+          <button
+            type="button"
+            class="tab"
+            [attr.aria-pressed]="tab() === 'advanced'"
+            (click)="tab.set('advanced')"
+          >
+            Advanced
+          </button>
         </div>
 
-        @if (board.loadFailed()) {
-          <p class="failure" role="alert">The messages can't be loaded right now.</p>
-        }
-
-        <!-- A "log" is read out by a screen reader whenever something is added. -->
-        <div class="messages" role="log" tabindex="0" aria-label="System messages">
-          @if (board.messages(); as messages) {
-            <ul>
-              @for (message of messages; track message.id) {
-                <li [class]="message.kind">
-                  <span class="tile"><app-icon [name]="icons[message.kind]" [size]="20" /></span>
-                  <span dir="auto">{{ message.text }}</span>
-                  <time [attr.datetime]="message.createdAt">
-                    {{ message.createdAt | date: 'HH:mm' }}
-                  </time>
-                </li>
-              } @empty {
-                <li>There are no messages yet</li>
-              }
-            </ul>
-          } @else if (!board.loadFailed()) {
-            <p>Loading…</p>
+        @if (tab() === 'messages') {
+          @if (board.loadFailed()) {
+            <p class="failure" role="alert">The messages can't be loaded right now.</p>
           }
-        </div>
+
+          <!-- A "log" is read out by a screen reader whenever something is added. -->
+          <div class="messages" role="log" tabindex="0" aria-label="System messages">
+            @if (board.messages(); as messages) {
+              <ul>
+                @for (message of messages; track message.id) {
+                  <li [class]="message.kind">
+                    <span class="tile"><app-icon [name]="icons[message.kind]" [size]="20" /></span>
+                    <span dir="auto">{{ message.text }}</span>
+                    <time [attr.datetime]="message.createdAt">
+                      {{ message.createdAt | date: 'HH:mm' }}
+                    </time>
+                  </li>
+                } @empty {
+                  <li>There are no messages yet</li>
+                }
+              </ul>
+            } @else if (!board.loadFailed()) {
+              <p>Loading…</p>
+            }
+          </div>
+        } @else {
+          <p>This tab is empty for now</p>
+        }
       </section>
     }
   `,
@@ -67,7 +85,7 @@ import { Icon } from './icon';
 
     .top,
     .tabs,
-    .failure {
+    section > p {
       margin: 0 20px;
     }
 
@@ -88,7 +106,7 @@ import { Icon } from './icon';
       border-bottom: var(--border-divider);
     }
 
-    .tab[aria-pressed] {
+    .tab:first-child {
       padding: 0 21px;
     }
 
@@ -141,5 +159,6 @@ import { Icon } from './icon';
 })
 export class MessageBoard {
   protected readonly board = inject(Board);
+  protected readonly tab = signal<'messages' | 'advanced'>('messages');
   protected readonly icons = { Released: 'laptop', Success: 'check-circle', Error: 'warning' };
 }

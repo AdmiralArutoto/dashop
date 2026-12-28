@@ -11,6 +11,7 @@ The [product spec](PRODUCT_SPEC.md) describes the roles, the mechanisms and the 
 - **Must:** needed for version 1.
 - **Should:** wanted, but version 1 works without it.
 - **Later:** only if time is left.
+- **Empty:** the page or tab opens and says that it is empty for now.
 - **Out:** not built. If it is visible in the design, it stays on screen but disabled.
 
 Items marked **(added)** are not in the design.
@@ -30,9 +31,9 @@ Items marked **(added)** are not in the design.
 | Remove user pop-up | Yes | Must |
 | Add user pop-up | No, only its button | Must |
 | Live notification pop-up (toast) | No, assignment bonus | Must |
-| Home | No, only its menu icon | Out |
-| Check mark page | No, only its menu icon | Out |
-| Admin settings: Preferences, Roles, Maintenance, ForeScout, Policies - ForeScout, Segments, Keycloak, Cache, Logs | No, only their menu items | Out |
+| Home | No, only its menu icon | Empty |
+| Checks, the check mark page | No, only its menu icon | Empty |
+| Admin settings: Preferences, Roles, Maintenance, ForeScout, Policies - ForeScout, Segments, Keycloak, Cache, Logs | No, only their menu items | Empty |
 
 ## 1. Login
 
@@ -63,9 +64,9 @@ Shown on every page after login.
 | # | Component | What it does | Priority |
 | --- | --- | --- | --- |
 | 2.1 | Small logo | Branding only | Must |
-| 2.2 | Home icon | Would open Home. Disabled | Out |
+| 2.2 | Home icon | Opens Home | Empty |
 | 2.3 | Laptop icon | Opens Stations | Must |
-| 2.4 | Check mark icon | Purpose unknown, because no screen shows its page. Disabled | Out |
+| 2.4 | Check mark icon | Opens Checks. Its purpose is unknown, because no screen shows its page, and the name is ours | Empty |
 | 2.5 | Gear icon | Opens Admin settings. Hidden for a regular User | Must |
 | 2.6 | Active state | Blue gradient behind the icon of the current page | Must |
 
@@ -84,11 +85,11 @@ Shown on every page after login.
 | # | Component | What it does | Priority |
 | --- | --- | --- | --- |
 | 2.12 | Page title | Name of the current page | Must |
-| 2.13 | Breadcrumb | Home icon and page name. The Home icon does nothing, because Home is out | Must |
+| 2.13 | Breadcrumb | Home icon and page name, such as “Home / Admin settings / Users”. The Home icon opens Home. In Admin settings, the design stops at “Admin settings”. The third part is added, and “Admin settings” opens Users | Must |
 
 ## 3. Message board
 
-The panel on the right side of Stations and Admin settings.
+The panel on the right side of every page after login.
 
 ### Panel
 
@@ -96,8 +97,8 @@ The panel on the right side of Stations and Admin settings.
 | --- | --- | --- | --- |
 | 3.1 | “Message board” title | Names the panel | Must |
 | 3.2 | X button | Hides the panel, same as “Hide board” | Must |
-| 3.3 | “Messages” tab | Shows the message list. Always active | Must |
-| 3.4 | “Advanced” tab | Purpose unknown. Disabled | Out |
+| 3.3 | “Messages” tab | Shows the message list. Open at first | Must |
+| 3.4 | “Advanced” tab | Purpose unknown. Opens an empty tab | Empty |
 | 3.5 | Message row | Coloured icon, text, and time as hours and minutes | Must |
 | 3.6 | Order and scrolling | The last 20, newest first. The list scrolls when it is longer than the panel | Must |
 | 3.7 | Empty state (added) | Says there are no messages yet | Must |
@@ -172,21 +173,21 @@ The board shows system messages only, as in the design. They have their own Kafk
 
 ### Settings menu
 
-Disabled items stay visible, so the menu matches the design.
+Every item opens its page, but most pages have no content yet.
 
 | # | Item | What it does | Priority |
 | --- | --- | --- | --- |
-| 5.1 | Preferences | Would hold general settings. Disabled | Out |
+| 5.1 | Preferences | Would hold general settings | Empty |
 | 5.2 | Users | Opens the Users page | Must |
 | 5.3 | Notifications (added) | Opens the Notifications page | Must |
-| 5.4 | Roles | Would manage roles and permissions. Disabled | Out |
-| 5.5 | Maintenance | Purpose unknown. Disabled | Out |
-| 5.6 | ForeScout | Would configure the ForeScout network security product. Disabled | Out |
-| 5.7 | Policies - ForeScout | Would manage ForeScout policies. Disabled | Out |
-| 5.8 | Segments | Would manage network segments. Disabled | Out |
-| 5.9 | KeyCloack | Would configure Keycloak, a login server. Disabled | Out |
-| 5.10 | Cahce | Would show or clear cached data. Disabled | Out |
-| 5.11 | Logs | Would show system logs. Disabled | Out |
+| 5.4 | Roles | Would manage roles and permissions | Empty |
+| 5.5 | Maintenance | Purpose unknown | Empty |
+| 5.6 | ForeScout | Would configure the ForeScout network security product | Empty |
+| 5.7 | Policies - ForeScout | Would manage ForeScout policies | Empty |
+| 5.8 | Segments | Would manage network segments | Empty |
+| 5.9 | KeyCloack | Would configure Keycloak, a login server | Empty |
+| 5.10 | Cahce | Would show or clear cached data | Empty |
+| 5.11 | Logs | Would show system logs | Empty |
 | 5.12 | Active state | Blue gradient on the current item | Must |
 
 ### Users
@@ -279,7 +280,7 @@ Step 2 completes the assignment, including its bonus, and step 4 completes versi
 
 Each point has a default that will be used unless you change it.
 
-1. **First page after login.** Default: Stations. Home can’t be it, because it is out.
+1. **First page after login.** Default: Stations. Home can’t be it, because it is empty.
 2. **“Faculty” column.** The values look like block reasons. Default: keep the title from the design.
 3. **Spelling.** “Cahce”, “KeyCloack” and “Temporary released Endpoints” look like mistakes. Default: use “Cache”, “Keycloak” and “Temporarily released endpoints”.
 4. **Warning pop-ups.** The assignment says when Info and Critical close, but not Warning. Default: after 10 seconds.

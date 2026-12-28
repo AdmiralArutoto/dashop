@@ -49,7 +49,7 @@ Two accounts exist from the first start:
 | `admin@dashop.local` | Your `ADMIN_PASSWORD` from `.env` | Admin: can do everything, including sending notifications and managing users |
 | `user@dashop.local` | Your `USER_PASSWORD` from `.env` | User: releases stations and gets the pop-ups |
 
-**Try it:** log in as the admin in one browser and as the user in another.
+**Try it:** log in as the admin in one window and as the user in another. The second one has to be a private window or a different browser, because all normal windows of a browser share one login.
 
 - Open the gear icon and then Notifications as the admin, and send a notification. It pops up in both browsers.
 - Release a station as the user. The message board shows it in both browsers.
@@ -157,6 +157,7 @@ Kafka and Redis run in Docker. The API and the web app run directly, so that a c
 
 - **Creating `.env` is a manual step.** That keeps every password and key out of git.
 - **It is a local demo.** There is no HTTPS.
+- **Some pages are empty on purpose.** Home, Checks, nine settings pages and the "Advanced" tab are in the design, but only as a menu item or a tab. They open and say that they are empty for now.
 - **A message can appear twice.** The API tells Kafka every 5 seconds how far it has read. If it crashes in between, it saves the messages of those seconds again.
 - **A pop-up is live only.** A screen that isn't connected when the API pushes a notification doesn't show it later. The notification is still in the table.
 - **Two copies of the API don't work yet.** Both want port 5000. One copy reads all the messages and saves them, so the table stays complete, but only the screens connected to that copy get the pop-up. A live connection starts with two requests, and it fails if they reach different copies. And each copy reads the accounts and stations only when it starts, so it doesn't see what the other one changes.
