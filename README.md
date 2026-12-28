@@ -164,6 +164,5 @@ Kafka and Redis run in Docker. The API and the web app run directly, so that a c
 
 ## More
 
-- [What the assignment asks for](docs/ASSIGNMENT.md)
 - [What the product does](docs/PRODUCT_SPEC.md)
 - [How it is built, and why](docs/TECHNICAL_SPEC.md)

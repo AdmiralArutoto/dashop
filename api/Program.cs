@@ -38,8 +38,8 @@ builder.Services.AddProblemDetails();
 var app = builder.Build();
 
 // Every error is returned as ProblemDetails.
-app.UseExceptionHandler();
-app.UseStatusCodePages();
+app.UseExceptionHandler(); // Catches crashes further down
+app.UseStatusCodePages();  // Gives empty errors a body
 
 // Before the login check, or the Swagger page itself would need a login.
 app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "DASHOP"));

@@ -8,7 +8,6 @@ Read the parts that matter for the task before you write code.
 
 | File | What it settles |
 | --- | --- |
-| `docs/ASSIGNMENT.md` | What must be delivered. Requirements have IDs, such as `API-1` |
 | `docs/PRODUCT_SPEC.md` | What the product does |
 | `docs/TECHNICAL_SPEC.md` | How it is built, and the build plan |
 | `docs/COMPONENTS.md` | Every screen element, with its priority |
@@ -22,7 +21,7 @@ If two of them disagree, the higher row wins. Say so, and don't pick silently. I
 - Before writing, list the files you will add or change and why. Wait for a yes.
 - Write the simplest code that meets the spec. No extra layers, interfaces, options or packages for later. Ask before adding any package.
 - Finish by running the task's "Done when" check yourself, and show the result. If you couldn't run it, say so.
-- Then stop. Commit only after the developer says yes, one commit per task, with a short message such as `Add notification producer (ST-2)`.
+- Then stop. Commit only after the developer says yes, one commit per task, with a short message such as `Add notification producer`.
 - Never commit `.env`. Never run `docker compose down -v` without asking, because it deletes the data.
 
 ## Commands
