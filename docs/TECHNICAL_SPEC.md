@@ -121,7 +121,7 @@ dotnet new webapi --use-controllers --no-https -n Dashop.Api -o api
 ng new web --style=css --ssr=false --skip-git --skip-tests --ai-config=claude-code --defaults
 ```
 
-The example files were then deleted, the packages from section 1 were installed, and the API's port was set to 5000. Keep `web/CLAUDE.md`, because it holds Angular's own coding rules for version 22.
+The example files and the leftovers for tests were then deleted, the packages from section 1 were installed, and the API's port was set to 5000. Keep `web/CLAUDE.md`, because it holds Angular's own coding rules for version 22.
 
 ## 3. Services
 
@@ -172,7 +172,7 @@ The three secrets come from a `.env` file, which git ignores. `.env.example` lis
 
 ### Endpoints
 
-Every endpoint needs a login unless the table says "Anyone". This is the default rule in `Program.cs`, so a forgotten attribute can't open an endpoint.
+Every endpoint needs a login unless the table says "Anyone". This is the default rule in `Auth/AuthSetup.cs`, so a forgotten attribute can't open an endpoint.
 
 | Endpoint | Who | Request | Success |
 | --- | --- | --- | --- |
@@ -348,7 +348,7 @@ The settings menu and its routes both come from the list in `layout/settings-pag
 - **403:** the role was taken away. The interceptor loads the session again. Someone who is no longer an Admin then sees the settings of a User, and leaves a page that is only for admins.
 - **Changed accounts:** when a `Success` message arrives, every open page loads its session again. A new role or a removed account then shows at once, and not only at the next action.
 - **Loading, empty and error:** every list shows all three states.
-- **Refresh on Stations:** one timer in the page, once a second. It moves the countdowns on, and it reloads the list when the interval is over or a countdown has ended. It stops when the page closes. Ticked rows, search and sorting stay.
+- **Refresh on Stations:** one timer in the page, once a second. It moves the countdowns on, and it reloads the list when the interval is over or a countdown has ended. It stops when the page closes. Ticked rows and the search stay.
 
 ### Live connection
 
@@ -407,7 +407,6 @@ One task at a time, in this order. Each task ends with its check passing, and th
 | 11 | Stations: API and page | A release moves stations, and one returns by itself |
 | 12 | Users: API and page, and the User role on screen | A User can't open Users or Notifications, and calling the API directly returns 403 |
 | 13 | System messages and the message board | A release in one browser shows on the board in another |
-| 14 | Items marked Later | |
 
 Tasks 1 to 10 complete the assignment and its bonus (steps 1 and 2 in the product spec). Tasks 11 to 13 complete version 1 (steps 3 and 4).
 
@@ -435,18 +434,18 @@ docker compose start api
 - **Local demo only.** There is no HTTPS.
 - **Port 5000 on a Mac** is often taken by AirPlay Receiver, and then the API can't start. The README has to say how to turn it off (search for it in System Settings).
 - **A warning about "DataProtection" keys** appears in the API log at startup. Nothing in DASHOP uses those keys, so it can be ignored.
-- **Two copies of the API** (Later) break in four places:
+- **Two copies of the API** break in four places. The README describes what happened in a test:
   - Both copies want port 5000 on the host, so the second one doesn't start.
   - One partition feeds one consumer, so only the screens connected to that copy get the pop-up. The usual fix is SignalR's Redis backplane.
   - SignalR's first request and its WebSocket can reach different copies. The usual fix is to use WebSockets only and skip the first request.
-  - Each copy keeps its own users and stations in memory.
+  - Each copy keeps its own users and stations in memory, and writes its whole list when it saves. So the copies overwrite each other's changes. The usual fix is a database.
 
 ## 12. Choices to confirm
 
 Each one has a default that applies unless it is changed.
 
 1. **Controllers or minimal APIs.** Default: controllers. The role that each endpoint needs is written above its method, and many existing .NET projects use them. If the team uses minimal APIs, switching early is easy.
-2. **Automated tests.** The assignment doesn't ask for them. Default: none in version 1, and each task has a check by hand. If time is left, the first ones to add are for the release and own-account rules.
+2. **Automated tests.** The assignment doesn't ask for them. Decided: none. Each task was checked by hand instead.
 3. **Length limits.** The product spec sets none. Default: 100 characters for a title and 1,000 for the content.
 4. **Secrets in the repository.** None, not even demo values. They come from `.env` (decided on 27 December 2026). **Still open, and needed before the assignment is handed in:** how a clean clone starts with no manual step, and what the README says about the two logins.
 5. **Swagger inside Docker.** Default: on, so that a reviewer can try the API. A real system would turn it off.

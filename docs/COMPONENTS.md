@@ -10,7 +10,6 @@ The [product spec](PRODUCT_SPEC.md) describes the roles, the mechanisms and the 
 
 - **Must:** needed for version 1.
 - **Should:** wanted, but version 1 works without it.
-- **Later:** only if time is left.
 - **Empty:** the page or tab opens and says that it is empty for now.
 - **Out:** not built. If it is visible in the design, it stays on screen but disabled.
 
@@ -45,12 +44,12 @@ Items marked **(added)** are not in the design.
 | 1.4 | Password field | Takes the password, with the characters hidden. Required | Must |
 | 1.5 | “Log in” button | Checks the details with the API, then opens the first page. Disabled while waiting | Must |
 | 1.6 | Error message (added) | Says “Wrong email or password”, without revealing which one was wrong | Must |
-| 1.7 | “Need help? Contact Us” | Opens an email to support | Later |
+| 1.7 | “Need help? Contact Us” | Would open an email to support. Shown but disabled | Out |
 | 1.8 | Space artwork with the white logo | Decoration on the right side | Should |
 | 1.9 | Redirect to login (added) | Sends anyone who is not logged in, or whose session has ended, back to this page | Must |
 | 1.10 | Login session (added) | After a correct login, the API creates a signed token (JWT) that says who the user is and what their role is. The browser keeps it in a cookie that page scripts can’t read, and sends it with every API call and the live connection. It lasts 1 hour from login. Then the live connection closes and the user logs in again | Must |
 | 1.11 | Stored passwords (added) | Saved only as hashes, so the data file never holds a real password | Must |
-| 1.12 | Limit on login attempts (added) | Blocks more tries for a short time after several wrong passwords | Later |
+| 1.12 | Limit on login attempts (added) | Would block more tries for a short time after several wrong passwords | Out |
 | 1.13 | One-time code (OTP) | A second login step with a code. Not in the design or the assignment | Out |
 | 1.14 | Sending email (SMTP) | Nothing needs it. An admin sets the first password, and there is no “forgot password” link | Out |
 | 1.15 | Company login (Keycloak or similar) | Common in real company products, but it would be a sixth server, and the assignment lists five | Out |
@@ -126,7 +125,7 @@ The board shows system messages only, as in the design. They have their own Kafk
 | --- | --- | --- | --- |
 | 4.1 | “Refresh: Every 10 s” dropdown | Reloads the open tab’s list by itself, with polling and not SignalR. Options: off, 10, 30 and 60 seconds. Stops when you leave the page | Must |
 | 4.2 | “Refresh” button | Reloads the open tab’s list now | Must |
-| 4.2a | What a reload keeps (added) | Ticked rows, search and sorting stay as they were. A station that is no longer in the list is unticked | Must |
+| 4.2a | What a reload keeps (added) | Ticked rows and the search stay as they were. A station that is no longer in the list is unticked | Must |
 | 4.2b | Other reloads (added) | The list also reloads when you switch tabs, after a release, and when a countdown ends | Must |
 | 4.3 | “Blocked Endpoints” tab | Shows stations that are blocked | Must |
 | 4.4 | “Temporary released Endpoints” tab | Shows stations that are released for now | Must |
@@ -139,9 +138,9 @@ The board shows system messages only, as in the design. They have their own Kafk
 | 4.6 | “Customize Columns” button | Would choose which columns are visible. Disabled | Out |
 | 4.7 | Checkbox in the header | Selects or clears all visible rows | Must |
 | 4.8 | Checkbox in a row | Selects that station for release | Must |
-| 4.9 | Arrow in a row | Would expand the row. The design does not show what is inside | Later |
-| 4.10 | “...” menu in a row | Would open actions for one station. The design does not show them | Later |
-| 4.11 | Sort arrow on a column title | Sorts by that column, and reverses on a second click. The active column is blue | Later |
+| 4.9 | Arrow in a row | Would expand the row. The design does not show what is inside. Shown but disabled | Out |
+| 4.10 | “...” menu in a row | Would open actions for one station. The design does not show them. Shown but disabled | Out |
+| 4.11 | Sort arrow on a column title | Would sort by that column. The list always has the same order | Out |
 | 4.12 | Scroll bar | Scrolls the rows while the header and release bar stay in place | Must |
 | 4.13 | Empty state (added) | Says no stations were found | Must |
 
@@ -200,7 +199,7 @@ These are the people who log in to DASHOP, not the owners of the stations. Nothi
 | 5.14 | “Show 50” dropdown | Would set rows per page. It appears only behind the pop-ups, not on the Users screen | Out |
 | 5.15 | “Add user” button | Opens the Add user pop-up | Must |
 | 5.16 | Username, First name, Last name columns | Show the user’s details | Must |
-| 5.17 | Sort arrow on a column title | Sorts by that column | Later |
+| 5.17 | Sort arrow on a column title | Would sort by that column. The list always has the same order | Out |
 | 5.18 | “View” button under Roles | Opens a small pop-up that shows the user’s role | Must |
 | 5.19 | “View” button under Segments | Would list the user’s network segments. Disabled | Out |
 | 5.20 | Bin icon | Opens the Remove user pop-up | Must |
@@ -274,7 +273,6 @@ Step 2 completes the assignment, including its bonus, and step 4 completes versi
 2. Everything in Docker with one command, the assignment’s stop-and-restart test, and the README
 3. Stations, Users and the two roles
 4. The message board, with system messages arriving live
-5. Items marked Later, if there is time
 
 ## Still to decide
 

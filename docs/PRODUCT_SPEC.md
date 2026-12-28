@@ -20,14 +20,12 @@ Version 1 builds the assignment’s notification flow first, with live pop-ups, 
 | Stations | Blocked and released lists, search, release for 1 or 10 hours, countdown and automatic return | Must |
 | Users | List, search, add, edit and remove, with two roles | Must |
 | Message board | The last 20 system messages, arriving live | Must |
-| Smaller extras | Column sorting, the row arrow and “...” menu, the “Contact Us” link, and a limit on login attempts | Later |
-| Two copies of the API | The assignment’s extra task: run two copies of the API, then find, explain and fix what breaks | Later |
+| Two copies of the API | The assignment’s extra task. The README explains what breaks and how it could be fixed. DASHOP itself runs with one copy | Out |
 | Empty pages | Home, Checks (the check mark), nine other settings pages and the “Advanced” tab. They open, but have no content yet | Empty |
-| Not built | The language switch, “Customize Columns”, phone layout, forgot password, one-time codes, email and company login | Out |
+| Not built | Column sorting, the row arrow and “...” menu, the “Contact Us” link, a limit on login attempts, the language switch, “Customize Columns”, phone layout, forgot password, one-time codes, email and company login | Out |
 
 - **Must:** needed for version 1.
 - **Should:** wanted, but version 1 works without it.
-- **Later:** built only if time is left.
 - **Empty:** the page or tab opens and says that it is empty for now.
 - **Out:** not built. If the design shows it, it stays on screen but disabled.
 
@@ -172,7 +170,7 @@ The board message travels as a system message, through Kafka and Redis. If the r
 - **Releasing again.** On the released list, the same buttons restart the countdown with the chosen time.
 - **Return.** When the time is up, the station is blocked again. The countdown on screen only displays the time that is left.
 - **Refresh.** The open list reloads by itself every 10, 30 or 60 seconds, or never. It starts at 10 seconds, as in the design. “Refresh” reloads it now. The list also reloads after a tab switch, after a release and when a countdown ends.
-- **What a reload keeps.** Ticked rows, the search text and the sorting stay. A station that left the list is unticked.
+- **What a reload keeps.** Ticked rows and the search text stay. A station that left the list is unticked.
 - **Where stations come from.** In a real system, a network security product finds them. Version 1 creates about 30 sample stations on first start, a few of them already released. Nobody adds or edits a station by hand.
 
 ## User management
@@ -262,7 +260,6 @@ Step 2 completes the assignment, including its bonus, and step 4 completes versi
 | 2 | Everything in Docker with one command, the stop-and-restart test, and the README | A clean copy of the project starts with one command |
 | 3 | Stations, Users and the two roles | A User releases stations, and an Admin manages accounts |
 | 4 | The message board with live system messages | A release in one browser shows on the board in another |
-| 5 | The items marked Later | Built only if time is left |
 
 ## Open points
 
@@ -276,4 +273,3 @@ Each point has a default that applies unless it is changed.
 6. **Reloading the notifications table.** Default: only “Show messages” loads it, as the assignment describes.
 7. **Changing a password.** Default: not in version 1. An admin removes the user and adds them again.
 8. **Redis is down.** Default: messages wait in Kafka and are saved once Redis is back.
-9. **Two copies of the API.** This is the assignment’s extra task. Default: Later. The README explains what breaks, and the fix is built only if time is left.

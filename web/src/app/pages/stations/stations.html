@@ -96,8 +96,8 @@
                     (change)="toggle(station.id)"
                   />
                 </td>
-                <!-- This arrow and the dots at the end are in the design, but not built yet. -->
-                <td><app-icon class="later" name="chevron-down" [size]="24" /></td>
+                <!-- This arrow and the dots at the end are in the design, but not built. -->
+                <td><app-icon class="not-built" name="chevron-down" [size]="24" /></td>
                 <td>{{ station.mac }}</td>
                 <td>{{ station.ip }}</td>
                 <td>
@@ -118,7 +118,7 @@
                     </span>
                   </td>
                 }
-                <td><app-icon class="later" name="more" [size]="20" /></td>
+                <td><app-icon class="not-built" name="more" [size]="20" /></td>
               </tr>
             } @empty {
               <tr>

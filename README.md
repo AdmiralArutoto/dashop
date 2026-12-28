@@ -118,6 +118,30 @@ Start the system, and send at least one notification from the page. Without that
    docker compose start api
    ```
 
+## Two copies of the API
+
+What happens with `docker compose up --scale api=2`?
+
+**It doesn't start.** Both copies want port 5000 on your computer, and only one of them can have it. The second copy fails, and then the web app isn't started either.
+
+To try it anyway, delete the line `ports: ["5000:8080"]` under `api` in `docker-compose.yml`. The page still works, because nginx reaches the API inside Docker. This is what happened then:
+
+| | What happened | Why |
+| --- | --- | --- |
+| **Messages** | Six notifications were sent through both copies. None was lost, and each was saved once, all by the same copy | Both copies are in the consumer group `dashop-api`, and Kafka gives a partition to only one consumer of a group. The topic has one partition, so the second copy waits. When the first one was stopped, it took over after 5 seconds |
+| **Pop-ups** | Only 9 of 23 open pages showed them | A copy knows only the pages that are connected to it. The copy that reads from Kafka pushes to its own pages, and the others hear nothing |
+| **Live connection** | 7 of 30 attempts failed | It starts with two requests, and nginx can send them to different copies. The copy that gets the second request then doesn't know the connection. The page tries again until it works |
+| **Accounts and stations** | Six users were added, and every answer said that it worked. After a restart, only four of them were left | Each copy reads the files once, when it starts, and then keeps its own list. When it saves, it writes its whole list, and with that it removes what the other copy has added |
+
+So Kafka and Redis can deal with a second copy. The problem is everything that a copy keeps in its own memory: its connections, its accounts and its stations.
+
+This isn't fixed, and DASHOP is meant to run with one copy. These changes would fix it:
+
+- **Port:** no fixed port for the API, because the browser only needs nginx.
+- **Pop-ups:** SignalR's Redis backplane. Every push then goes through Redis to all copies, and each copy passes it on to its own pages.
+- **Live connection:** only WebSockets, without the first request.
+- **Accounts and stations:** a database that both copies share, instead of files.
+
 ## Development
 
 Kafka and Redis run in Docker. The API and the web app run directly, so that a change shows at once. You need the .NET 10 SDK and Node 24, version 24.15 or newer.
@@ -160,7 +184,7 @@ Kafka and Redis run in Docker. The API and the web app run directly, so that a c
 - **Some pages are empty on purpose.** Home, Checks, nine settings pages and the "Advanced" tab are in the design, but only as a menu item or a tab. They open and say that they are empty for now.
 - **A message can appear twice.** The API tells Kafka every 5 seconds how far it has read. If it crashes in between, it saves the messages of those seconds again.
 - **A pop-up is live only.** A screen that isn't connected when the API pushes a notification doesn't show it later. The notification is still in the table.
-- **Two copies of the API don't work yet.** Both want port 5000. One copy reads all the messages and saves them, so the table stays complete, but only the screens connected to that copy get the pop-up. A live connection starts with two requests, and it fails if they reach different copies. And each copy reads the accounts and stations only when it starts, so it doesn't see what the other one changes.
+- **Only one copy of the API works.** With two, pop-ups and even saved accounts get lost. [Two copies of the API](#two-copies-of-the-api) explains why.
 
 ## More
 
