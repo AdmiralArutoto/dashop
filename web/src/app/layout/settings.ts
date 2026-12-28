@@ -87,8 +87,10 @@ export class Settings {
   );
   // The page that belongs to the address. Runs again after every navigation.
   protected readonly openPage = computed(() => {
-    const address = this.router.lastSuccessfulNavigation()?.finalUrl?.toString();
-    return SETTINGS_PAGES.find((page) => address === '/settings/' + page.path);
+    const url = this.router.lastSuccessfulNavigation()?.finalUrl?.toString();
+    // Without what can follow the path, such as "?a=1" or "#top"
+    const path = url?.split(/[?#;]/)[0];
+    return SETTINGS_PAGES.find((page) => path === '/settings/' + page.path);
   });
 
   constructor() {
